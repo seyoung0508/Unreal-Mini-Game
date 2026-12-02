@@ -80,6 +80,16 @@ bool USAGachaSubsystem::TryPull(int32 Count, TArray<FSAGachaResult>& OutResults,
 	return true;
 }
 
+float USAGachaSubsystem::GetRarityRate(ESARarity Rarity) const
+{
+	return Rates ? Rates->GetRate(Rarity) : 0.f;
+}
+
+int32 USAGachaSubsystem::GetHardPity() const
+{
+	return Rates ? Rates->GetHardPity() : 0;
+}
+
 FText USAGachaSubsystem::DescribeError(ESAGachaError Error, int32 Cost, int32 OwnedGems)
 {
 	switch (Error)

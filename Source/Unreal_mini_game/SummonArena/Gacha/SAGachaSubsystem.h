@@ -4,6 +4,7 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "SummonArena/Core/SATypes.h"
 #include "SummonArena/Gacha/SAGachaTransaction.h"
+#include "SummonArena/UI/SAUIInterfaces.h"
 #include "SAGachaSubsystem.generated.h"
 
 class USAGachaRateTable;
@@ -18,7 +19,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FSAOnGachaPulled, const TArray<FSAGachaResul
  * 성공 시 저장과 변경 알림만 수행한다.
  */
 UCLASS()
-class UNREAL_MINI_GAME_API USAGachaSubsystem : public UGameInstanceSubsystem
+class UNREAL_MINI_GAME_API USAGachaSubsystem : public UGameInstanceSubsystem, public ISAGachaInfo
 {
 	GENERATED_BODY()
 
@@ -28,8 +29,12 @@ public:
 	/** 실패 시 OutError 에 사용자용 메시지 */
 	bool TryPull(int32 Count, TArray<FSAGachaResult>& OutResults, FText& OutError);
 
-	int32 GetPullCost(int32 Count) const;
 	const USAGachaRateTable* GetRates() const { return Rates; }
+
+	// ISAGachaInfo (UI 표시용)
+	virtual int32 GetPullCost(int32 Count) const override;
+	virtual float GetRarityRate(ESARarity Rarity) const override;
+	virtual int32 GetHardPity() const override;
 
 	static FText DescribeError(ESAGachaError Error, int32 Cost, int32 OwnedGems);
 

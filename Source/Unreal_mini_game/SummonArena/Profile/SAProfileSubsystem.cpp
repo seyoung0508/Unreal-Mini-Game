@@ -119,3 +119,43 @@ TArray<FSAOwnedMonster> USAProfileSubsystem::GetFormationMembers() const
 	}
 	return Out;
 }
+
+int32 USAProfileSubsystem::GetGems() const
+{
+	return Wallet ? Wallet->GetGems() : 0;
+}
+
+int32 USAProfileSubsystem::GetPullsSinceSSR() const
+{
+	return PityTracker ? PityTracker->GetPullsSinceSSR() : 0;
+}
+
+void USAProfileSubsystem::GetOwnedMonsters(TArray<FSAOwnedMonster>& OutMonsters) const
+{
+	OutMonsters = Roster ? Roster->GetAll() : TArray<FSAOwnedMonster>();
+}
+
+void USAProfileSubsystem::GetFormationIds(TArray<FName>& OutIds) const
+{
+	OutIds = Formation ? Formation->GetMembers() : TArray<FName>();
+}
+
+bool USAProfileSubsystem::ToggleFormationMember(FName MonsterId)
+{
+	if (!Formation || !Roster || !Roster->Owns(MonsterId))
+	{
+		return false;
+	}
+	if (!Formation->Toggle(MonsterId))
+	{
+		return false;
+	}
+	SaveProfile();
+	NotifyProfileChanged();
+	return true;
+}
+
+int32 USAProfileSubsystem::GetMaxFormationSize() const
+{
+	return USATeamFormation::MaxMembers;
+}

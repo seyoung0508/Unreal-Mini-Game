@@ -1,33 +1,64 @@
 #include "SummonArena/Game/SASummonArenaGameMode.h"
-#include "SummonArena/Game/SABattleDebugHUD.h"
 #include "SummonArena/Battle/SABattleSession.h"
 #include "SummonArena/Battle/SABattleTypes.h"
 #include "SummonArena/Data/SADataSubsystem.h"
 #include "SummonArena/Data/SAMonsterCatalog.h"
 #include "SummonArena/FX/SAProceduralFxSubsystem.h"
+#include "SummonArena/Gacha/SAGachaSubsystem.h"
 #include "SummonArena/Profile/SACurrencyWallet.h"
 #include "SummonArena/Profile/SAMonsterRoster.h"
 #include "SummonArena/Profile/SAProfileSubsystem.h"
 #include "SummonArena/Profile/SATeamFormation.h"
 #include "SummonArena/Skills/SAStrategyRegistrySubsystem.h"
+#include "SummonArena/UI/SAScreenRouter.h"
 #include "SummonArena/World/SAArenaBuilder.h"
+#include "SummonArena/World/SALobbyStage.h"
 #include "SummonArena/Core/SALog.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
+#include "GameFramework/HUD.h"
 #include "GameFramework/PlayerController.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "TimerManager.h"
+
+#define LOCTEXT_NAMESPACE "SummonArenaFlow"
+
+namespace
+{
+	constexpr float GResultScreenDelay = 2.f;
+}
 
 ASASummonArenaGameMode::ASASummonArenaGameMode()
 {
 	DefaultPawnClass = nullptr;
-	HUDClass = ASABattleDebugHUD::StaticClass();
+	HUDClass = AHUD::StaticClass();
 	PlayerControllerClass = APlayerController::StaticClass();
+}
+
+USAProfileSubsystem* ASASummonArenaGameMode::GetProfile() const
+{
+	return GetGameInstance() ? GetGameInstance()->GetSubsystem<USAProfileSubsystem>() : nullptr;
+}
+
+USAGachaSubsystem* ASASummonArenaGameMode::GetGacha() const
+{
+	return GetGameInstance() ? GetGameInstance()->GetSubsystem<USAGachaSubsystem>() : nullptr;
+}
+
+const USADataSubsystem* ASASummonArenaGameMode::GetData() const
+{
+	return GetGameInstance() ? GetGameInstance()->GetSubsystem<USADataSubsystem>() : nullptr;
+}
+
+APlayerController* ASASummonArenaGameMode::GetPlayer() const
+{
+	return GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
 }
 
 void ASASummonArenaGameMode::BeginPlay()
 {
 	Super::BeginPlay();
-	// 월드의 BeginPlay 디스패치가 끝난 다음 틱에 생성 -> 스폰한 액터의 BeginPlay 가 즉시 호출됨
+	// 월드 BeginPlay 디스패치가 끝난 다음 틱에 생성 -> 스폰한 액터의 BeginPlay 가 즉시 호출됨
 	GetWorldTimerManager().SetTimerForNextTick(this, &ASASummonArenaGameMode::BootstrapWorld);
 }
 
@@ -35,68 +66,134 @@ void ASASummonArenaGameMode::BootstrapWorld()
 {
 	UWorld* World = GetWorld();
 	UGameInstance* GameInstance = GetGameInstance();
-	if (!World || !GameInstance)
+	const USADataSubsystem* Data = GetData();
+	USAProfileSubsystem* Profile = GetProfile();
+	USAGachaSubsystem* Gacha = GetGacha();
+	USAProceduralFxSubsystem* FxSubsystem = World ? World->GetSubsystem<USAProceduralFxSubsystem>() : nullptr;
+	if (!World || !GameInstance || !Data || !Profile || !Gacha || !FxSubsystem)
 	{
+		UE_LOG(LogSummonArena, Error, TEXT("Bootstrap failed: missing subsystems."));
 		return;
 	}
 
+	// ---- 월드 액터 ----
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Arena = World->SpawnActor<ASAArenaBuilder>(ASAArenaBuilder::StaticClass(), FTransform::Identity, Params);
 	Session = World->SpawnActor<ASABattleSession>(ASABattleSession::StaticClass(), FTransform::Identity, Params);
-	if (!Arena || !Session)
+	LobbyStage = World->SpawnActor<ASALobbyStage>(ASALobbyStage::StaticClass(), FTransform(ASALobbyStage::StageOrigin), Params);
+	if (!Arena || !Session || !LobbyStage)
 	{
-		UE_LOG(LogSummonArena, Error, TEXT("Failed to spawn arena or battle session."));
+		UE_LOG(LogSummonArena, Error, TEXT("Bootstrap failed: could not spawn world actors."));
 		return;
 	}
 
-	// ---- 의존성 조립 (구체 서브시스템 -> 추상/인터페이스) ----
-	const USADataSubsystem* Data = GameInstance->GetSubsystem<USADataSubsystem>();
-	USAProceduralFxSubsystem* FxSubsystem = World->GetSubsystem<USAProceduralFxSubsystem>();
+	const TScriptInterface<ISAFxService> Fx(FxSubsystem);
+	const TScriptInterface<ISAFloatingTextService> Text(FxSubsystem);
 
-	FSABattleDependencies Dependencies;
-	if (Data)
-	{
-		Dependencies.Monsters = Data->GetMonsterCatalog();
-		Dependencies.Enemies = Data->GetEnemyCatalog();
-		Dependencies.Skills = Data->GetSkillCatalog();
-		Dependencies.Appearances = Data->GetAppearanceCatalog();
-		Dependencies.Items = Data->GetItemCatalog();
-	}
-	Dependencies.Strategies = GameInstance->GetSubsystem<USAStrategyRegistrySubsystem>();
-	Dependencies.Fx = TScriptInterface<ISAFxService>(FxSubsystem);
-	Dependencies.Text = TScriptInterface<ISAFloatingTextService>(FxSubsystem);
-	Dependencies.SpawnPoints = TScriptInterface<ISASpawnPointProvider>(Arena.Get());
-
-	if (!Dependencies.IsValid())
+	// ---- 전투 의존성 ----
+	FSABattleDependencies Battle;
+	Battle.Monsters = Data->GetMonsterCatalog();
+	Battle.Enemies = Data->GetEnemyCatalog();
+	Battle.Skills = Data->GetSkillCatalog();
+	Battle.Appearances = Data->GetAppearanceCatalog();
+	Battle.Items = Data->GetItemCatalog();
+	Battle.Strategies = GameInstance->GetSubsystem<USAStrategyRegistrySubsystem>();
+	Battle.Fx = Fx;
+	Battle.Text = Text;
+	Battle.SpawnPoints = TScriptInterface<ISASpawnPointProvider>(Arena.Get());
+	if (!Battle.IsValid())
 	{
 		UE_LOG(LogSummonArena, Error, TEXT("Battle dependencies are incomplete."));
 		return;
 	}
-
-	Session->SetDependencies(Dependencies);
+	Session->SetDependencies(Battle);
 	Session->OnBattleFinished.AddUObject(this, &ASASummonArenaGameMode::HandleBattleFinished);
 
-	if (APlayerController* PC = World->GetFirstPlayerController())
+	// ---- 로비 연출 ----
+	LobbyStage->Configure(Data->GetMonsterCatalog(), Data->GetAppearanceCatalog(), Fx, Text);
+
+	// ---- 화면 ----
+	FSAScreenContext Screens;
+	Screens.Flow = TScriptInterface<ISAGameFlow>(this);
+	Screens.Profile = TScriptInterface<ISAProfileReader>(Profile);
+	Screens.Formation = TScriptInterface<ISAFormationEditor>(Profile);
+	Screens.Gacha = TScriptInterface<ISAGachaInfo>(Gacha);
+	Screens.Monsters = Data->GetMonsterCatalog();
+	Screens.Skills = Data->GetSkillCatalog();
+	ScreenRouter = NewObject<USAScreenRouter>(this);
+	ScreenRouter->Initialize(GetPlayer(), Screens);
+
+	UE_LOG(LogSummonArena, Log, TEXT("World bootstrapped."));
+	EnterLobby();
+}
+
+void ASASummonArenaGameMode::EnterLobby()
+{
+	GetWorldTimerManager().ClearTimer(ResultTimer);
+	if (Session)
 	{
-		if (ASABattleDebugHUD* Hud = Cast<ASABattleDebugHUD>(PC->GetHUD()))
-		{
-			Hud->SetStatusSource(TScriptInterface<ISABattleStatus>(Session.Get()));
-		}
+		Session->Cleanup();
 	}
-	StartNextBattle();
+	State = ESAFlowState::Lobby;
+
+	if (USAProfileSubsystem* Profile = GetProfile())
+	{
+		LobbyStage->ShowFormation(Profile->GetFormationMembers());
+	}
+	LobbyStage->ActivateCamera(GetPlayer(), 0.6f);
+	ScreenRouter->ShowLobby();
+}
+
+bool ASASummonArenaGameMode::RequestPull(int32 Count, FText& OutError)
+{
+	USAGachaSubsystem* Gacha = GetGacha();
+	if (State != ESAFlowState::Lobby || !Gacha || !LobbyStage || !ScreenRouter)
+	{
+		OutError = LOCTEXT("CannotSummon", "Cannot summon right now.");
+		return false;
+	}
+
+	TArray<FSAGachaResult> Results;
+	if (!Gacha->TryPull(Count, Results, OutError))
+	{
+		return false;
+	}
+
+	// UI 를 숨기고 빛기둥 연출 -> 끝나면 결과 카드 화면
+	State = ESAFlowState::Summoning;
+	ScreenRouter->ClearScreen(ESAInputMode::None);
+	LobbyStage->PlaySummonPresentation(Results, FSimpleDelegate::CreateWeakLambda(this, [this, Results]()
+	{
+		if (State == ESAFlowState::Summoning)
+		{
+			State = ESAFlowState::GachaResult;
+			ScreenRouter->ShowGachaResults(Results);
+		}
+	}));
+	return true;
+}
+
+void ASASummonArenaGameMode::RequestOpenFormation()
+{
+	if (State != ESAFlowState::Lobby)
+	{
+		return;
+	}
+	State = ESAFlowState::Formation;
+	ScreenRouter->ShowFormation();
 }
 
 TArray<FName> ASASummonArenaGameMode::RankRosterForAutoFill() const
 {
-	const USAProfileSubsystem* Profile = GetGameInstance()->GetSubsystem<USAProfileSubsystem>();
-	const USADataSubsystem* Data = GetGameInstance()->GetSubsystem<USADataSubsystem>();
 	TArray<FName> Ranked;
-	if (!Profile || !Data || !Data->GetMonsterCatalog())
+	const USAProfileSubsystem* Profile = GetProfile();
+	const USADataSubsystem* Data = GetData();
+	const USAMonsterCatalog* Catalog = Data ? Data->GetMonsterCatalog() : nullptr;
+	if (!Profile || !Catalog)
 	{
 		return Ranked;
 	}
-	const USAMonsterCatalog* Catalog = Data->GetMonsterCatalog();
 	TArray<FSAOwnedMonster> Owned = Profile->GetRoster()->GetAll();
 	Owned.Sort([Catalog](const FSAOwnedMonster& A, const FSAOwnedMonster& B)
 	{
@@ -113,16 +210,16 @@ TArray<FName> ASASummonArenaGameMode::RankRosterForAutoFill() const
 	return Ranked;
 }
 
-void ASASummonArenaGameMode::StartNextBattle()
+void ASASummonArenaGameMode::RequestStartBattle()
 {
-	USAProfileSubsystem* Profile = GetGameInstance()->GetSubsystem<USAProfileSubsystem>();
-	APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (!Profile || !PC || !Session)
+	USAProfileSubsystem* Profile = GetProfile();
+	APlayerController* PC = GetPlayer();
+	if (State != ESAFlowState::Lobby || !Profile || !PC || !Session)
 	{
 		return;
 	}
 
-	// 편성이 비어 있으면 등급/레벨 순으로 자동 편성
+	// 편성이 비어 있으면 등급/레벨 순 자동 편성
 	USATeamFormation* Formation = Profile->GetFormation();
 	if (Formation->IsEmpty())
 	{
@@ -134,20 +231,19 @@ void ASASummonArenaGameMode::StartNextBattle()
 	Setup.Stage = Profile->GetStage();
 	Setup.Team = Profile->GetFormationMembers();
 	Setup.PlayerController = PC;
+	LastBattleStage = Setup.Stage;
 
-	if (ASABattleDebugHUD* Hud = Cast<ASABattleDebugHUD>(PC->GetHUD()))
+	if (!Session->StartBattle(Setup))
 	{
-		Hud->SetMessage(FString(), FLinearColor::White);
+		return;
 	}
-	PC->SetInputMode(FInputModeGameOnly());
-	PC->bShowMouseCursor = false;
-	Session->StartBattle(Setup);
+	State = ESAFlowState::Battle;
+	ScreenRouter->ShowBattleHUD(TScriptInterface<ISABattleStatus>(Session.Get()), TScriptInterface<ISABattleCommands>(Session.Get()));
 }
 
 void ASASummonArenaGameMode::HandleBattleFinished(bool bVictory, int32 Reward)
 {
-	USAProfileSubsystem* Profile = GetGameInstance()->GetSubsystem<USAProfileSubsystem>();
-	if (Profile)
+	if (USAProfileSubsystem* Profile = GetProfile())
 	{
 		Profile->GetWallet()->Add(Reward);
 		if (bVictory)
@@ -157,15 +253,48 @@ void ASASummonArenaGameMode::HandleBattleFinished(bool bVictory, int32 Reward)
 		Profile->SaveProfile();
 		Profile->NotifyProfileChanged();
 	}
+	State = ESAFlowState::BattleResult;
 
-	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	// 승리/패배 연출을 잠시 보여준 뒤 결과 화면
+	const int32 Stage = LastBattleStage;
+	GetWorldTimerManager().SetTimer(ResultTimer, FTimerDelegate::CreateWeakLambda(this, [this, bVictory, Reward, Stage]()
 	{
-		if (ASABattleDebugHUD* Hud = Cast<ASABattleDebugHUD>(PC->GetHUD()))
+		if (State == ESAFlowState::BattleResult)
 		{
-			const FString Text = FString::Printf(TEXT("%s  +%d gems  (next: stage %d)"),
-				bVictory ? TEXT("VICTORY!") : TEXT("DEFEAT"), Reward, Profile ? Profile->GetStage() : 1);
-			Hud->SetMessage(Text, bVictory ? FLinearColor(1.f, 0.82f, 0.3f) : FLinearColor(1.f, 0.35f, 0.3f));
+			ScreenRouter->ShowBattleResult(bVictory, Reward, Stage);
 		}
-	}
-	GetWorldTimerManager().SetTimer(NextBattleTimer, this, &ASASummonArenaGameMode::StartNextBattle, 5.f, false);
+	}), GResultScreenDelay, false);
 }
+
+void ASASummonArenaGameMode::RequestReturnToLobby()
+{
+	const bool bAllowed = State == ESAFlowState::GachaResult || State == ESAFlowState::Formation || State == ESAFlowState::BattleResult;
+	if (bAllowed)
+	{
+		EnterLobby();
+	}
+}
+
+void ASASummonArenaGameMode::RequestResetProfile()
+{
+	if (State != ESAFlowState::Lobby)
+	{
+		return;
+	}
+	if (USAProfileSubsystem* Profile = GetProfile())
+	{
+		Profile->ResetProfile();
+	}
+	EnterLobby();
+}
+
+void ASASummonArenaGameMode::RequestQuit()
+{
+	if (USAProfileSubsystem* Profile = GetProfile())
+	{
+		Profile->SaveProfile();
+	}
+	UKismetSystemLibrary::QuitGame(this, GetPlayer(), EQuitPreference::Quit, false);
+}
+
+#undef LOCTEXT_NAMESPACE
