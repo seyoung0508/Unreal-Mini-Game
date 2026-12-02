@@ -1,0 +1,119 @@
+{
+  "Enemies": [
+    {
+      "Id": "grunt_goo",
+      "Name": "Goo",
+      "Rarity": "R",
+      "Element": "Water",
+      "Role": "Healer",
+      "AppearanceId": "slime",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 900,
+        "Attack": 70,
+        "Defense": 25,
+        "MoveSpeed": 300,
+        "AttackRange": 160,
+        "AttackInterval": 1.4,
+        "CritChance": 0.05
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_enemy_splash"
+    },
+    {
+      "Id": "grunt_brute",
+      "Name": "Brute",
+      "Rarity": "R",
+      "Element": "Fire",
+      "Role": "Tank",
+      "AppearanceId": "tank",
+      "BodyScale": 1.1,
+      "Stats": {
+        "MaxHealth": 1400,
+        "Attack": 80,
+        "Defense": 45,
+        "MoveSpeed": 260,
+        "AttackRange": 180,
+        "AttackInterval": 1.6,
+        "CritChance": 0.05
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_enemy_stomp"
+    },
+    {
+      "Id": "grunt_wisp",
+      "Name": "Wisp",
+      "Rarity": "R",
+      "Element": "Dark",
+      "Role": "Shooter",
+      "AppearanceId": "shooter",
+      "BodyScale": 0.85,
+      "Stats": {
+        "MaxHealth": 700,
+        "Attack": 75,
+        "Defense": 15,
+        "MoveSpeed": 320,
+        "AttackRange": 600,
+        "AttackInterval": 1.5,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "LowestHealth"
+      },
+      "SkillId": "skill_enemy_hex"
+    },
+    {
+      "Id": "grunt_thorn",
+      "Name": "Thornling",
+      "Rarity": "R",
+      "Element": "Nature",
+      "Role": "Striker",
+      "AppearanceId": "striker",
+      "BodyScale": 0.9,
+      "Stats": {
+        "MaxHealth": 850,
+        "Attack": 85,
+        "Defense": 20,
+        "MoveSpeed": 380,
+        "AttackRange": 160,
+        "AttackInterval": 1.1,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_enemy_rage"
+    },
+    {
+      "Id": "grunt_glare",
+      "Name": "Glare",
+      "Rarity": "R",
+      "Element": "Light",
+      "Role": "Shooter",
+      "AppearanceId": "shooter",
+      "BodyScale": 0.9,
+      "Stats": {
+        "MaxHealth": 750,
+        "Attack": 80,
+        "Defense": 20,
+        "MoveSpeed": 320,
+        "AttackRange": 620,
+        "AttackInterval": 1.4,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_enemy_flash"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"EngineAssociation": "{C2B17903-4A32-A5DA-6F3F-0B99E90C6BF7}",
 	"Category": "",
-	"Description": "",
+	"Description": "Summon Arena - gacha summon + 3D arena wave battle (C++)",
 	"Modules": [
 		{
 			"Name": "Unreal_mini_game",

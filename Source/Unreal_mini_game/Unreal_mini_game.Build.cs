@@ -1,5 +1,6 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
+using System.IO;
 using UnrealBuildTool;
 
 public class Unreal_mini_game : ModuleRules
@@ -18,7 +19,12 @@ public class Unreal_mini_game : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
-			"Slate"
+			"Slate",
+			"SlateCore",
+			// --- SummonArena ---
+			"Json",              // JSON 파싱
+			"JsonUtilities",     // FJsonObjectConverter (JSON <-> USTRUCT)
+			"DeveloperSettings"  // USASettings (Project Settings > Game > Summon Arena)
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
@@ -39,6 +45,9 @@ public class Unreal_mini_game : ModuleRules
 			"Unreal_mini_game/Variant_SideScrolling/Interfaces",
 			"Unreal_mini_game/Variant_SideScrolling/UI"
 		});
+
+		// SummonArena: "SummonArena/Core/SATypes.h" 처럼 모듈 루트 기준으로 include
+		PublicIncludePaths.Add(ModuleDirectory);
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

@@ -1,0 +1,346 @@
+{
+  "Skills": [
+    {
+      "Id": "skill_prism_rain",
+      "Name": "Prism Rain",
+      "Cost": 5,
+      "Targeting": {
+        "Type": "RandomEnemies",
+        "Params": {
+          "Count": 6
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Projectile",
+          "Params": {
+            "AttackRatio": 1.2,
+            "Speed": 1700
+          }
+        }
+      ],
+      "FxPreset": "Burst"
+    },
+    {
+      "Id": "skill_magma_slam",
+      "Name": "Magma Slam",
+      "Cost": 5,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 520
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 3.0
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_night_bloom",
+      "Name": "Night Bloom",
+      "Cost": 4,
+      "Targeting": {
+        "Type": "AllAllies",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "Heal",
+          "Params": {
+            "AttackRatio": 2.6
+          }
+        }
+      ],
+      "FxPreset": "Heal"
+    },
+    {
+      "Id": "skill_riptide",
+      "Name": "Riptide",
+      "Cost": 4,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 380
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 2.2
+          }
+        },
+        {
+          "Type": "StatModifier",
+          "Params": {
+            "DefenseMul": 0.8,
+            "Duration": 5
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_bramble_volley",
+      "Name": "Bramble Volley",
+      "Cost": 4,
+      "Targeting": {
+        "Type": "RandomEnemies",
+        "Params": {
+          "Count": 5
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Projectile",
+          "Params": {
+            "AttackRatio": 0.9,
+            "Speed": 1600
+          }
+        }
+      ],
+      "FxPreset": "Burst"
+    },
+    {
+      "Id": "skill_war_cry",
+      "Name": "War Cry",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "AllAllies",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "StatModifier",
+          "Params": {
+            "AttackMul": 1.4,
+            "Duration": 8
+          }
+        }
+      ],
+      "FxPreset": "Buff"
+    },
+    {
+      "Id": "skill_moonlight",
+      "Name": "Moonlight",
+      "Cost": 4,
+      "Targeting": {
+        "Type": "AllAllies",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "Heal",
+          "Params": {
+            "AttackRatio": 2.0
+          }
+        }
+      ],
+      "FxPreset": "Heal"
+    },
+    {
+      "Id": "skill_rock_toss",
+      "Name": "Rock Toss",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 320
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 1.6
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_splash_heal",
+      "Name": "Splash Heal",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "AllAllies",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "Heal",
+          "Params": {
+            "AttackRatio": 1.4
+          }
+        }
+      ],
+      "FxPreset": "Heal"
+    },
+    {
+      "Id": "skill_spark_shot",
+      "Name": "Spark Shot",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "RandomEnemies",
+        "Params": {
+          "Count": 3
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Projectile",
+          "Params": {
+            "AttackRatio": 0.8,
+            "Speed": 1600
+          }
+        }
+      ],
+      "FxPreset": "Burst"
+    },
+    {
+      "Id": "skill_frenzy",
+      "Name": "Frenzy",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "AllAllies",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "StatModifier",
+          "Params": {
+            "AttackMul": 1.3,
+            "Duration": 6
+          }
+        }
+      ],
+      "FxPreset": "Buff"
+    },
+    {
+      "Id": "skill_sunburst",
+      "Name": "Sunburst",
+      "Cost": 3,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 300
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 1.5
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_enemy_splash",
+      "Name": "Goo Splash",
+      "Cost": 6,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 250
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 1.2
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_enemy_stomp",
+      "Name": "Stomp",
+      "Cost": 6,
+      "Targeting": {
+        "Type": "NearestEnemyArea",
+        "Params": {
+          "Radius": 300
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 1.5
+          }
+        }
+      ],
+      "FxPreset": "Shockwave"
+    },
+    {
+      "Id": "skill_enemy_hex",
+      "Name": "Hex",
+      "Cost": 6,
+      "Targeting": {
+        "Type": "RandomEnemies",
+        "Params": {
+          "Count": 2
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Projectile",
+          "Params": {
+            "AttackRatio": 1.0,
+            "Speed": 1400
+          }
+        }
+      ],
+      "FxPreset": "Burst"
+    },
+    {
+      "Id": "skill_enemy_rage",
+      "Name": "Rage",
+      "Cost": 6,
+      "Targeting": {
+        "Type": "Self",
+        "Params": {}
+      },
+      "Effects": [
+        {
+          "Type": "StatModifier",
+          "Params": {
+            "AttackMul": 1.5,
+            "Duration": 6
+          }
+        }
+      ],
+      "FxPreset": "Buff"
+    },
+    {
+      "Id": "skill_enemy_flash",
+      "Name": "Flash",
+      "Cost": 6,
+      "Targeting": {
+        "Type": "RandomEnemies",
+        "Params": {
+          "Count": 1
+        }
+      },
+      "Effects": [
+        {
+          "Type": "Damage",
+          "Params": {
+            "AttackRatio": 1.8
+          }
+        }
+      ],
+      "FxPreset": "Burst"
+    }
+  ]
+}

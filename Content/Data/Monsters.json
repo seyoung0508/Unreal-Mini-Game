@@ -1,0 +1,280 @@
+{
+  "Monsters": [
+    {
+      "Id": "aurora_drake",
+      "Name": "Aurora Drake",
+      "Rarity": "SSR",
+      "Element": "Light",
+      "Role": "Shooter",
+      "AppearanceId": "shooter",
+      "BodyScale": 1.15,
+      "Stats": {
+        "MaxHealth": 2600,
+        "Attack": 190,
+        "Defense": 45,
+        "MoveSpeed": 380,
+        "AttackRange": 750,
+        "AttackInterval": 1.1,
+        "CritChance": 0.2
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_prism_rain"
+    },
+    {
+      "Id": "inferno_titan",
+      "Name": "Inferno Titan",
+      "Rarity": "SSR",
+      "Element": "Fire",
+      "Role": "Tank",
+      "AppearanceId": "tank",
+      "BodyScale": 1.3,
+      "Stats": {
+        "MaxHealth": 4200,
+        "Attack": 150,
+        "Defense": 80,
+        "MoveSpeed": 320,
+        "AttackRange": 190,
+        "AttackInterval": 1.4,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_magma_slam"
+    },
+    {
+      "Id": "abyss_queen",
+      "Name": "Abyss Queen",
+      "Rarity": "SSR",
+      "Element": "Dark",
+      "Role": "Healer",
+      "AppearanceId": "healer",
+      "BodyScale": 1.1,
+      "Stats": {
+        "MaxHealth": 2400,
+        "Attack": 150,
+        "Defense": 40,
+        "MoveSpeed": 360,
+        "AttackRange": 650,
+        "AttackInterval": 1.2,
+        "CritChance": 0.15
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "LowestHealth"
+      },
+      "SkillId": "skill_night_bloom"
+    },
+    {
+      "Id": "tide_knight",
+      "Name": "Tide Knight",
+      "Rarity": "SR",
+      "Element": "Water",
+      "Role": "Striker",
+      "AppearanceId": "striker",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 2400,
+        "Attack": 150,
+        "Defense": 50,
+        "MoveSpeed": 420,
+        "AttackRange": 170,
+        "AttackInterval": 1.0,
+        "CritChance": 0.15
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_riptide"
+    },
+    {
+      "Id": "thorn_archer",
+      "Name": "Thorn Archer",
+      "Rarity": "SR",
+      "Element": "Nature",
+      "Role": "Shooter",
+      "AppearanceId": "shooter",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 1900,
+        "Attack": 145,
+        "Defense": 35,
+        "MoveSpeed": 380,
+        "AttackRange": 720,
+        "AttackInterval": 1.1,
+        "CritChance": 0.2
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "LowestHealth"
+      },
+      "SkillId": "skill_bramble_volley"
+    },
+    {
+      "Id": "ember_fox",
+      "Name": "Ember Fox",
+      "Rarity": "SR",
+      "Element": "Fire",
+      "Role": "Striker",
+      "AppearanceId": "striker",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 2100,
+        "Attack": 140,
+        "Defense": 40,
+        "MoveSpeed": 460,
+        "AttackRange": 160,
+        "AttackInterval": 0.9,
+        "CritChance": 0.18
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "LowestHealth"
+      },
+      "SkillId": "skill_war_cry"
+    },
+    {
+      "Id": "moon_priest",
+      "Name": "Moon Priest",
+      "Rarity": "SR",
+      "Element": "Light",
+      "Role": "Healer",
+      "AppearanceId": "healer",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 2000,
+        "Attack": 120,
+        "Defense": 40,
+        "MoveSpeed": 360,
+        "AttackRange": 620,
+        "AttackInterval": 1.3,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_moonlight"
+    },
+    {
+      "Id": "pebble_golem",
+      "Name": "Pebble Golem",
+      "Rarity": "R",
+      "Element": "Nature",
+      "Role": "Tank",
+      "AppearanceId": "tank",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 2200,
+        "Attack": 90,
+        "Defense": 60,
+        "MoveSpeed": 320,
+        "AttackRange": 170,
+        "AttackInterval": 1.3,
+        "CritChance": 0.05
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_rock_toss"
+    },
+    {
+      "Id": "bubble_slime",
+      "Name": "Bubble Slime",
+      "Rarity": "R",
+      "Element": "Water",
+      "Role": "Healer",
+      "AppearanceId": "healer",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 1700,
+        "Attack": 85,
+        "Defense": 35,
+        "MoveSpeed": 340,
+        "AttackRange": 600,
+        "AttackInterval": 1.3,
+        "CritChance": 0.05
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_splash_heal"
+    },
+    {
+      "Id": "spark_imp",
+      "Name": "Spark Imp",
+      "Rarity": "R",
+      "Element": "Fire",
+      "Role": "Shooter",
+      "AppearanceId": "shooter",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 1500,
+        "Attack": 105,
+        "Defense": 25,
+        "MoveSpeed": 380,
+        "AttackRange": 680,
+        "AttackInterval": 1.1,
+        "CritChance": 0.1
+      },
+      "BasicAttack": {
+        "Type": "Ranged",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_spark_shot"
+    },
+    {
+      "Id": "shade_bat",
+      "Name": "Shade Bat",
+      "Rarity": "R",
+      "Element": "Dark",
+      "Role": "Striker",
+      "AppearanceId": "striker",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 1600,
+        "Attack": 110,
+        "Defense": 30,
+        "MoveSpeed": 480,
+        "AttackRange": 160,
+        "AttackInterval": 0.9,
+        "CritChance": 0.12
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "LowestHealth"
+      },
+      "SkillId": "skill_frenzy"
+    },
+    {
+      "Id": "sun_sprout",
+      "Name": "Sun Sprout",
+      "Rarity": "R",
+      "Element": "Light",
+      "Role": "Striker",
+      "AppearanceId": "striker",
+      "BodyScale": 1.0,
+      "Stats": {
+        "MaxHealth": 1800,
+        "Attack": 100,
+        "Defense": 40,
+        "MoveSpeed": 400,
+        "AttackRange": 170,
+        "AttackInterval": 1.1,
+        "CritChance": 0.08
+      },
+      "BasicAttack": {
+        "Type": "Melee",
+        "Targeting": "Nearest"
+      },
+      "SkillId": "skill_sunburst"
+    }
+  ]
+}
