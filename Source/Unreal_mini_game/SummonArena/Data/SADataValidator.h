@@ -6,6 +6,8 @@
 class USAMonsterCatalog;
 class USAEnemyCatalog;
 class USASkillCatalog;
+class USAAppearanceCatalog;
+class USAItemCatalog;
 
 struct UNREAL_MINI_GAME_API FSADataValidationReport
 {
@@ -21,6 +23,9 @@ struct UNREAL_MINI_GAME_API FSADataValidationInput
 	const USAMonsterCatalog* Monsters = nullptr;
 	const USAEnemyCatalog* Enemies = nullptr;
 	const USASkillCatalog* Skills = nullptr;
+	/** 선택: 지정하면 AppearanceId 참조와 아이템 정의도 검사 */
+	const USAAppearanceCatalog* Appearances = nullptr;
+	const USAItemCatalog* Items = nullptr;
 	TArray<FName> StarterMonsterIds;
 
 	/** 비어 있으면 타입 검사를 건너뜀 (2차 개발에서 전략 레지스트리가 채워 넣음) */
@@ -46,4 +51,7 @@ private:
 	static void ValidateUnits(const TArray<FSAMonsterDefinition>& Units, const TCHAR* Label, const FSADataValidationInput& Input,
 		bool bSkillRequired, FSADataValidationReport& Report);
 	static void ValidateSkills(const FSADataValidationInput& Input, FSADataValidationReport& Report);
+	static void ValidateItems(const FSADataValidationInput& Input, FSADataValidationReport& Report);
+	static void ValidateEffectList(const FString& Where, const FSASkillTargeting& Targeting, const TArray<FSASkillEffectSpec>& Effects,
+		const FSADataValidationInput& Input, FSADataValidationReport& Report);
 };

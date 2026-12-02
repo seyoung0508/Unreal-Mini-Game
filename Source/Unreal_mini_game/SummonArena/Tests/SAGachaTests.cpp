@@ -7,7 +7,7 @@
 
 namespace
 {
-	constexpr EAutomationTestFlags SATestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
+	constexpr EAutomationTestFlags SAGachaTestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 
 	int32 CountRarity(const TArray<FSARarityRoll>& Rolls, ESARarity Rarity)
 	{
@@ -20,7 +20,7 @@ namespace
 	}
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaRateDistributionTest, "SummonArena.Gacha.RateDistribution", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaRateDistributionTest, "SummonArena.Gacha.RateDistribution", SAGachaTestFlags)
 bool FSAGachaRateDistributionTest::RunTest(const FString& Parameters)
 {
 	FSAGachaRateConfig Config;          // 기본값: 3% / 18.5% / 78.5%
@@ -44,7 +44,7 @@ bool FSAGachaRateDistributionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaHardPityTest, "SummonArena.Gacha.HardPityAt50", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaHardPityTest, "SummonArena.Gacha.HardPityAt50", SAGachaTestFlags)
 bool FSAGachaHardPityTest::RunTest(const FString& Parameters)
 {
 	FSAGachaTestRig Rig(FSAGachaTestRig::ZeroRates(50, 0));
@@ -62,7 +62,7 @@ bool FSAGachaHardPityTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaPityCarriesAcrossBatchesTest, "SummonArena.Gacha.PityCarriesAcrossBatches", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaPityCarriesAcrossBatchesTest, "SummonArena.Gacha.PityCarriesAcrossBatches", SAGachaTestFlags)
 bool FSAGachaPityCarriesAcrossBatchesTest::RunTest(const FString& Parameters)
 {
 	FSAGachaTestRig Rig(FSAGachaTestRig::ZeroRates(50, 10));
@@ -80,7 +80,7 @@ bool FSAGachaPityCarriesAcrossBatchesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaTenPullGuaranteeTest, "SummonArena.Gacha.TenPullGuaranteesSRPlus", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaTenPullGuaranteeTest, "SummonArena.Gacha.TenPullGuaranteesSRPlus", SAGachaTestFlags)
 bool FSAGachaTenPullGuaranteeTest::RunTest(const FString& Parameters)
 {
 	FSAGachaTestRig Rig(FSAGachaTestRig::ZeroRates(1000, 10));
@@ -105,7 +105,7 @@ bool FSAGachaTenPullGuaranteeTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaTransactionTest, "SummonArena.Gacha.TransactionIsAtomic", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaTransactionTest, "SummonArena.Gacha.TransactionIsAtomic", SAGachaTestFlags)
 bool FSAGachaTransactionTest::RunTest(const FString& Parameters)
 {
 	FSAGachaTestRig Rig(FSAGachaTestRig::ZeroRates(50, 10), 1000);

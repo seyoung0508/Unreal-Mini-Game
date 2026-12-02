@@ -22,6 +22,22 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Data") FString MonsterDataFile = TEXT("Data/Monsters.json");
 	UPROPERTY(Config, EditAnywhere, Category = "Data") FString EnemyDataFile = TEXT("Data/Enemies.json");
 	UPROPERTY(Config, EditAnywhere, Category = "Data") FString SkillDataFile = TEXT("Data/Skills.json");
+	UPROPERTY(Config, EditAnywhere, Category = "Data") FString AppearanceDataFile = TEXT("Data/Appearances.json");
+	UPROPERTY(Config, EditAnywhere, Category = "Data") FString ItemDataFile = TEXT("Data/Items.json");
+
+	// ---------------- Battle
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "1")) float MaxSkillCost = 10.f;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) float SkillCostPerSecond = 0.55f;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) float StartingSkillCost = 3.f;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) float KillCostBonus = 0.5f;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0", ClampMax = "1")) float ItemDropChance = 0.35f;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) int32 VictoryBaseReward = 300;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) int32 VictoryRewardPerStage = 100;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle", meta = (ClampMin = "0")) int32 DefeatReward = 50;
+	/** 지휘관 능력치 (지휘관은 가챠 대상이 아니므로 설정에 둔다) */
+	UPROPERTY(Config, EditAnywhere, Category = "Battle") FSAStatBlock CommanderStats;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle") ESAElement CommanderElement = ESAElement::Light;
+	UPROPERTY(Config, EditAnywhere, Category = "Battle") FName CommanderAppearanceId = TEXT("commander");
 
 	// ---------------- Profile
 	UPROPERTY(Config, EditAnywhere, Category = "Profile", meta = (ClampMin = "0")) int32 StartingGems = 3600;

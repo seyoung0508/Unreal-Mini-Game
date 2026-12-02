@@ -13,10 +13,10 @@
 
 namespace
 {
-	constexpr EAutomationTestFlags SATestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
+	constexpr EAutomationTestFlags SAProfileTestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAWalletTest, "SummonArena.Profile.Wallet", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAWalletTest, "SummonArena.Profile.Wallet", SAProfileTestFlags)
 bool FSAWalletTest::RunTest(const FString& Parameters)
 {
 	TStrongObjectPtr<USACurrencyWallet> Wallet(NewObject<USACurrencyWallet>(GetTransientPackage()));
@@ -31,7 +31,7 @@ bool FSAWalletTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSARosterTest, "SummonArena.Profile.RosterDuplicateLevelUp", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSARosterTest, "SummonArena.Profile.RosterDuplicateLevelUp", SAProfileTestFlags)
 bool FSARosterTest::RunTest(const FString& Parameters)
 {
 	TStrongObjectPtr<USAMonsterRoster> Roster(NewObject<USAMonsterRoster>(GetTransientPackage()));
@@ -57,7 +57,7 @@ bool FSARosterTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAFormationTest, "SummonArena.Profile.FormationMaxThree", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAFormationTest, "SummonArena.Profile.FormationMaxThree", SAProfileTestFlags)
 bool FSAFormationTest::RunTest(const FString& Parameters)
 {
 	TStrongObjectPtr<USATeamFormation> Formation(NewObject<USATeamFormation>(GetTransientPackage()));
@@ -81,7 +81,7 @@ bool FSAFormationTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAProfileRoundTripTest, "SummonArena.Profile.SaveLoadRoundTrip", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAProfileRoundTripTest, "SummonArena.Profile.SaveLoadRoundTrip", SAProfileTestFlags)
 bool FSAProfileRoundTripTest::RunTest(const FString& Parameters)
 {
 	UObject* Outer = GetTransientPackage();

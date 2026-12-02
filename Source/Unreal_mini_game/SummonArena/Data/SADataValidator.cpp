@@ -2,6 +2,8 @@
 #include "SummonArena/Data/SAMonsterCatalog.h"
 #include "SummonArena/Data/SAEnemyCatalog.h"
 #include "SummonArena/Data/SASkillCatalog.h"
+#include "SummonArena/Data/SAAppearanceCatalog.h"
+#include "SummonArena/Data/SAItemCatalog.h"
 
 FSADataValidationReport FSADataValidator::Validate(const FSADataValidationInput& Input)
 {
@@ -15,6 +17,7 @@ FSADataValidationReport FSADataValidator::Validate(const FSADataValidationInput&
 	ValidateUnits(Input.Monsters->GetAllMonsters(), TEXT("Monster"), Input, true, Report);
 	ValidateUnits(Input.Enemies->GetAllEnemies(), TEXT("Enemy"), Input, false, Report);
 	ValidateSkills(Input, Report);
+	ValidateItems(Input, Report);
 
 	// 가챠 풀: 등급마다 최소 1종
 	for (const ESARarity Rarity : { ESARarity::R, ESARarity::SR, ESARarity::SSR })
@@ -94,6 +97,11 @@ void FSADataValidator::ValidateUnits(const TArray<FSAMonsterDefinition>& Units, 
 			Report.Errors.Add(FString::Printf(TEXT("%s: SkillId '%s' not found in skill data."), *Where, *Def.SkillId.ToString()));
 		}
 
+		if (Input.Appearances && !Input.Appearances->FindAppearance(Def.AppearanceId))
+		{
+			Report.Errors.Add(FString::Printf(TEXT("%s: AppearanceId '%s' not found."), *Where, *Def.AppearanceId.ToString()));
+		}
+
 		if (Input.KnownAttackTypes.Num() > 0 && !Input.KnownAttackTypes.Contains(Def.BasicAttack.Type))
 		{
 			Report.Errors.Add(FString::Printf(TEXT("%s: unknown attack type '%s'."), *Where, *Def.BasicAttack.Type.ToString()));
@@ -124,29 +132,60 @@ void FSADataValidator::ValidateSkills(const FSADataValidationInput& Input, FSADa
 		{
 			Report.Errors.Add(Where + TEXT(": Cost must be >= 0."));
 		}
-		if (Skill.Targeting.Type.IsNone())
-		{
-			Report.Errors.Add(Where + TEXT(": Targeting.Type is empty."));
-		}
-		else if (Input.KnownTargetingTypes.Num() > 0 && !Input.KnownTargetingTypes.Contains(Skill.Targeting.Type))
-		{
-			Report.Errors.Add(FString::Printf(TEXT("%s: unknown targeting type '%s'."), *Where, *Skill.Targeting.Type.ToString()));
-		}
+		ValidateEffectList(Where, Skill.Targeting, Skill.Effects, Input, Report);
+	}
+}
 
-		if (Skill.Effects.Num() == 0)
+void FSADataValidator::ValidateItems(const FSADataValidationInput& Input, FSADataValidationReport& Report)
+{
+	if (!Input.Items)
+	{
+		return;
+	}
+	TSet<FName> SeenIds;
+	const TArray<FSAItemDefinition>& Items = Input.Items->GetAllItems();
+	for (int32 Index = 0; Index < Items.Num(); ++Index)
+	{
+		const FSAItemDefinition& Item = Items[Index];
+		const FString Where = FString::Printf(TEXT("Item[%d] '%s'"), Index, *Item.Id.ToString());
+		if (Item.Id.IsNone() || SeenIds.Contains(Item.Id))
 		{
-			Report.Errors.Add(Where + TEXT(": at least one effect is required."));
+			Report.Errors.Add(Where + TEXT(": Id is empty or duplicated."));
 		}
-		for (const FSASkillEffectSpec& Effect : Skill.Effects)
+		SeenIds.Add(Item.Id);
+		if (Item.DropWeight < 0.f)
 		{
-			if (Effect.Type.IsNone())
-			{
-				Report.Errors.Add(Where + TEXT(": effect Type is empty."));
-			}
-			else if (Input.KnownEffectTypes.Num() > 0 && !Input.KnownEffectTypes.Contains(Effect.Type))
-			{
-				Report.Errors.Add(FString::Printf(TEXT("%s: unknown effect type '%s'."), *Where, *Effect.Type.ToString()));
-			}
+			Report.Errors.Add(Where + TEXT(": DropWeight must be >= 0."));
+		}
+		ValidateEffectList(Where, Item.Targeting, Item.Effects, Input, Report);
+	}
+}
+
+void FSADataValidator::ValidateEffectList(const FString& Where, const FSASkillTargeting& Targeting, const TArray<FSASkillEffectSpec>& Effects,
+	const FSADataValidationInput& Input, FSADataValidationReport& Report)
+{
+	if (Targeting.Type.IsNone())
+	{
+		Report.Errors.Add(Where + TEXT(": Targeting.Type is empty."));
+	}
+	else if (Input.KnownTargetingTypes.Num() > 0 && !Input.KnownTargetingTypes.Contains(Targeting.Type))
+	{
+		Report.Errors.Add(FString::Printf(TEXT("%s: unknown targeting type '%s'."), *Where, *Targeting.Type.ToString()));
+	}
+
+	if (Effects.Num() == 0)
+	{
+		Report.Errors.Add(Where + TEXT(": at least one effect is required."));
+	}
+	for (const FSASkillEffectSpec& Effect : Effects)
+	{
+		if (Effect.Type.IsNone())
+		{
+			Report.Errors.Add(Where + TEXT(": effect Type is empty."));
+		}
+		else if (Input.KnownEffectTypes.Num() > 0 && !Input.KnownEffectTypes.Contains(Effect.Type))
+		{
+			Report.Errors.Add(FString::Printf(TEXT("%s: unknown effect type '%s'."), *Where, *Effect.Type.ToString()));
 		}
 	}
 }

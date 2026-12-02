@@ -13,7 +13,7 @@
 
 namespace
 {
-	constexpr EAutomationTestFlags SATestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
+	constexpr EAutomationTestFlags SADataTestFlags = EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter;
 
 	FSADataValidationReport ValidateCatalogs(const USAMonsterCatalog* Monsters, const USAEnemyCatalog* Enemies, const USASkillCatalog* Skills)
 	{
@@ -26,7 +26,7 @@ namespace
 	}
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAProjectDataTest, "SummonArena.Data.ProjectJsonIsValid", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAProjectDataTest, "SummonArena.Data.ProjectJsonIsValid", SADataTestFlags)
 bool FSAProjectDataTest::RunTest(const FString& Parameters)
 {
 	const USASettings* Settings = GetDefault<USASettings>();
@@ -78,7 +78,7 @@ bool FSAProjectDataTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAFallbackDataTest, "SummonArena.Data.FallbackIsValid", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAFallbackDataTest, "SummonArena.Data.FallbackIsValid", SADataTestFlags)
 bool FSAFallbackDataTest::RunTest(const FString& Parameters)
 {
 	UObject* Outer = GetTransientPackage();
@@ -100,7 +100,7 @@ bool FSAFallbackDataTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAValidatorCatchesErrorsTest, "SummonArena.Data.ValidatorCatchesErrors", SATestFlags)
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAValidatorCatchesErrorsTest, "SummonArena.Data.ValidatorCatchesErrors", SADataTestFlags)
 bool FSAValidatorCatchesErrorsTest::RunTest(const FString& Parameters)
 {
 	UObject* Outer = GetTransientPackage();

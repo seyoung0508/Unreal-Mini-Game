@@ -1,0 +1,854 @@
+{
+  "Appearances": [
+    {
+      "Id": "striker",
+      "CapsuleRadius": 45,
+      "CapsuleHalfHeight": 80,
+      "Parts": [
+        {
+          "Shape": "Cube",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 45
+          },
+          "Scale": {
+            "X": 0.65,
+            "Y": 0.65,
+            "Z": 0.9
+          },
+          "Color": "Element",
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 45,
+            "Roll": 0
+          }
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 115
+          },
+          "Scale": {
+            "X": 0.55,
+            "Y": 0.55,
+            "Z": 0.55
+          },
+          "Color": "ElementLight"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": -10,
+            "Z": 120
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": 10,
+            "Z": 120
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 153
+          },
+          "Scale": {
+            "X": 0.3,
+            "Y": 0.3,
+            "Z": 0.3
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.8,
+            "B": 0.2,
+            "A": 1.0
+          },
+          "MinRarity": "SSR"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 149
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.85,
+            "B": 0.4,
+            "A": 1.0
+          },
+          "MinRarity": "SR"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": -18,
+            "Z": 145
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 18,
+            "Z": 145
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        }
+      ]
+    },
+    {
+      "Id": "tank",
+      "CapsuleRadius": 55,
+      "CapsuleHalfHeight": 82,
+      "Parts": [
+        {
+          "Shape": "Cube",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 48
+          },
+          "Scale": {
+            "X": 1,
+            "Y": 1,
+            "Z": 0.95
+          },
+          "Color": "Element"
+        },
+        {
+          "Shape": "Cube",
+          "Offset": {
+            "X": 45,
+            "Y": 0,
+            "Z": 50
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.8,
+            "Z": 0.7
+          },
+          "Color": "ElementDark"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 120
+          },
+          "Scale": {
+            "X": 0.55,
+            "Y": 0.55,
+            "Z": 0.55
+          },
+          "Color": "ElementLight"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": -10,
+            "Z": 125
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": 10,
+            "Z": 125
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 158
+          },
+          "Scale": {
+            "X": 0.3,
+            "Y": 0.3,
+            "Z": 0.3
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.8,
+            "B": 0.2,
+            "A": 1.0
+          },
+          "MinRarity": "SSR"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 154
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.85,
+            "B": 0.4,
+            "A": 1.0
+          },
+          "MinRarity": "SR"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": -18,
+            "Z": 150
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 18,
+            "Z": 150
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        }
+      ]
+    },
+    {
+      "Id": "shooter",
+      "CapsuleRadius": 40,
+      "CapsuleHalfHeight": 82,
+      "Parts": [
+        {
+          "Shape": "Cylinder",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 50
+          },
+          "Scale": {
+            "X": 0.6,
+            "Y": 0.6,
+            "Z": 1.0
+          },
+          "Color": "Element"
+        },
+        {
+          "Shape": "Cylinder",
+          "Offset": {
+            "X": 40,
+            "Y": 0,
+            "Z": 70
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.5
+          },
+          "Color": "Fixed",
+          "Rotation": {
+            "Pitch": -90,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "FixedColor": {
+            "R": 0.15,
+            "G": 0.15,
+            "B": 0.18,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 125
+          },
+          "Scale": {
+            "X": 0.55,
+            "Y": 0.55,
+            "Z": 0.55
+          },
+          "Color": "ElementLight"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": -10,
+            "Z": 130
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": 10,
+            "Z": 130
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 163
+          },
+          "Scale": {
+            "X": 0.3,
+            "Y": 0.3,
+            "Z": 0.3
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.8,
+            "B": 0.2,
+            "A": 1.0
+          },
+          "MinRarity": "SSR"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 159
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.85,
+            "B": 0.4,
+            "A": 1.0
+          },
+          "MinRarity": "SR"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": -18,
+            "Z": 155
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 18,
+            "Z": 155
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        }
+      ]
+    },
+    {
+      "Id": "healer",
+      "CapsuleRadius": 45,
+      "CapsuleHalfHeight": 80,
+      "Parts": [
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 47
+          },
+          "Scale": {
+            "X": 0.85,
+            "Y": 0.85,
+            "Z": 0.95
+          },
+          "Color": "Element"
+        },
+        {
+          "Shape": "Cylinder",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 168
+          },
+          "Scale": {
+            "X": 0.5,
+            "Y": 0.5,
+            "Z": 0.02
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.95,
+            "B": 0.6,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 120
+          },
+          "Scale": {
+            "X": 0.55,
+            "Y": 0.55,
+            "Z": 0.55
+          },
+          "Color": "ElementLight"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": -10,
+            "Z": 125
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 24,
+            "Y": 10,
+            "Z": 125
+          },
+          "Scale": {
+            "X": 0.12,
+            "Y": 0.12,
+            "Z": 0.12
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 158
+          },
+          "Scale": {
+            "X": 0.3,
+            "Y": 0.3,
+            "Z": 0.3
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.8,
+            "B": 0.2,
+            "A": 1.0
+          },
+          "MinRarity": "SSR"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 154
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.85,
+            "B": 0.4,
+            "A": 1.0
+          },
+          "MinRarity": "SR"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": -18,
+            "Z": 150
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 18,
+            "Z": 150
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        }
+      ]
+    },
+    {
+      "Id": "slime",
+      "CapsuleRadius": 50,
+      "CapsuleHalfHeight": 50,
+      "Parts": [
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 38
+          },
+          "Scale": {
+            "X": 1.0,
+            "Y": 1.0,
+            "Z": 0.75
+          },
+          "Color": "Element"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 40,
+            "Y": -14,
+            "Z": 52
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 40,
+            "Y": 14,
+            "Z": 52
+          },
+          "Scale": {
+            "X": 0.14,
+            "Y": 0.14,
+            "Z": 0.14
+          },
+          "Color": "Eye"
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": -18,
+            "Z": 80
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 18,
+            "Z": 80
+          },
+          "Scale": {
+            "X": 0.15,
+            "Y": 0.15,
+            "Z": 0.35
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.9,
+            "G": 0.05,
+            "B": 0.05,
+            "A": 1.0
+          },
+          "bBossOnly": true
+        }
+      ]
+    },
+    {
+      "Id": "commander",
+      "CapsuleRadius": 40,
+      "CapsuleHalfHeight": 95,
+      "Parts": [
+        {
+          "Shape": "Cylinder",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 55
+          },
+          "Scale": {
+            "X": 0.55,
+            "Y": 0.55,
+            "Z": 1.1
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.08,
+            "G": 0.12,
+            "B": 0.35,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 135
+          },
+          "Scale": {
+            "X": 0.5,
+            "Y": 0.5,
+            "Z": 0.5
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 1,
+            "G": 0.85,
+            "B": 0.72,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Cone",
+          "Offset": {
+            "X": 0,
+            "Y": 0,
+            "Z": 175
+          },
+          "Scale": {
+            "X": 0.6,
+            "Y": 0.6,
+            "Z": 0.45
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.95,
+            "G": 0.95,
+            "B": 1,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Cylinder",
+          "Offset": {
+            "X": 20,
+            "Y": 40,
+            "Z": 80
+          },
+          "Scale": {
+            "X": 0.06,
+            "Y": 0.06,
+            "Z": 1.4
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.45,
+            "G": 0.3,
+            "B": 0.15,
+            "A": 1.0
+          }
+        },
+        {
+          "Shape": "Sphere",
+          "Offset": {
+            "X": 20,
+            "Y": 40,
+            "Z": 155
+          },
+          "Scale": {
+            "X": 0.2,
+            "Y": 0.2,
+            "Z": 0.2
+          },
+          "Color": "Fixed",
+          "FixedColor": {
+            "R": 0.4,
+            "G": 0.9,
+            "B": 1,
+            "A": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

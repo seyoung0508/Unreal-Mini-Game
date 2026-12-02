@@ -39,6 +39,51 @@ enum class ESARole : uint8
 	Healer
 };
 
+/** 진영 */
+UENUM(BlueprintType)
+enum class ESATeam : uint8
+{
+	Ally,
+	Enemy
+};
+
+/** 엔진 기본 도형 (/Engine/BasicShapes) */
+UENUM(BlueprintType)
+enum class ESAShape : uint8
+{
+	Sphere,
+	Cube,
+	Cylinder,
+	Cone,
+	Plane
+};
+
+/** 외형 부품 색 결정 규칙 */
+UENUM(BlueprintType)
+enum class ESAColorSource : uint8
+{
+	Element,        // 속성 색
+	ElementLight,   // 속성 색 + 흰색 25%
+	ElementDark,    // 속성 색 x 0.5
+	Rarity,         // 등급 색
+	Eye,            // 아군 검정 / 적 빨강
+	Fixed           // FixedColor 사용
+};
+
+/** 코드로 생성하는 이펙트 종류 (Skills.json 의 FxPreset 문자열과 이름이 같다) */
+UENUM(BlueprintType)
+enum class ESAFxPreset : uint8
+{
+	None,
+	Burst,
+	HitSpark,
+	Shockwave,
+	SummonPillar,
+	Heal,
+	Buff,
+	Death
+};
+
 /** 전투 능력치 */
 USTRUCT(BlueprintType)
 struct UNREAL_MINI_GAME_API FSAStatBlock
@@ -128,6 +173,65 @@ struct UNREAL_MINI_GAME_API FSASkillDefinition
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Skill") FName FxPreset;
 };
 
+/** 시간제한 능력치 배율 (버프/디버프) */
+USTRUCT(BlueprintType)
+struct UNREAL_MINI_GAME_API FSAStatModifier
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats") float AttackMultiplier = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats") float DefenseMultiplier = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Stats") float Duration = 5.f;
+};
+
+/** 외형 부품 1개 (기본 도형 + 위치/크기/색 규칙) */
+USTRUCT(BlueprintType)
+struct UNREAL_MINI_GAME_API FSAAppearancePart
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") ESAShape Shape = ESAShape::Sphere;
+	/** 발바닥 기준 위치 (cm) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FVector Offset = FVector::ZeroVector;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FVector Scale = FVector::OneVector;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FRotator Rotation = FRotator::ZeroRotator;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") ESAColorSource Color = ESAColorSource::Element;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FLinearColor FixedColor = FLinearColor::White;
+	/** 이 등급 이상일 때만 표시 (SSR 왕관 등) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") ESARarity MinRarity = ESARarity::R;
+	/** 보스일 때만 표시 (뿔 등) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") bool bBossOnly = false;
+};
+
+/** 외형 프리셋 (Appearances.json) */
+USTRUCT(BlueprintType)
+struct UNREAL_MINI_GAME_API FSAAppearanceDefinition
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FName Id;
+	/** 충돌 캡슐 (BodyScale 적용 전) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") float CapsuleRadius = 45.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") float CapsuleHalfHeight = 80.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") TArray<FSAAppearancePart> Parts;
+};
+
+/** 전투 중 드롭 아이템 (Items.json). 효과는 스킬 효과 클래스를 그대로 재사용 */
+USTRUCT(BlueprintType)
+struct UNREAL_MINI_GAME_API FSAItemDefinition
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FName Id;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FString Label;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FLinearColor Color = FLinearColor::White;
+	/** 드롭 가중치 (0 = 드롭 안 됨) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") float DropWeight = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FSASkillTargeting Targeting;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") TArray<FSASkillEffectSpec> Effects;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item") FName FxPreset;
+};
+
 /** ---- JSON 파일 최상위 구조 ---- */
 USTRUCT()
 struct UNREAL_MINI_GAME_API FSAMonsterDataFile
@@ -148,6 +252,20 @@ struct UNREAL_MINI_GAME_API FSASkillDataFile
 {
 	GENERATED_BODY()
 	UPROPERTY() TArray<FSASkillDefinition> Skills;
+};
+
+USTRUCT()
+struct UNREAL_MINI_GAME_API FSAAppearanceDataFile
+{
+	GENERATED_BODY()
+	UPROPERTY() TArray<FSAAppearanceDefinition> Appearances;
+};
+
+USTRUCT()
+struct UNREAL_MINI_GAME_API FSAItemDataFile
+{
+	GENERATED_BODY()
+	UPROPERTY() TArray<FSAItemDefinition> Items;
 };
 
 /** ---- 플레이어 진행 데이터 ---- */
@@ -222,3 +340,17 @@ struct UNREAL_MINI_GAME_API FSAGachaResult
 	UPROPERTY(BlueprintReadOnly, Category = "Gacha") bool bGuaranteed = false;
 	UPROPERTY(BlueprintReadOnly, Category = "Gacha") int32 LevelAfter = 1;
 };
+
+/** 색/라벨 표현 규칙 (UI 와 이펙트가 같은 규칙을 쓰도록 한 곳에 모음) */
+namespace SAStyle
+{
+	UNREAL_MINI_GAME_API FLinearColor ElementColor(ESAElement Element);
+	UNREAL_MINI_GAME_API FLinearColor RarityColor(ESARarity Rarity);
+	UNREAL_MINI_GAME_API FString RarityLabel(ESARarity Rarity);
+	UNREAL_MINI_GAME_API FString ElementLabel(ESAElement Element);
+}
+
+namespace SATeamUtil
+{
+	inline ESATeam Opposite(ESATeam Team) { return Team == ESATeam::Ally ? ESATeam::Enemy : ESATeam::Ally; }
+}
