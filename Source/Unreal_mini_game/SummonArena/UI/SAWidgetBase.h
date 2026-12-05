@@ -55,7 +55,7 @@ protected:
 	// ---- 레이아웃 헬퍼 ----
 	UTextBlock* MakeText(const FString& Text, int32 FontSize, const FLinearColor& Color = FLinearColor::White);
 	USACallbackButton* MakeButton(const FString& Label, TFunction<void()> OnClick, const FLinearColor& Color = FLinearColor(0.1f, 0.25f, 0.6f), int32 FontSize = 22);
-	UBorder* MakePanel(UWidget* Content, const FLinearColor& Color, const FMargin& Padding = FMargin(16.f));
+	UBorder* MakePanel(UWidget* Content, const FLinearColor& Color, const FMargin& InPadding = FMargin(16.f));
 	UProgressBar* MakeBar(const FLinearColor& FillColor);
 	USizeBox* MakeSized(UWidget* Content, float Width, float Height);
 	UVerticalBox* MakeVBox();
@@ -63,8 +63,8 @@ protected:
 
 	static UCanvasPanelSlot* Place(UCanvasPanel* Canvas, UWidget* Widget, const FAnchors& Anchors, const FVector2D& Alignment,
 		const FVector2D& Position, const FVector2D& Size = FVector2D::ZeroVector);
-	static void AddToVBox(UVerticalBox* Box, UWidget* Child, const FMargin& Padding = FMargin(0.f, 4.f));
-	static void AddToHBox(UHorizontalBox* Box, UWidget* Child, const FMargin& Padding = FMargin(4.f, 0.f));
+	static void AddToVBox(UVerticalBox* Box, UWidget* Child, const FMargin& InPadding = FMargin(0.f, 4.f));
+	static void AddToHBox(UHorizontalBox* Box, UWidget* Child, const FMargin& InPadding = FMargin(4.f, 0.f));
 	static void SetLabel(UTextBlock* Text, const FString& Value);
 	static void SetTextColor(UTextBlock* Text, const FLinearColor& Color);
 

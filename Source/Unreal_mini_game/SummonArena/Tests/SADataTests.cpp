@@ -59,7 +59,7 @@ bool FSAProjectDataTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Rarity parsed"), Drake->Rarity == ESARarity::SSR);
 		TestTrue(TEXT("Element parsed"), Drake->Element == ESAElement::Light);
 		TestEqual(TEXT("Nested stats parsed"), Drake->Stats.Attack, 190.f);
-		TestEqual(TEXT("BasicAttack parsed"), Drake->BasicAttack.Type, FName(TEXT("Ranged")));
+		TestTrue(TEXT("BasicAttack parsed"), Drake->BasicAttack.Type == FName(TEXT("Ranged")));
 	}
 	const FSASkillDefinition* Riptide = Skills->FindSkill(TEXT("skill_riptide"));
 	TestNotNull(TEXT("skill_riptide exists"), Riptide);

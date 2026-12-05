@@ -72,11 +72,11 @@ USACallbackButton* USAWidgetBase::MakeButton(const FString& Label, TFunction<voi
 	return Button;
 }
 
-UBorder* USAWidgetBase::MakePanel(UWidget* Content, const FLinearColor& Color, const FMargin& Padding)
+UBorder* USAWidgetBase::MakePanel(UWidget* Content, const FLinearColor& Color, const FMargin& InPadding)
 {
 	UBorder* Border = Make<UBorder>();
 	Border->SetBrushColor(Color);
-	Border->SetPadding(Padding);
+	Border->SetPadding(InPadding);
 	if (Content)
 	{
 		Border->SetContent(Content);
@@ -138,17 +138,17 @@ UCanvasPanelSlot* USAWidgetBase::Place(UCanvasPanel* Canvas, UWidget* Widget, co
 	return CanvasSlot;
 }
 
-void USAWidgetBase::AddToVBox(UVerticalBox* Box, UWidget* Child, const FMargin& Padding)
+void USAWidgetBase::AddToVBox(UVerticalBox* Box, UWidget* Child, const FMargin& InPadding)
 {
 	UVerticalBoxSlot* BoxSlot = Box->AddChildToVerticalBox(Child);
-	BoxSlot->SetPadding(Padding);
+	BoxSlot->SetPadding(InPadding);
 	BoxSlot->SetHorizontalAlignment(HAlign_Fill);
 }
 
-void USAWidgetBase::AddToHBox(UHorizontalBox* Box, UWidget* Child, const FMargin& Padding)
+void USAWidgetBase::AddToHBox(UHorizontalBox* Box, UWidget* Child, const FMargin& InPadding)
 {
 	UHorizontalBoxSlot* BoxSlot = Box->AddChildToHorizontalBox(Child);
-	BoxSlot->SetPadding(Padding);
+	BoxSlot->SetPadding(InPadding);
 	BoxSlot->SetVerticalAlignment(VAlign_Fill);
 }
 
