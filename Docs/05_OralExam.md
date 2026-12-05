@@ -48,7 +48,7 @@ A. 개방-폐쇄 원칙입니다. `TSATypeRegistry` 가 시작할 때 `GetDerive
 A. 가챠를 다섯 개로 나눴습니다. 확률값은 `USAGachaRateTable`, 등급 추첨과 천장 규칙은 `USAGachaRoller`, 등급 안에서 몬스터 선택은 `USAGachaPoolSelector`, 젬 차감부터 보유 등록까지의 실행 순서는 `USAGachaTransaction`, 이들을 조립하는 건 `USAGachaSubsystem` 입니다. 예를 들어 확률이 바뀌면 확률표만, 픽업 배너를 추가하면 선택기만 바뀝니다.
 
 **Q3. BattleSession 은 하는 일이 많아 보이는데 SRP 위반 아닌가요?**
-A. 세션의 책임은 "전투 한 판의 순서 조율" 하나입니다. 스폰은 `USAUnitFactory`, 웨이브 타이밍은 `USAWaveDirector`, 웨이브 구성은 `USAWaveComposer`, 코스트는 `USASkillCostPool`, 승패 판정은 `USABattleRuleEvaluator`, 보상은 `USABattleRewards`, 드롭은 `USADropTable`, 생존자 조회는 `USACombatantRegistry` 가 맡습니다. 세션은 이들을 언제 호출할지만 결정하는 Mediator 입니다.
+A. 세션의 책임은 "전투 한 판의 순서 조율" 하나입니다. 스폰은 `USAUnitFactory`, 웨이브 타이밍은 `USAWaveDirector`, 웨이브 구성은 `USAWaveComposer`, 코스트는 `USABattleCostPool`, 승패 판정은 `USABattleRuleEvaluator`, 보상은 `USABattleRewards`, 드롭은 `USADropTable`, 생존자 조회는 `USACombatantRegistry` 가 맡습니다. 세션은 이들을 언제 호출할지만 결정하는 Mediator 입니다.
 
 **Q4. 리스코프 치환 원칙을 지킨 구체적인 예는?**
 A. 모든 `USASkillEffect` 는 "적용한 게 없으면 false 를 반환하고 상태를 남기지 않는다"는 계약을 지킵니다. 세션은 효과 종류를 모르고 결과만 보고, 실패하면 코스트를 소모하지 않습니다. 또 테스트에서 확률표를 SSR 0% 로 바꿔 끼워도 롤러가 그대로 동작해서 "50번째는 반드시 SSR" 을 결정적으로 검증했습니다. 유닛과 지휘관도 모두 `ISADamageable` 이라 투사체·스킬이 둘을 구분하지 않습니다.

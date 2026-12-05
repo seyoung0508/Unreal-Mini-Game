@@ -63,7 +63,7 @@ flowchart TB
 | Skills | 스킬/아이템 실행 | `USATargetingRule`, `USASkillEffect`, `FSASkillExecutor`, `USAStrategyRegistrySubsystem` |
 | Units | 유닛 조립체 | `ASAUnit`, `ASACommander`, `USAUnitBrainComponent`, `FSAAppearanceBuilder`, `USAHitFlashComponent`, `USAWorldHealthBarComponent` |
 | Items | 드롭 | `USADropTable`, `ASAItemPickup` |
-| Battle | 전투 1판 조율 | `ASABattleSession`, `USACombatantRegistry`, `USASkillCostPool`, `USAWaveDirector`, `USAWaveComposer`, `USABattleRuleEvaluator`, `USABattleRewards`, `USAUnitFactory` |
+| Battle | 전투 1판 조율 | `ASABattleSession`, `USACombatantRegistry`, `USABattleCostPool`, `USAWaveDirector`, `USAWaveComposer`, `USABattleRuleEvaluator`, `USABattleRewards`, `USAUnitFactory` |
 | FX | 절차적 이펙트 | `USAProceduralFxSubsystem`, `ASAFxActor`, `ASAParticleBurstActor`, `ASAFloatingTextActor` |
 | World | 맵/로비 | `ASAArenaBuilder`, `ASALobbyStage`, `ASADisplayMonster` |
 | Input | 런타임 입력 생성 | `FSARuntimeInputFactory` |
@@ -90,7 +90,7 @@ flowchart TB
 | `ISAModifiable` | AddStatModifier | Unit, Commander | StatModifier 효과 |
 | `ISAItemCollector` | CanCollectItems | **Commander 만** | 아이템 픽업 |
 | `ISACombatantQuery` | GetLivingCombatants | CombatantRegistry | AI, 타겟팅 규칙, 자동 조준 |
-| `ISASkillCostPool` | Get/TrySpend/AddCost | SkillCostPool | AddCost 효과, 세션 |
+| `ISASkillCostPool` | Get/TrySpend/AddCost | BattleCostPool | AddCost 효과, 세션 |
 | `ISARewardSink` | AddBonusGems | BattleRewards | AddGems 효과 |
 | `ISABattleCommands` | TryActivateTeamSkill | BattleSession | 지휘관 1/2/3, HUD 카드 |
 | `ISABattleStatus` | Stage/Wave/Enemies/Cost/HP/Slots 읽기 | BattleSession | 전투 HUD |
@@ -147,12 +147,12 @@ classDiagram
     ASABattleSession o-- USAWaveComposer
     ASABattleSession o-- USABattleRuleEvaluator
     ASABattleSession o-- USACombatantRegistry
-    ASABattleSession o-- USASkillCostPool
+    ASABattleSession o-- USABattleCostPool
     ASABattleSession o-- USABattleRewards
     ASABattleSession o-- USAUnitFactory
     ASABattleSession o-- FSASkillExecutor
     ISACombatantQuery <|.. USACombatantRegistry
-    ISASkillCostPool <|.. USASkillCostPool
+    ISASkillCostPool <|.. USABattleCostPool
     ISARewardSink <|.. USABattleRewards
     USADamageFormula <|-- USAElementalDamageFormula
     USAWaveComposer <|-- USAScalingWaveComposer
@@ -248,7 +248,7 @@ sequenceDiagram
 | 가챠 | 확률값(`RateTable`) / 등급 추첨(`Roller`) / 몬스터 선택(`PoolSelector`) / 실행 순서·원자성(`Transaction`) / 조립(`GachaSubsystem`) |
 | 프로필 | 젬(`Wallet`) / 보유(`Roster`) / 편성(`TeamFormation`) / 천장(`PityTracker`) / 변환(`ProfileMapper`) / 저장 매체(`ProfileStorage`) |
 | 데이터 | 파일 I/O(`FSAJsonLoader`) / 조회(`Catalog`) / 무결성(`DataValidator`) |
-| 전투 1판 | 조율만(`BattleSession`) ← 스폰(`UnitFactory`), 웨이브 타이밍(`WaveDirector`), 웨이브 구성(`WaveComposer`), 코스트(`SkillCostPool`), 보상(`BattleRewards`), 승패(`RuleEvaluator`), 드롭(`DropTable`), 생존자 조회(`CombatantRegistry`) |
+| 전투 1판 | 조율만(`BattleSession`) ← 스폰(`UnitFactory`), 웨이브 타이밍(`WaveDirector`), 웨이브 구성(`WaveComposer`), 코스트(`BattleCostPool`), 보상(`BattleRewards`), 승패(`RuleEvaluator`), 드롭(`DropTable`), 생존자 조회(`CombatantRegistry`) |
 | 유닛 | 체력(`HealthComponent`), 능력치·버프(`StatsComponent`), AI(`BrainComponent`), 외형(`AppearanceBuilder`), 색 플래시(`HitFlashComponent`), 머리 위 바(`WorldHealthBarComponent`), 피격 순서(`DamagePipeline`) |
 | 아이템 | 표시·획득 감지만(`ItemPickup`) / 드롭 확률(`DropTable`) / 효과 실행은 스킬 실행기 재사용 |
 | UI | 화면 교체·입력 모드(`ScreenRouter`) / 흐름 결정(`GameMode`) / 로비 연출(`LobbyStage`) / 표시(`Screens`) |

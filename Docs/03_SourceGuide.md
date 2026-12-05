@@ -180,7 +180,7 @@ S.Modifiers.Add(NewObject<UInputModifierNegate>(Context));        // 뒤
 | `Battle/SABattleSession` | 전투 1판 조율 (Mediator), `ISABattleCommands`/`ISABattleStatus` |
 | `Battle/SAUnitFactory` | 정의 + 레지스트리 + 서비스 → 유닛/지휘관 스폰·초기화 |
 | `Battle/SACombatantRegistry` | 생존 전투원 조회 (`ISACombatantQuery`) |
-| `Battle/SASkillCostPool` | 코스트 회복·소모 |
+| `Battle/SABattleCostPool` | 코스트 회복·소모 |
 | `Battle/SAWaveDirector` / `SAWaveComposer` | 웨이브 타이밍 / 웨이브 구성(보스 포함) |
 | `Battle/SABattleRuleEvaluator` | 승패 판정 (스냅샷 → Ongoing/Victory/Defeat) |
 | `Battle/SABattleRewards` | 보너스 젬 누적 + 최종 보상 |

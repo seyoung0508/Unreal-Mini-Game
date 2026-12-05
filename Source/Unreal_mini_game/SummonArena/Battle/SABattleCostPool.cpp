@@ -1,18 +1,18 @@
-#include "SummonArena/Battle/SASkillCostPool.h"
+#include "SummonArena/Battle/SABattleCostPool.h"
 
-void USASkillCostPool::Configure(float InMaxCost, float InRegenPerSecond, float InStartingCost)
+void USABattleCostPool::Configure(float InMaxCost, float InRegenPerSecond, float InStartingCost)
 {
 	MaxCost = FMath::Max(1.f, InMaxCost);
 	RegenPerSecond = FMath::Max(0.f, InRegenPerSecond);
 	Current = FMath::Clamp(InStartingCost, 0.f, MaxCost);
 }
 
-void USASkillCostPool::Tick(float DeltaSeconds)
+void USABattleCostPool::Tick(float DeltaSeconds)
 {
 	AddCost(RegenPerSecond * DeltaSeconds);
 }
 
-bool USASkillCostPool::TrySpendCost(float Amount)
+bool USABattleCostPool::TrySpendCost(float Amount)
 {
 	if (Amount < 0.f || Current + KINDA_SMALL_NUMBER < Amount)
 	{
@@ -22,7 +22,7 @@ bool USASkillCostPool::TrySpendCost(float Amount)
 	return true;
 }
 
-void USASkillCostPool::AddCost(float Amount)
+void USABattleCostPool::AddCost(float Amount)
 {
 	if (Amount > 0.f)
 	{

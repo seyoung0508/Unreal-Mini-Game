@@ -1,7 +1,7 @@
 #include "SummonArena/Battle/SABattleSession.h"
 #include "SummonArena/Battle/SABattleRewards.h"
 #include "SummonArena/Battle/SACombatantRegistry.h"
-#include "SummonArena/Battle/SASkillCostPool.h"
+#include "SummonArena/Battle/SABattleCostPool.h"
 #include "SummonArena/Battle/SAUnitFactory.h"
 #include "SummonArena/Battle/SAWaveComposer.h"
 #include "SummonArena/Battle/SAWaveDirector.h"
@@ -47,7 +47,7 @@ void ASABattleSession::SetDependencies(const FSABattleDependencies& InDependenci
 
 	WaveDirector = NewObject<USAWaveDirector>(this);
 	Combatants = NewObject<USACombatantRegistry>(this);
-	CostPool = NewObject<USASkillCostPool>(this);
+	CostPool = NewObject<USABattleCostPool>(this);
 	Rewards = NewObject<USABattleRewards>(this);
 	Rewards->Configure(Settings->VictoryBaseReward, Settings->VictoryRewardPerStage, Settings->DefeatReward);
 	DropTable = NewObject<USADropTable>(this);

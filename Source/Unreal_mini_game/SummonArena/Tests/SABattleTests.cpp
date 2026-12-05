@@ -5,7 +5,7 @@
 
 #include "SummonArena/Battle/SABattleRewards.h"
 #include "SummonArena/Battle/SABattleRuleEvaluator.h"
-#include "SummonArena/Battle/SASkillCostPool.h"
+#include "SummonArena/Battle/SABattleCostPool.h"
 #include "SummonArena/Battle/SAWaveComposer.h"
 #include "SummonArena/Battle/SAWaveDirector.h"
 #include "SummonArena/Combat/SADamageFormula.h"
@@ -151,7 +151,7 @@ bool FSAProjectDataWithTypesTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSACostPoolTest, "SummonArena.Battle.SkillCostPool", SABattleTestFlags)
 bool FSACostPoolTest::RunTest(const FString& Parameters)
 {
-	TStrongObjectPtr<USASkillCostPool> Pool(NewObject<USASkillCostPool>(GetTransientPackage()));
+	TStrongObjectPtr<USABattleCostPool> Pool(NewObject<USABattleCostPool>(GetTransientPackage()));
 	Pool->Configure(10.f, 1.f, 3.f);
 	TestFalse(TEXT("Cannot spend 4 with 3"), Pool->TrySpendCost(4.f));
 	Pool->Tick(1.f);

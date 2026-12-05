@@ -15,7 +15,7 @@ class USADamageFormula;
 class USAWaveComposer;
 class USAWaveDirector;
 class USACombatantRegistry;
-class USASkillCostPool;
+class USABattleCostPool;
 class USABattleRewards;
 class USADropTable;
 class USAUnitFactory;
@@ -82,7 +82,7 @@ private:
 	// 전투 상태 담당 객체
 	UPROPERTY() TObjectPtr<USAWaveDirector> WaveDirector;
 	UPROPERTY() TObjectPtr<USACombatantRegistry> Combatants;
-	UPROPERTY() TObjectPtr<USASkillCostPool> CostPool;
+	UPROPERTY() TObjectPtr<USABattleCostPool> CostPool;
 	UPROPERTY() TObjectPtr<USABattleRewards> Rewards;
 	UPROPERTY() TObjectPtr<USADropTable> DropTable;
 	UPROPERTY() TObjectPtr<USAUnitFactory> UnitFactory;
