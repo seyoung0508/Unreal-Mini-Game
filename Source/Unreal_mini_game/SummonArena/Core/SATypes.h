@@ -191,6 +191,10 @@ struct UNREAL_MINI_GAME_API FSAAppearancePart
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") ESAShape Shape = ESAShape::Sphere;
+	/** (선택) 기본 도형 대신 쓸 StaticMesh 에셋 경로. 예: "/Game/Monsters/SM_Slime.SM_Slime" (로드 실패 시 Shape 사용) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FString MeshAsset;
+	/** MeshAsset 사용 시 true = 에셋 원래 머티리얼 유지, false = Color 규칙으로 칠함 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") bool bKeepAssetMaterials = true;
 	/** 발바닥 기준 위치 (cm) */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FVector Offset = FVector::ZeroVector;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Appearance") FVector Scale = FVector::OneVector;
@@ -266,6 +270,14 @@ struct UNREAL_MINI_GAME_API FSAItemDataFile
 {
 	GENERATED_BODY()
 	UPROPERTY() TArray<FSAItemDefinition> Items;
+};
+
+/** 표시 문구 테이블 (Strings.json) */
+USTRUCT()
+struct UNREAL_MINI_GAME_API FSAStringTableFile
+{
+	GENERATED_BODY()
+	UPROPERTY() TMap<FString, FString> Strings;
 };
 
 /** ---- 플레이어 진행 데이터 ---- */

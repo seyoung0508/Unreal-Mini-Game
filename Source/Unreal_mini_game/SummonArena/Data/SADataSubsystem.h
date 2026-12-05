@@ -37,6 +37,7 @@ public:
 
 private:
 	void LoadCatalogs();
+	void LoadStrings();
 
 	UPROPERTY() TObjectPtr<USAMonsterCatalog> MonsterCatalog;
 	UPROPERTY() TObjectPtr<USAEnemyCatalog> EnemyCatalog;

@@ -84,7 +84,8 @@ $Required = @(
     "$ProjectName.uproject",
     'Config\DefaultEngine.ini', 'Config\DefaultGame.ini', 'Config\DefaultInput.ini',
     'Content\Data\Monsters.json', 'Content\Data\Enemies.json', 'Content\Data\Skills.json',
-    'Content\Data\Items.json', 'Content\Data\Appearances.json',
+    'Content\Data\Items.json', 'Content\Data\Appearances.json', 'Content\Data\Strings.json',
+    'Content\Fonts\Pretendard-Regular.ttf', 'Content\Characters\Mannequins\Meshes\SKM_Manny_Simple.uasset',
     "Source\$ProjectName.Target.cs", "Source\${ProjectName}Editor.Target.cs",
     "Source\$ProjectName\$ProjectName.Build.cs",
     "Source\$ProjectName\SummonArena\Game\SASummonArenaGameMode.cpp",
@@ -102,7 +103,7 @@ $NonAscii = Get-ChildItem $VP -Recurse | Where-Object { $_.FullName.Substring($V
 if ($NonAscii) { $NonAscii | Select-Object -First 10 | ForEach-Object { Fail "비영문 경로: $($_.FullName)" } }
 else { Ok "프로젝트 폴더/파일명 모두 영문" }
 
-foreach ($Json in @('Monsters', 'Enemies', 'Skills', 'Items', 'Appearances')) {
+foreach ($Json in @('Monsters', 'Enemies', 'Skills', 'Items', 'Appearances', 'Strings')) {
     try {
         Get-Content (Join-Path $VP "Content\Data\$Json.json") -Raw -Encoding UTF8 | ConvertFrom-Json | Out-Null
         Ok "$Json.json 파싱 성공"

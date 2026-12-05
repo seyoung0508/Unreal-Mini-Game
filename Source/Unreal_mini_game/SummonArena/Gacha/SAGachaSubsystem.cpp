@@ -1,4 +1,5 @@
 #include "SummonArena/Gacha/SAGachaSubsystem.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Gacha/SAGachaPoolSelector.h"
 #include "SummonArena/Gacha/SAGachaRateTable.h"
 #include "SummonArena/Gacha/SAGachaRoller.h"
@@ -97,14 +98,14 @@ FText USAGachaSubsystem::DescribeError(ESAGachaError Error, int32 Cost, int32 Ow
 	case ESAGachaError::None:
 		return FText::GetEmpty();
 	case ESAGachaError::NotEnoughGems:
-		return FText::Format(LOCTEXT("NotEnoughGems", "Not enough gems ({0} needed, {1} owned)."), FText::AsNumber(Cost), FText::AsNumber(OwnedGems));
+		return FText::FromString(SAText::Format(TEXT("error.not_enough_gems"), TEXT("Not enough gems ({0} needed, {1} owned)."), { Cost, OwnedGems }));
 	case ESAGachaError::InvalidCount:
-		return LOCTEXT("InvalidCount", "Invalid summon count.");
+		return FText::FromString(SAText::Get(TEXT("error.invalid_count"), TEXT("Invalid summon count.")));
 	case ESAGachaError::PoolEmpty:
-		return LOCTEXT("PoolEmpty", "No monsters available to summon.");
+		return FText::FromString(SAText::Get(TEXT("error.pool_empty"), TEXT("No monsters available to summon.")));
 	case ESAGachaError::NotInitialized:
 	default:
-		return LOCTEXT("NotInitialized", "Summon system is not ready.");
+		return FText::FromString(SAText::Get(TEXT("error.not_ready"), TEXT("Summon system is not ready.")));
 	}
 }
 

@@ -1,4 +1,5 @@
 #include "SummonArena/UI/Screens/SAGachaResultScreen.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "SummonArena/UI/Widgets/SAMonsterCardWidget.h"
 #include "SummonArena/Data/SAMonsterCatalog.h"
@@ -12,7 +13,7 @@
 void USAGachaResultScreen::BuildCanvas(UCanvasPanel* Canvas)
 {
 	UVerticalBox* Header = MakeVBox();
-	UTextBlock* Title = MakeText(TEXT("SUMMON RESULT"), 40, Gold());
+	UTextBlock* Title = MakeText(SAText::Get(TEXT("gacha.title"), TEXT("SUMMON RESULT")), 40, Gold());
 	Title->SetJustification(ETextJustify::Center);
 	AddToVBox(Header, Title);
 	SummaryText = MakeText(TEXT(""), 18, SoftGray());
@@ -24,7 +25,7 @@ void USAGachaResultScreen::BuildCanvas(UCanvasPanel* Canvas)
 	Grid->SetSlotPadding(FMargin(6.f));
 	Place(Canvas, Grid, FAnchors(0.5f, 0.5f), FVector2D(0.5f, 0.5f), FVector2D(0.f, 10.f));
 
-	USACallbackButton* Ok = MakeButton(TEXT("OK"), [this]()
+	USACallbackButton* Ok = MakeButton(SAText::Get(TEXT("common.ok"), TEXT("OK")), [this]()
 	{
 		if (ISAGameFlow* Flow = GetFlow()) { Flow->RequestReturnToLobby(); }
 	}, FLinearColor(0.1f, 0.4f, 0.8f), 26);
@@ -63,9 +64,9 @@ void USAGachaResultScreen::Refresh()
 		View.Element = Def ? Def->Element : ESAElement::Fire;
 		View.Role = Def ? Def->Role : ESARole::Striker;
 		View.Level = Result.LevelAfter;
-		View.Badge = Result.bIsNew ? TEXT("NEW!") : FString::Printf(TEXT("Lv.UP -> %d"), Result.LevelAfter);
+		View.Badge = Result.bIsNew ? SAText::Get(TEXT("gacha.new"), TEXT("NEW!")) : SAText::Format(TEXT("gacha.level_up"), TEXT("Lv.UP -> {0}"), { Result.LevelAfter });
 		View.BadgeColor = Result.bIsNew ? Gold() : FLinearColor(0.6f, 1.f, 0.7f);
-		View.Footer = Result.bGuaranteed ? TEXT("GUARANTEED") : FString();
+		View.Footer = Result.bGuaranteed ? SAText::Get(TEXT("gacha.guaranteed"), TEXT("GUARANTEED")) : FString();
 
 		USAMonsterCardWidget* Card = CreateWidget<USAMonsterCardWidget>(this, USAMonsterCardWidget::StaticClass());
 		Card->SetCard(View);
@@ -74,6 +75,6 @@ void USAGachaResultScreen::Refresh()
 		NewCount += Result.bIsNew ? 1 : 0;
 		Best = Result.Rarity > Best ? Result.Rarity : Best;
 	}
-	SetLabel(SummaryText, FString::Printf(TEXT("%d summoned   |   %d new   |   best: %s"),
-		Results.Num(), NewCount, *SAStyle::RarityLabel(Best)));
+	SetLabel(SummaryText, SAText::Format(TEXT("gacha.summary"), TEXT("{0} summoned   |   {1} new   |   best: {2}"),
+		{ Results.Num(), NewCount, SAText::Rarity(Best) }));
 }

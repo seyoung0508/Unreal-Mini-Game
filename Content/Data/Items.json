@@ -1,8 +1,8 @@
-{
+﻿{
   "Items": [
     {
       "Id": "item_heal",
-      "Label": "HEAL +20%",
+      "Label": "회복 +20%",
       "Color": {
         "R": 0.25,
         "G": 1,
@@ -26,7 +26,7 @@
     },
     {
       "Id": "item_cost",
-      "Label": "COST +3",
+      "Label": "코스트 +3",
       "Color": {
         "R": 0.2,
         "G": 0.6,
@@ -50,7 +50,7 @@
     },
     {
       "Id": "item_attack_up",
-      "Label": "ATK UP",
+      "Label": "공격력 증가",
       "Color": {
         "R": 1,
         "G": 0.45,
@@ -75,7 +75,7 @@
     },
     {
       "Id": "item_gem",
-      "Label": "GEM +40",
+      "Label": "보석 +40",
       "Color": {
         "R": 0.9,
         "G": 0.35,

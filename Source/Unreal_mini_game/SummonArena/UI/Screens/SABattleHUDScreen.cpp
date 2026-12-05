@@ -1,4 +1,5 @@
 #include "SummonArena/UI/Screens/SABattleHUDScreen.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "SummonArena/UI/Widgets/SAMonsterCardWidget.h"
 #include "Components/Border.h"
@@ -34,7 +35,7 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 
 	// ---- 좌상단: 지휘관 ----
 	UVerticalBox* CommanderBox = MakeVBox();
-	AddToVBox(CommanderBox, MakeText(TEXT("COMMANDER"), 18, GemColor()));
+	AddToVBox(CommanderBox, MakeText(SAText::Get(TEXT("hud.commander"), TEXT("COMMANDER")), 18, GemColor()));
 	CommanderBar = MakeBar(FLinearColor(0.3f, 0.85f, 1.f));
 	AddToVBox(CommanderBox, MakeSized(CommanderBar, 320.f, 18.f));
 	BonusText = MakeText(TEXT(""), 16, FLinearColor(0.9f, 0.5f, 1.f));
@@ -86,7 +87,7 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 	Place(Canvas, MakePanel(Bottom, PanelColor(), FMargin(12.f)), FAnchors(0.5f, 1.f), FVector2D(0.5f, 1.f), FVector2D(0.f, -16.f));
 
 	// ---- 우상단: 조작법 ----
-	UTextBlock* Help = MakeText(TEXT("WASD  Move\nSPACE / LMB  Shoot (auto aim)\n1 / 2 / 3  EX Skill (uses COST)\nWalk over items to pick up"), 14, SoftGray());
+	UTextBlock* Help = MakeText(SAText::Get(TEXT("hud.help"), TEXT("WASD  Move\nSPACE / LMB  Shoot (auto aim)\n1 / 2 / 3  EX Skill (uses COST)\nWalk over items to pick up")), 14, SoftGray());
 	Place(Canvas, MakePanel(Help, PanelColor(), FMargin(12.f)), FAnchors(1.f, 0.f), FVector2D(1.f, 0.f), FVector2D(-20.f, 16.f));
 }
 
@@ -124,15 +125,15 @@ void USABattleHUDScreen::Refresh()
 		return;
 	}
 
-	SetLabel(InfoText, FString::Printf(TEXT("STAGE %d      WAVE %d / %d      ENEMIES %d"),
-		BattleStatus->GetStage(), BattleStatus->GetCurrentWave(), BattleStatus->GetTotalWaves(), BattleStatus->GetEnemiesRemaining()));
+	SetLabel(InfoText, SAText::Format(TEXT("hud.info"), TEXT("STAGE {0}      WAVE {1} / {2}      ENEMIES {3}"),
+		{ BattleStatus->GetStage(), BattleStatus->GetCurrentWave(), BattleStatus->GetTotalWaves(), BattleStatus->GetEnemiesRemaining() }));
 	CommanderBar->SetPercent(BattleStatus->GetCommanderHealthPercent());
-	SetLabel(BonusText, FString::Printf(TEXT("Bonus gems  +%d"), BattleStatus->GetBonusGems()));
+	SetLabel(BonusText, SAText::Format(TEXT("hud.bonus"), TEXT("Bonus gems  +{0}"), { BattleStatus->GetBonusGems() }));
 
 	// 코스트: 칸 단위로 채우고, 차는 중인 칸은 어둡게
 	const float Cost = BattleStatus->GetCurrentCost();
 	const float MaxCost = FMath::Max(1.f, BattleStatus->GetMaxCost());
-	SetLabel(CostText, FString::Printf(TEXT("COST  %.1f / %.0f"), Cost, MaxCost));
+	SetLabel(CostText, SAText::Format(TEXT("hud.cost"), TEXT("COST  {0} / {1}"), { FString::Printf(TEXT("%.1f"), Cost), FString::Printf(TEXT("%.0f"), MaxCost) }));
 	const float PerSegment = MaxCost / FMath::Max(1, CostSegments.Num());
 	for (int32 Index = 0; Index < CostSegments.Num(); ++Index)
 	{
@@ -157,11 +158,11 @@ void USABattleHUDScreen::Refresh()
 		const FSATeamSlotView& View = Views[Index];
 		Widgets.Button->SetVisibility(ESlateVisibility::Visible);
 
-		SetLabel(Widgets.Name, FString::Printf(TEXT("%s  Lv.%d%s"), *View.Name, View.Level, View.bAlive ? TEXT("") : TEXT("  KO")));
+		SetLabel(Widgets.Name, SAText::Format(TEXT("hud.slot_name"), TEXT("{0}  Lv.{1}"), { View.Name, View.Level }) + (View.bAlive ? FString() : SAText::Get(TEXT("hud.ko"), TEXT("  KO"))));
 		SetTextColor(Widgets.Name, View.bAlive ? SAStyle::RarityColor(View.Rarity) : FLinearColor(0.5f, 0.5f, 0.5f));
 		Widgets.Health->SetPercent(View.HealthPercent);
-		SetLabel(Widgets.Skill, FString::Printf(TEXT("EX  %s"), *View.SkillName));
-		SetLabel(Widgets.Cost, FString::Printf(TEXT("COST %.0f   [%d]"), View.SkillCost, Index + 1));
+		SetLabel(Widgets.Skill, SAText::Format(TEXT("hud.slot_skill"), TEXT("EX  {0}"), { View.SkillName }));
+		SetLabel(Widgets.Cost, SAText::Format(TEXT("hud.slot_cost"), TEXT("COST {0}   [{1}]"), { FString::Printf(TEXT("%.0f"), View.SkillCost), Index + 1 }));
 		SetTextColor(Widgets.Cost, View.bSkillAffordable ? GemColor() : FLinearColor(0.5f, 0.5f, 0.55f));
 
 		const FLinearColor ElementColor = SAStyle::ElementColor(View.Element);

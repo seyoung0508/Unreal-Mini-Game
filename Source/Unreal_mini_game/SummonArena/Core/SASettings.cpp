@@ -12,6 +12,9 @@ USASettings::USASettings()
 	CommanderStats.AttackRange = 1600.f;   // 자동 조준 거리
 	CommanderStats.AttackInterval = 0.3f;  // 사격 간격
 	CommanderStats.CritChance = 0.15f;
+
+	CommanderSkeletalMesh = FSoftObjectPath(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));
+	CommanderAnimClass = FSoftClassPath(TEXT("/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C"));
 }
 
 FString USASettings::ResolveContentPath(const FString& RelativePath)

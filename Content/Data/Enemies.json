@@ -1,8 +1,8 @@
-{
+﻿{
   "Enemies": [
     {
       "Id": "grunt_goo",
-      "Name": "Goo",
+      "Name": "끈적이",
       "Rarity": "R",
       "Element": "Water",
       "Role": "Healer",
@@ -25,7 +25,7 @@
     },
     {
       "Id": "grunt_brute",
-      "Name": "Brute",
+      "Name": "난폭자",
       "Rarity": "R",
       "Element": "Fire",
       "Role": "Tank",
@@ -48,7 +48,7 @@
     },
     {
       "Id": "grunt_wisp",
-      "Name": "Wisp",
+      "Name": "도깨비불",
       "Rarity": "R",
       "Element": "Dark",
       "Role": "Shooter",
@@ -71,7 +71,7 @@
     },
     {
       "Id": "grunt_thorn",
-      "Name": "Thornling",
+      "Name": "가시돌이",
       "Rarity": "R",
       "Element": "Nature",
       "Role": "Striker",
@@ -94,7 +94,7 @@
     },
     {
       "Id": "grunt_glare",
-      "Name": "Glare",
+      "Name": "섬광체",
       "Rarity": "R",
       "Element": "Light",
       "Role": "Shooter",

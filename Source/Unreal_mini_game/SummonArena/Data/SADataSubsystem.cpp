@@ -5,12 +5,15 @@
 #include "SummonArena/Data/SAItemCatalog.h"
 #include "SummonArena/Data/SAMonsterCatalog.h"
 #include "SummonArena/Data/SASkillCatalog.h"
+#include "SummonArena/Data/SAJsonLoader.h"
 #include "SummonArena/Core/SALog.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Core/SASettings.h"
 
 void USADataSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
+	LoadStrings();
 	LoadCatalogs();
 	Validate({}, {}, {}); // 타입 검사 없는 1차 검증 (참조/범위)
 }
@@ -87,4 +90,20 @@ const FSADataValidationReport& USADataSubsystem::Validate(const TSet<FName>& Kno
 	UE_LOG(LogSummonArena, Log, TEXT("Data validation (types checked: %s): %d errors, %d warnings"),
 		KnownEffectTypes.Num() > 0 ? TEXT("yes") : TEXT("no"), ValidationReport.Errors.Num(), ValidationReport.Warnings.Num());
 	return ValidationReport;
+}
+
+void USADataSubsystem::LoadStrings()
+{
+	FSAStringTableFile Table;
+	FString Error;
+	const FString Path = USASettings::ResolveContentPath(GetDefault<USASettings>()->StringDataFile);
+	if (FSAJsonLoader::LoadStruct(Path, Table, Error))
+	{
+		SAText::SetTable(Table.Strings);
+		UE_LOG(LogSummonArena, Log, TEXT("String table loaded: %d entries"), Table.Strings.Num());
+	}
+	else
+	{
+		UE_LOG(LogSummonArena, Warning, TEXT("String table not loaded (%s). Using English defaults."), *Error);
+	}
 }

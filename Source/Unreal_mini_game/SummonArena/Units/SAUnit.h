@@ -15,7 +15,7 @@ class USAWorldHealthBarComponent;
 class USADamageFormula;
 class USATargetSelector;
 class USAAttackBehavior;
-class UTextRenderComponent;
+class USAWorldTextComponent;
 
 /** 유닛 생성 시 주입되는 모든 것 (UnitFactory 가 채움) */
 struct FSAUnitSetup
@@ -89,7 +89,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USAHitFlashComponent> HitFlash;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> VisualRoot;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USAWorldHealthBarComponent> HealthBar;
-	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> NameTag;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USAWorldTextComponent> NameTag;
 
 	UPROPERTY() TObjectPtr<USADamageFormula> Formula;
 	UPROPERTY() TScriptInterface<ISAFxService> Fx;

@@ -1,4 +1,5 @@
 #include "SummonArena/UI/Widgets/SAMonsterCardWidget.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "Components/Border.h"
 #include "Components/SizeBox.h"
@@ -33,7 +34,7 @@ UWidget* USAMonsterCardWidget::BuildRoot()
 
 	UVerticalBox* Content = MakeVBox();
 
-	UTextBlock* RarityText = MakeText(SAStyle::RarityLabel(View.Rarity), View.Rarity == ESARarity::SSR ? 26 : 22, RarityColor);
+	UTextBlock* RarityText = MakeText(SAText::Rarity(View.Rarity), View.Rarity == ESARarity::SSR ? 26 : 22, RarityColor);
 	RarityText->SetJustification(ETextJustify::Center);
 	AddToVBox(Content, RarityText, FMargin(0.f, 0.f, 0.f, 2.f));
 
@@ -54,7 +55,7 @@ UWidget* USAMonsterCardWidget::BuildRoot()
 	NameText->SetJustification(ETextJustify::Center);
 	AddToVBox(Content, NameText);
 
-	UTextBlock* DetailText = MakeText(FString::Printf(TEXT("Lv.%d  %s"), View.Level, *SAStyle::ElementLabel(View.Element)), 13, ElementColor);
+	UTextBlock* DetailText = MakeText(FString::Printf(TEXT("Lv.%d  %s"), View.Level, *SAText::Element(View.Element)), 13, ElementColor);
 	DetailText->SetJustification(ETextJustify::Center);
 	AddToVBox(Content, DetailText);
 

@@ -1,4 +1,5 @@
 #include "SummonArena/Battle/SABattleSession.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Battle/SABattleRewards.h"
 #include "SummonArena/Battle/SACombatantRegistry.h"
 #include "SummonArena/Battle/SABattleCostPool.h"
@@ -110,7 +111,7 @@ bool ASABattleSession::StartBattle(const FSABattleSetup& Setup)
 	}
 
 	WaveDirector->Start(WaveComposer->GetWaveCount(Stage), GFirstWaveDelay);
-	ShowBanner(FString::Printf(TEXT("STAGE %d"), Stage), FLinearColor(1.f, 0.85f, 0.3f), 3.f);
+	ShowBanner(SAText::Format(TEXT("banner.stage"), TEXT("STAGE {0}"), { Stage }), FLinearColor(1.f, 0.85f, 0.3f), 3.f);
 	UE_LOG(LogSummonArena, Log, TEXT("Battle started: stage %d, %d allies, %d waves"), Stage, Allies.Num(), WaveDirector->GetTotalWaves());
 	return true;
 }
@@ -137,7 +138,7 @@ void ASABattleSession::SpawnNextWave()
 	}
 
 	const bool bFinal = !WaveDirector->HasMoreWaves();
-	ShowBanner(bFinal ? TEXT("FINAL WAVE!") : FString::Printf(TEXT("WAVE %d"), WaveDirector->GetWavesSpawned()),
+	ShowBanner(bFinal ? SAText::Get(TEXT("banner.final_wave"), TEXT("FINAL WAVE!")) : SAText::Format(TEXT("banner.wave"), TEXT("WAVE {0}"), { WaveDirector->GetWavesSpawned() }),
 		bFinal ? FLinearColor(1.f, 0.3f, 0.2f) : FLinearColor(1.f, 0.85f, 0.3f), 3.f);
 }
 
@@ -314,7 +315,7 @@ void ASABattleSession::FinishBattle(bool bVictory)
 		const FLinearColor Color = bVictory ? FLinearColor(1.f, 0.8f, 0.2f) : FLinearColor(0.5f, 0.1f, 0.1f);
 		PlayFx(ESAFxPreset::SummonPillar, Commander->GetActorLocation() - FVector(0.f, 0.f, 90.f), Color, 1.2f);
 	}
-	ShowBanner(bVictory ? TEXT("VICTORY!") : TEXT("DEFEAT..."), bVictory ? FLinearColor(1.f, 0.8f, 0.2f) : FLinearColor(1.f, 0.3f, 0.3f), 4.f);
+	ShowBanner(bVictory ? SAText::Get(TEXT("banner.victory"), TEXT("VICTORY!")) : SAText::Get(TEXT("banner.defeat"), TEXT("DEFEAT...")), bVictory ? FLinearColor(1.f, 0.8f, 0.2f) : FLinearColor(1.f, 0.3f, 0.3f), 4.f);
 
 	const int32 Reward = Rewards->CalculateReward(bVictory, Stage);
 	UE_LOG(LogSummonArena, Log, TEXT("Battle finished: %s, reward %d"), bVictory ? TEXT("VICTORY") : TEXT("DEFEAT"), Reward);

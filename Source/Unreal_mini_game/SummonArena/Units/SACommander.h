@@ -14,6 +14,7 @@ class USAStatsComponent;
 class USAHitFlashComponent;
 class USAWorldHealthBarComponent;
 class USADamageFormula;
+class USkeletalMesh;
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
@@ -24,6 +25,9 @@ struct FSACommanderSetup
 	FSAStatBlock Stats;
 	ESAElement Element = ESAElement::Light;
 	const FSAAppearanceDefinition* Appearance = nullptr;
+	/** 있으면 도형 대신 스켈레탈 메시 + 애니메이션 사용 */
+	USkeletalMesh* SkeletalMesh = nullptr;
+	UClass* AnimClass = nullptr;
 	USADamageFormula* Formula = nullptr;
 	TScriptInterface<ISACombatantQuery> Combatants;
 	TScriptInterface<ISABattleCommands> Commands;
@@ -80,6 +84,7 @@ private:
 	void RequestSkill(int32 SlotIndex);
 	void HandleDeath(AActor* DeadActor);
 	void HandleHealthChanged(float Current, float Max);
+	bool ApplySkeletalAppearance(USkeletalMesh* SkeletalMesh, UClass* AnimClass);
 	AActor* FindAimTarget() const;
 	void ShowText(const FString& Message, const FLinearColor& Color) const;
 

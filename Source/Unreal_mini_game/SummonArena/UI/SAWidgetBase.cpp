@@ -1,5 +1,6 @@
 #include "SummonArena/UI/SAWidgetBase.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
+#include "SummonArena/Core/SAFonts.h"
 #include "Components/Border.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
@@ -52,9 +53,7 @@ UTextBlock* USAWidgetBase::MakeText(const FString& Text, int32 FontSize, const F
 {
 	UTextBlock* Block = Make<UTextBlock>();
 	Block->SetText(FText::FromString(Text));
-	FSlateFontInfo FontInfo = Block->GetFont();
-	FontInfo.Size = FontSize;
-	Block->SetFont(FontInfo);
+	Block->SetFont(SAFonts::Make(FontSize)); // 한글 폰트 (없으면 엔진 기본)
 	Block->SetColorAndOpacity(FSlateColor(Color));
 	Block->SetShadowOffset(FVector2D(1.5f, 1.5f));
 	Block->SetShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f));

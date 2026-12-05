@@ -1,4 +1,5 @@
 #include "SummonArena/Game/SASummonArenaGameMode.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Battle/SABattleSession.h"
 #include "SummonArena/Battle/SABattleTypes.h"
 #include "SummonArena/Data/SADataSubsystem.h"
@@ -150,7 +151,7 @@ bool ASASummonArenaGameMode::RequestPull(int32 Count, FText& OutError)
 	USAGachaSubsystem* Gacha = GetGacha();
 	if (State != ESAFlowState::Lobby || !Gacha || !LobbyStage || !ScreenRouter)
 	{
-		OutError = LOCTEXT("CannotSummon", "Cannot summon right now.");
+		OutError = FText::FromString(SAText::Get(TEXT("error.cannot_summon"), TEXT("Cannot summon right now.")));
 		return false;
 	}
 

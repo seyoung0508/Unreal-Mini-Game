@@ -2,6 +2,7 @@
 #include "SummonArena/Core/SAAssets.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 
 FLinearColor FSAAppearanceBuilder::ResolveColor(const FSAAppearancePart& Part, const FSAAppearanceContext& Context)
 {
@@ -68,12 +69,29 @@ FSABuiltAppearance FSAAppearanceBuilder::Build(AActor* Owner, USceneComponent* V
 			continue;
 		}
 		const FLinearColor Color = ResolveColor(Part, Context);
-		SAAssets::ApplyShape(Mesh, Part.Shape, Color);
+		UStaticMesh* AssetMesh = Part.MeshAsset.IsEmpty() ? nullptr : LoadObject<UStaticMesh>(nullptr, *Part.MeshAsset);
+		const bool bKeepMaterials = AssetMesh && Part.bKeepAssetMaterials;
+		if (AssetMesh)
+		{
+			Mesh->SetStaticMesh(AssetMesh);
+			if (!bKeepMaterials)
+			{
+				SAAssets::ApplyColor(Mesh, Color);
+			}
+		}
+		else
+		{
+			SAAssets::ApplyShape(Mesh, Part.Shape, Color);
+		}
 		Mesh->SetRelativeLocation(Part.Offset);
 		Mesh->SetRelativeRotation(Part.Rotation);
 		Mesh->SetRelativeScale3D(Part.Scale);
-		Built.Parts.Add(Mesh);
-		Built.BaseColors.Add(Color);
+		// 원래 머티리얼을 유지하는 에셋은 색 플래시 대상에서 제외 (머티리얼을 덮어쓰지 않기 위해)
+		if (!bKeepMaterials)
+		{
+			Built.Parts.Add(Mesh);
+			Built.BaseColors.Add(Color);
+		}
 	}
 
 	const float Scale = FMath::Max(0.3f, Context.BodyScale);

@@ -5,7 +5,7 @@
 #include "SummonArena/Core/SATypes.h"
 #include "SADisplayMonster.generated.h"
 
-class UTextRenderComponent;
+class USAWorldTextComponent;
 
 /**
  * 로비/소환 연출용 "진열" 몬스터. 전투 로직(체력, AI, 충돌)이 전혀 없는 표시 전용 액터 (SRP).
@@ -25,7 +25,7 @@ public:
 private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> Root;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> VisualRoot;
-	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> NameTag;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USAWorldTextComponent> NameTag;
 
 	float Age = 0.f;
 	float SpawnScale = 1.f;

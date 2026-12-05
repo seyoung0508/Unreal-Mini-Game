@@ -1,4 +1,5 @@
 #include "SummonArena/UI/Screens/SALobbyScreen.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "SummonArena/Data/SAMonsterCatalog.h"
 #include "Components/CanvasPanel.h"
@@ -10,8 +11,8 @@ void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 {
 	// ---- 좌상단: 타이틀 + 플레이어 정보 ----
 	UVerticalBox* Info = MakeVBox();
-	AddToVBox(Info, MakeText(TEXT("SUMMON ARENA"), 46, Gold()));
-	AddToVBox(Info, MakeText(TEXT("Gacha Summon  x  3D Arena Battle"), 18, SoftGray()));
+	AddToVBox(Info, MakeText(SAText::Get(TEXT("lobby.title"), TEXT("SUMMON ARENA")), 46, Gold()));
+	AddToVBox(Info, MakeText(SAText::Get(TEXT("lobby.subtitle"), TEXT("Gacha Summon  x  3D Arena Battle")), 18, SoftGray()));
 	GemsText = MakeText(TEXT(""), 32, GemColor());
 	AddToVBox(Info, GemsText, FMargin(0.f, 18.f, 0.f, 4.f));
 	StageText = MakeText(TEXT(""), 22);
@@ -38,16 +39,16 @@ void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 	SetLabel(AddMenuButton([this]()
 	{
 		if (ISAGameFlow* Flow = GetFlow()) { Flow->RequestOpenFormation(); }
-	}, FLinearColor(0.1f, 0.35f, 0.7f)), TEXT("TEAM FORMATION"));
+	}, FLinearColor(0.1f, 0.35f, 0.7f)), SAText::Get(TEXT("lobby.formation"), TEXT("TEAM FORMATION")));
 	BattleLabel = AddMenuButton([this]()
 	{
 		if (ISAGameFlow* Flow = GetFlow()) { Flow->RequestStartBattle(); }
 	}, FLinearColor(0.75f, 0.25f, 0.1f));
-	SetLabel(AddMenuButton([this]() { OnResetClicked(); }, FLinearColor(0.25f, 0.25f, 0.3f)), TEXT("RESET SAVE"));
+	SetLabel(AddMenuButton([this]() { OnResetClicked(); }, FLinearColor(0.25f, 0.25f, 0.3f)), SAText::Get(TEXT("lobby.reset"), TEXT("RESET SAVE")));
 	SetLabel(AddMenuButton([this]()
 	{
 		if (ISAGameFlow* Flow = GetFlow()) { Flow->RequestQuit(); }
-	}, FLinearColor(0.15f, 0.15f, 0.18f)), TEXT("QUIT"));
+	}, FLinearColor(0.15f, 0.15f, 0.18f)), SAText::Get(TEXT("lobby.quit"), TEXT("QUIT")));
 	Place(Canvas, MakePanel(Menu, PanelColor(), FMargin(20.f)), FAnchors(1.f, 0.5f), FVector2D(1.f, 0.5f), FVector2D(-40.f, 0.f));
 
 	// ---- 하단: 확률 공지 + 메시지 ----
@@ -55,7 +56,7 @@ void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 	RatesText = MakeText(TEXT(""), 16, SoftGray());
 	RatesText->SetJustification(ETextJustify::Center);
 	AddToVBox(Bottom, RatesText);
-	MessageText = MakeText(TEXT("Summon monsters, build a team of 3, and clear the waves!"), 20);
+	MessageText = MakeText(SAText::Get(TEXT("lobby.welcome"), TEXT("Summon monsters, build a team of 3, and clear the waves!")), 20);
 	MessageText->SetJustification(ETextJustify::Center);
 	AddToVBox(Bottom, MessageText);
 	Place(Canvas, MakePanel(Bottom, PanelColor(), FMargin(18.f, 10.f)), FAnchors(0.5f, 1.f), FVector2D(0.5f, 1.f), FVector2D(0.f, -30.f));
@@ -76,12 +77,12 @@ void USALobbyScreen::Refresh()
 	TArray<FName> Team;
 	Profile->GetFormationIds(Team);
 
-	SetLabel(GemsText, FString::Printf(TEXT("GEMS  %d"), Profile->GetGems()));
-	SetLabel(StageText, FString::Printf(TEXT("Next Stage  %d"), Profile->GetCurrentStage()));
-	SetLabel(PityText, FString::Printf(TEXT("SSR Pity  %d / %d"), Profile->GetPullsSinceSSR(), Gacha->GetHardPity()));
-	SetLabel(CollectionText, FString::Printf(TEXT("Collection  %d / %d"), Owned.Num(), Monsters ? Monsters->GetAllMonsters().Num() : 0));
+	SetLabel(GemsText, SAText::Format(TEXT("lobby.gems"), TEXT("GEMS  {0}"), { Profile->GetGems() }));
+	SetLabel(StageText, SAText::Format(TEXT("lobby.stage"), TEXT("Next Stage  {0}"), { Profile->GetCurrentStage() }));
+	SetLabel(PityText, SAText::Format(TEXT("lobby.pity"), TEXT("SSR Pity  {0} / {1}"), { Profile->GetPullsSinceSSR(), Gacha->GetHardPity() }));
+	SetLabel(CollectionText, SAText::Format(TEXT("lobby.collection"), TEXT("Collection  {0} / {1}"), { Owned.Num(), Monsters ? Monsters->GetAllMonsters().Num() : 0 }));
 
-	FString TeamLine = TEXT("Team: ");
+	FString TeamLine = SAText::Get(TEXT("lobby.team"), TEXT("Team: "));
 	for (int32 Index = 0; Index < Team.Num(); ++Index)
 	{
 		const FSAMonsterDefinition* Def = Monsters ? Monsters->FindMonster(Team[Index]) : nullptr;
@@ -91,16 +92,19 @@ void USALobbyScreen::Refresh()
 	}
 	if (Team.Num() == 0)
 	{
-		TeamLine += TEXT("(empty - auto fill on battle)");
+		TeamLine += SAText::Get(TEXT("lobby.team_empty"), TEXT("(empty - auto fill on battle)"));
 	}
 	SetLabel(TeamText, TeamLine);
 
-	SetLabel(PullOneLabel, FString::Printf(TEXT("SUMMON x1   (%d)"), Gacha->GetPullCost(1)));
-	SetLabel(PullTenLabel, FString::Printf(TEXT("SUMMON x10  (%d)"), Gacha->GetPullCost(10)));
-	SetLabel(BattleLabel, FString::Printf(TEXT("START STAGE %d"), Profile->GetCurrentStage()));
-	SetLabel(RatesText, FString::Printf(TEXT("Rates  SSR %.1f%%  /  SR %.1f%%  /  R %.1f%%      10x summon guarantees SR+      SSR pity at %d"),
-		Gacha->GetRarityRate(ESARarity::SSR) * 100.f, Gacha->GetRarityRate(ESARarity::SR) * 100.f,
-		Gacha->GetRarityRate(ESARarity::R) * 100.f, Gacha->GetHardPity()));
+	SetLabel(PullOneLabel, SAText::Format(TEXT("lobby.summon1"), TEXT("SUMMON x1   ({0})"), { Gacha->GetPullCost(1) }));
+	SetLabel(PullTenLabel, SAText::Format(TEXT("lobby.summon10"), TEXT("SUMMON x10  ({0})"), { Gacha->GetPullCost(10) }));
+	SetLabel(BattleLabel, SAText::Format(TEXT("lobby.start"), TEXT("START STAGE {0}"), { Profile->GetCurrentStage() }));
+	SetLabel(RatesText, SAText::Format(TEXT("lobby.rates"),
+		TEXT("Rates  SSR {0}%  /  SR {1}%  /  R {2}%      10x summon guarantees SR+      SSR pity at {3}"),
+		{ FString::Printf(TEXT("%.1f"), Gacha->GetRarityRate(ESARarity::SSR) * 100.f),
+		  FString::Printf(TEXT("%.1f"), Gacha->GetRarityRate(ESARarity::SR) * 100.f),
+		  FString::Printf(TEXT("%.1f"), Gacha->GetRarityRate(ESARarity::R) * 100.f),
+		  Gacha->GetHardPity() }));
 }
 
 void USALobbyScreen::OnPullClicked(int32 Count)
@@ -123,7 +127,7 @@ void USALobbyScreen::OnResetClicked()
 	if (!bResetArmed)
 	{
 		bResetArmed = true;
-		ShowMessage(TEXT("Press RESET SAVE again to erase all progress."), FLinearColor(1.f, 0.5f, 0.3f));
+		ShowMessage(SAText::Get(TEXT("lobby.reset_confirm"), TEXT("Press RESET SAVE again to erase all progress.")), FLinearColor(1.f, 0.5f, 0.3f));
 		return;
 	}
 	if (ISAGameFlow* Flow = GetFlow())

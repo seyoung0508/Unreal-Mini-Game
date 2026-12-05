@@ -80,7 +80,7 @@ A. 네 가지입니다. ① 게임 에셋을 만들지 않고 전부 코드와 �
 A. `/Engine/BasicShapes` 의 구·큐브·실린더·원뿔을 `UStaticMeshComponent` 로 여러 개 붙이고, `BasicShapeMaterial` 의 Color 파라미터를 동적 머티리얼로 바꿉니다. 어떤 도형을 어디에 붙일지는 `Appearances.json` 데이터이고, `FSAAppearanceBuilder` 가 역할→몸통 모양, 속성→색, 등급→왕관, 보스→뿔 규칙으로 조립합니다.
 
 **Q13. 코드에서 경로로 불러오는 엔진 에셋은 패키지에 빠지지 않나요?**
-A. 맞습니다. `LoadObject` 로 문자열 경로를 쓰면 쿡커가 참조를 추적하지 못합니다. 그래서 `DirectoriesToAlwaysCook` 에 `/Engine/BasicShapes` 와 `/Engine/EngineFonts` 를 넣었습니다. JSON 은 에셋이 아니라서 `DirectoriesToAlwaysStageAsUFS` 로 pak 에 포함시켰고, 혹시 빠져도 내장 데이터로 실행되도록 폴백을 넣었습니다.
+A. 맞습니다. `LoadObject` 로 문자열 경로를 쓰면 쿡커가 참조를 추적하지 못합니다. 그래서 `DirectoriesToAlwaysCook` 에 `/Engine/BasicShapes`, `/Engine/EngineFonts`, 지휘관 마네킹 폴더를 넣었습니다. 한글 폰트 ttf 는 `DirectoriesToAlwaysStageAsNonUFS` 로 파일 그대로 배포합니다. JSON 은 에셋이 아니라서 `DirectoriesToAlwaysStageAsUFS` 로 pak 에 포함시켰고, 혹시 빠져도 내장 데이터로 실행되도록 폴백을 넣었습니다.
 
 **Q14. 맵 파일이 없는데 어떻게 게임이 실행되나요?**
 A. 시작 맵을 엔진에 기본으로 있는 빈 맵 `/Engine/Maps/Entry` 로 지정하고, 전역 게임모드 `ASASummonArenaGameMode` 가 BeginPlay 다음 틱에 아레나·로비·전투 세션을 스폰합니다. 바닥·벽·조명·하늘·안개까지 `ASAArenaBuilder` 가 컴포넌트로 만듭니다. 다음 틱에 하는 이유는 월드의 BeginPlay 처리가 끝난 뒤 스폰해야 스폰한 액터의 BeginPlay 가 바로 호출되기 때문입니다.
@@ -89,7 +89,7 @@ A. 시작 맵을 엔진에 기본으로 있는 빈 맵 `/Engine/Maps/Entry` 로 
 A. 두 가지입니다. `ASAFxActor` 는 도형 하나를 ease-out 으로 키우거나 줄이면서 색과 포인트 라이트를 페이드합니다(빛기둥, 충격파). `ASAParticleBurstActor` 는 인스턴스드 스태틱 메시로 작은 도형 N개를 한 번에 그리고, 각 입자의 속도·중력·공기저항·회전을 매 틱 직접 적분합니다. 피격 시 머티리얼 색을 순간 바꾸는 `USAHitFlashComponent` 도 있습니다. 모두 `ISAFxService` 뒤에 숨어 있습니다.
 
 **Q16. 위젯 블루프린트 없이 UI 는 어떻게 만들었나요? 한글은요?**
-A. `UUserWidget::RebuildWidget` 을 오버라이드해서 `WidgetTree->ConstructWidget` 으로 캔버스·텍스트·버튼을 코드로 조립합니다. 공통 헬퍼는 `USAWidgetBase` 에 있고 화면은 `BuildCanvas` 와 `Refresh` 만 구현합니다(템플릿 메서드). 버튼은 UFUNCTION 만 바인딩되므로 `USACallbackButton` 이 람다를 감쌉니다. 엔진 기본 폰트에 한글 글리프가 없어서, 폰트 에셋으로 용량을 늘리지 않고 게임 내 텍스트를 영어로 통일했습니다.
+A. `UUserWidget::RebuildWidget` 을 오버라이드해서 `WidgetTree->ConstructWidget` 으로 캔버스·텍스트·버튼을 코드로 조립합니다. 공통 헬퍼는 `USAWidgetBase` 에 있고 화면은 `BuildCanvas` 와 `Refresh` 만 구현합니다(템플릿 메서드). 버튼은 UFUNCTION 만 바인딩되므로 `USACallbackButton` 이 람다를 감쌉니다. 엔진 기본 폰트에는 한글 글리프가 없어서, 무료 오픈 폰트 Pretendard(SIL OFL) ttf 를 런타임에 `FCompositeFont` 로 로드해 `SAFonts::Make(크기)` 하나로 모든 텍스트에 적용했습니다. 문자열은 코드에 하드코딩하지 않고 `Strings.json` 의 키로 찾습니다(`SAText::Get/Format`). 그래서 다른 언어 파일로 바꾸기만 하면 번역이 됩니다. TextRender 는 한글을 못 그려서 머리 위 이름표·데미지 숫자는 화면 공간 `UWidgetComponent` 로 바꿨습니다.
 
 ### C. 시스템 구현 (17~20)
 

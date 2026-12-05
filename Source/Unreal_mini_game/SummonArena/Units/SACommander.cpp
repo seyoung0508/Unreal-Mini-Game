@@ -1,4 +1,5 @@
 #include "SummonArena/Units/SACommander.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Units/SAAppearanceBuilder.h"
 #include "SummonArena/Units/SAHitFlashComponent.h"
 #include "SummonArena/Units/SAWorldHealthBarComponent.h"
@@ -10,6 +11,10 @@
 #include "SummonArena/Input/SARuntimeInputFactory.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "Animation/AnimInstance.h"
+#include "SummonArena/Core/SAText.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
@@ -76,18 +81,44 @@ void ASACommander::InitializeCommander(const FSACommanderSetup& Setup)
 	Health->OnDeath.AddUObject(this, &ASACommander::HandleDeath);
 	Health->OnHealthChanged.AddUObject(this, &ASACommander::HandleHealthChanged);
 
-	FSAAppearanceContext Context;
-	Context.Element = Setup.Element;
-	Context.Team = ESATeam::Ally;
-	const FSABuiltAppearance Built = FSAAppearanceBuilder::Build(this, VisualRoot, Setup.Appearance, Context);
-	CapsuleHalfHeight = Built.CapsuleHalfHeight;
-	GetCapsuleComponent()->SetCapsuleSize(Built.CapsuleRadius, Built.CapsuleHalfHeight);
-	VisualRoot->SetRelativeLocation(FVector(0.f, 0.f, -Built.CapsuleHalfHeight));
-	HealthBar->SetRelativeLocation(FVector(0.f, 0.f, Built.CapsuleHalfHeight + 30.f));
+	if (!ApplySkeletalAppearance(Setup.SkeletalMesh, Setup.AnimClass))
+	{
+		// 마네킹이 없으면 데이터 기반 도형 외형
+		FSAAppearanceContext Context;
+		Context.Element = Setup.Element;
+		Context.Team = ESATeam::Ally;
+		const FSABuiltAppearance Built = FSAAppearanceBuilder::Build(this, VisualRoot, Setup.Appearance, Context);
+		CapsuleHalfHeight = Built.CapsuleHalfHeight;
+		GetCapsuleComponent()->SetCapsuleSize(Built.CapsuleRadius, Built.CapsuleHalfHeight);
+		VisualRoot->SetRelativeLocation(FVector(0.f, 0.f, -Built.CapsuleHalfHeight));
+		HitFlash->RegisterParts(Built.Parts, Built.BaseColors, VisualRoot, 1.f);
+	}
+	HealthBar->SetRelativeLocation(FVector(0.f, 0.f, CapsuleHalfHeight + 30.f));
 	HealthBar->SetFillColor(FLinearColor(0.3f, 0.85f, 1.f));
-	HitFlash->RegisterParts(Built.Parts, Built.BaseColors, VisualRoot, 1.f);
 
 	SetCombatEnabled(true);
+}
+
+bool ASACommander::ApplySkeletalAppearance(USkeletalMesh* SkeletalMesh, UClass* AnimClass)
+{
+	USkeletalMeshComponent* MeshComponent = GetMesh();
+	if (!SkeletalMesh || !MeshComponent)
+	{
+		return false;
+	}
+	// 템플릿 마네킹 기준: 캡슐 42 x 96, 메시는 발바닥이 캡슐 바닥, +Y 를 바라보므로 -90도 회전
+	CapsuleHalfHeight = 96.f;
+	GetCapsuleComponent()->SetCapsuleSize(42.f, CapsuleHalfHeight);
+	MeshComponent->SetSkeletalMeshAsset(SkeletalMesh);
+	if (AnimClass)
+	{
+		MeshComponent->SetAnimInstanceClass(AnimClass);
+	}
+	MeshComponent->SetRelativeLocation(FVector(0.f, 0.f, -CapsuleHalfHeight));
+	MeshComponent->SetRelativeRotation(FRotator(0.f, -90.f, 0.f));
+	MeshComponent->SetVisibility(true);
+	VisualRoot->SetVisibility(false, true);
+	return true;
 }
 
 void ASACommander::SetCombatEnabled(bool bEnabled)
@@ -221,7 +252,7 @@ void ASACommander::RequestSkill(int32 SlotIndex)
 	ISABattleCommands* BattleCommands = Commands.GetInterface();
 	if (BattleCommands && !BattleCommands->TryActivateTeamSkill(SlotIndex))
 	{
-		ShowText(TEXT("Not ready"), FLinearColor(0.7f, 0.7f, 0.75f));
+		ShowText(SAText::Get(TEXT("commander.not_ready"), TEXT("Not ready")), FLinearColor(0.7f, 0.7f, 0.75f));
 	}
 }
 
@@ -293,6 +324,7 @@ void ASACommander::HandleDeath(AActor* DeadActor)
 {
 	SetCombatEnabled(false);
 	VisualRoot->SetVisibility(false, true);
+	GetMesh()->SetVisibility(false);
 	HealthBar->SetVisibility(false, true);
 	if (ISAFxService* FxService = Fx.GetInterface())
 	{

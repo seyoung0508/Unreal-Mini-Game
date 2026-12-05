@@ -1,8 +1,8 @@
-{
+﻿{
   "Monsters": [
     {
       "Id": "aurora_drake",
-      "Name": "Aurora Drake",
+      "Name": "오로라 드레이크",
       "Rarity": "SSR",
       "Element": "Light",
       "Role": "Shooter",
@@ -25,7 +25,7 @@
     },
     {
       "Id": "inferno_titan",
-      "Name": "Inferno Titan",
+      "Name": "인페르노 타이탄",
       "Rarity": "SSR",
       "Element": "Fire",
       "Role": "Tank",
@@ -48,7 +48,7 @@
     },
     {
       "Id": "abyss_queen",
-      "Name": "Abyss Queen",
+      "Name": "심연의 여왕",
       "Rarity": "SSR",
       "Element": "Dark",
       "Role": "Healer",
@@ -71,7 +71,7 @@
     },
     {
       "Id": "tide_knight",
-      "Name": "Tide Knight",
+      "Name": "파도 기사",
       "Rarity": "SR",
       "Element": "Water",
       "Role": "Striker",
@@ -94,7 +94,7 @@
     },
     {
       "Id": "thorn_archer",
-      "Name": "Thorn Archer",
+      "Name": "가시 궁수",
       "Rarity": "SR",
       "Element": "Nature",
       "Role": "Shooter",
@@ -117,7 +117,7 @@
     },
     {
       "Id": "ember_fox",
-      "Name": "Ember Fox",
+      "Name": "불씨 여우",
       "Rarity": "SR",
       "Element": "Fire",
       "Role": "Striker",
@@ -140,7 +140,7 @@
     },
     {
       "Id": "moon_priest",
-      "Name": "Moon Priest",
+      "Name": "달의 사제",
       "Rarity": "SR",
       "Element": "Light",
       "Role": "Healer",
@@ -163,7 +163,7 @@
     },
     {
       "Id": "pebble_golem",
-      "Name": "Pebble Golem",
+      "Name": "조약돌 골렘",
       "Rarity": "R",
       "Element": "Nature",
       "Role": "Tank",
@@ -186,7 +186,7 @@
     },
     {
       "Id": "bubble_slime",
-      "Name": "Bubble Slime",
+      "Name": "방울 슬라임",
       "Rarity": "R",
       "Element": "Water",
       "Role": "Healer",
@@ -209,7 +209,7 @@
     },
     {
       "Id": "spark_imp",
-      "Name": "Spark Imp",
+      "Name": "불꽃 임프",
       "Rarity": "R",
       "Element": "Fire",
       "Role": "Shooter",
@@ -232,7 +232,7 @@
     },
     {
       "Id": "shade_bat",
-      "Name": "Shade Bat",
+      "Name": "그림자 박쥐",
       "Rarity": "R",
       "Element": "Dark",
       "Role": "Striker",
@@ -255,7 +255,7 @@
     },
     {
       "Id": "sun_sprout",
-      "Name": "Sun Sprout",
+      "Name": "햇살 새싹",
       "Rarity": "R",
       "Element": "Light",
       "Role": "Striker",

@@ -1,11 +1,10 @@
 #include "SummonArena/Items/SAItemPickup.h"
 #include "SummonArena/Core/SAAssets.h"
 #include "SummonArena/Core/SAInterfaces.h"
-#include "SummonArena/FX/SACameraFacing.h"
+#include "SummonArena/FX/SAWorldTextComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Components/TextRenderComponent.h"
 
 ASAItemPickup::ASAItemPickup()
 {
@@ -27,12 +26,9 @@ ASAItemPickup::ASAItemPickup()
 	Glow->SetAttenuationRadius(300.f);
 	Glow->SetCastShadows(false);
 
-	Label = CreateDefaultSubobject<UTextRenderComponent>(TEXT("Label"));
+	Label = CreateDefaultSubobject<USAWorldTextComponent>(TEXT("Label"));
 	Label->SetupAttachment(Trigger);
 	Label->SetRelativeLocation(FVector(0.f, 0.f, 70.f));
-	Label->SetHorizontalAlignment(EHTA_Center);
-	Label->SetWorldSize(22.f);
-	Label->SetCastShadow(false);
 
 	InitialLifeSpan = 15.f;
 }
@@ -44,8 +40,7 @@ void ASAItemPickup::InitPickup(const FSAItemDefinition& InItem, FSAOnItemCollect
 
 	SAAssets::ApplyShape(Mesh, ESAShape::Cube, Item.Color);
 	Glow->SetLightColor(Item.Color);
-	Label->SetText(FText::FromString(Item.Label));
-	Label->SetTextRenderColor(Item.Color.ToFColor(true));
+	Label->SetWorldText(Item.Label, Item.Color, 13);
 
 	Trigger->OnComponentBeginOverlap.AddDynamic(this, &ASAItemPickup::HandleOverlap);
 }
@@ -57,7 +52,6 @@ void ASAItemPickup::Tick(float DeltaSeconds)
 
 	Mesh->SetRelativeRotation(FRotator(45.f, Age * 120.f, 45.f));
 	Mesh->SetRelativeLocation(FVector(0.f, 0.f, 10.f * FMath::Sin(Age * 3.f)));
-	SACameraFacing::FaceCamera(Label);
 
 	// 사라지기 3초 전부터 깜빡임
 	const float LifeLeft = GetLifeSpan();

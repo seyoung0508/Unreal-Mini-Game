@@ -12,7 +12,10 @@
 | `Source/Unreal_mini_game/Unreal_mini_game.Build.cs` | 추가 의존 모듈: `SlateCore`, `Json`, `JsonUtilities`, `DeveloperSettings` (+템플릿의 `EnhancedInput`, `AIModule`, `UMG`, `Slate`) |
 | `Config/DefaultEngine.ini` | 시작 맵 `/Engine/Maps/Entry`, 게임모드 `SASummonArenaGameMode`, 레이트레이싱/스킨캐시 셰이더 끔 |
 | `Config/DefaultGame.ini` | Shipping·압축·IoStore 패키징, 템플릿 에셋 쿡 제외, BasicShapes 강제 쿡, JSON 스테이징, 게임 수치 |
-| `Content/Data/*.json` | Monsters(12) · Enemies(5) · Skills(17) · Items(4) · Appearances(6) |
+| `Content/Data/*.json` | Monsters(12) · Enemies(5) · Skills(17) · Items(4) · Appearances(6) · Strings(한글 UI 문자열 표) |
+| `Content/Fonts/` | Pretendard-Regular.ttf (한글 폰트, SIL OFL) + 라이선스 |
+| `Core/SAFonts`, `Core/SAText` | 한글 폰트 로드 / 키 기반 문자열 표 (`{0}` 자리표시자) |
+| `UI/Widgets/SAWorldTextWidget`, `FX/SAWorldTextComponent` | 월드 위 한글 텍스트(이름표·데미지 숫자) |
 
 ## 1. Core — 공용 기반
 | 파일 | 설명 |

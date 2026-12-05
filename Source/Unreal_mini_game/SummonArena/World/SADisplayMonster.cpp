@@ -1,7 +1,7 @@
 #include "SummonArena/World/SADisplayMonster.h"
-#include "SummonArena/FX/SACameraFacing.h"
+#include "SummonArena/FX/SAWorldTextComponent.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/Units/SAAppearanceBuilder.h"
-#include "Components/TextRenderComponent.h"
 
 ASADisplayMonster::ASADisplayMonster()
 {
@@ -12,12 +12,8 @@ ASADisplayMonster::ASADisplayMonster()
 	VisualRoot = CreateDefaultSubobject<USceneComponent>(TEXT("VisualRoot"));
 	VisualRoot->SetupAttachment(Root);
 
-	NameTag = CreateDefaultSubobject<UTextRenderComponent>(TEXT("NameTag"));
+	NameTag = CreateDefaultSubobject<USAWorldTextComponent>(TEXT("NameTag"));
 	NameTag->SetupAttachment(Root);
-	NameTag->SetHorizontalAlignment(EHTA_Center);
-	NameTag->SetVerticalAlignment(EVRTA_TextCenter);
-	NameTag->SetWorldSize(24.f);
-	NameTag->SetCastShadow(false);
 }
 
 void ASADisplayMonster::InitDisplay(const FSAMonsterDefinition& Definition, int32 Level, const FSAAppearanceDefinition* Appearance)
@@ -32,8 +28,8 @@ void ASADisplayMonster::InitDisplay(const FSAMonsterDefinition& Definition, int3
 	SpawnScale = FMath::Max(0.3f, Definition.BodyScale);
 	VisualRoot->SetRelativeScale3D(FVector(0.01f)); // 등장 시 커지는 연출
 	NameTag->SetRelativeLocation(FVector(0.f, 0.f, Built.CapsuleHalfHeight * 2.f + 45.f));
-	NameTag->SetText(FText::FromString(FString::Printf(TEXT("%s  %s  Lv.%d"), *SAStyle::RarityLabel(Definition.Rarity), *Definition.Name, Level)));
-	NameTag->SetTextRenderColor(SAStyle::RarityColor(Definition.Rarity).ToFColor(true));
+	NameTag->SetWorldText(SAText::Format(TEXT("display.tag"), TEXT("{0}  {1}  Lv.{2}"), { SAText::Rarity(Definition.Rarity), Definition.Name, Level }),
+		SAStyle::RarityColor(Definition.Rarity), 16);
 	Age = 0.f;
 }
 
@@ -49,5 +45,4 @@ void ASADisplayMonster::Tick(float DeltaSeconds)
 	VisualRoot->SetRelativeScale3D(FVector(SpawnScale * Pop * Overshoot * Breath));
 	VisualRoot->SetRelativeLocation(FVector(0.f, 0.f, 6.f * FMath::Sin(Age * 2.f)));
 	VisualRoot->SetRelativeRotation(FRotator(0.f, 15.f * FMath::Sin(Age * 0.8f), 0.f));
-	SACameraFacing::FaceCamera(NameTag);
 }

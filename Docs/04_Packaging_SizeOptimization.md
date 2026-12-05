@@ -24,8 +24,9 @@
 | `IncludeCrashReporter` | False | 크래시 리포터 제외 |
 | `IncludePrerequisites` | True | 실습실 PC 에 VC++ 런타임이 없을 때를 대비 (용량이 빠듯하면 False) |
 | `+MapsToCook` | `/Engine/Maps/Entry` | 맵 1개만 쿡 |
-| `+DirectoriesToAlwaysCook` | `/Engine/BasicShapes`, `/Engine/EngineFonts` | 코드가 `LoadObject` 로 여는 도형/머티리얼/폰트 (참조 추적이 안 되므로 강제 포함) |
-| `+DirectoriesToAlwaysStageAsUFS` | `Data` | `Content/Data/*.json` (비에셋 파일) 을 pak 에 포함 |
+| `+DirectoriesToAlwaysCook` | `/Engine/BasicShapes`, `/Engine/EngineFonts`, `/Game/Characters/Mannequins/Meshes`, `/Game/Characters/Mannequins/Anims/Unarmed` | 코드가 문자열 경로로 여는 도형/머티리얼/폰트/지휘관 마네킹·애니메이션 (참조 추적이 안 되므로 강제 포함) |
+| `+DirectoriesToAlwaysStageAsUFS` | `Data` | `Content/Data/*.json` (게임 데이터 + 한글 문자열 표 `Strings.json`) 을 pak 에 포함 |
+| `+DirectoriesToAlwaysStageAsNonUFS` | `Fonts` | 한글 폰트 `Pretendard-Regular.ttf` (약 3MB, SIL OFL) 를 파일 그대로 배포 — 런타임에 파일 경로로 로드 |
 | `+DirectoriesToNeverCook` | `/Game/Characters`, `/Game/LevelPrototyping`, `/Game/ThirdPerson`, `/Game/Input`, `/Game/Variant_Combat`, `/Game/Variant_Platforming`, `/Game/Variant_SideScrolling` | 템플릿 에셋 쿡 금지 |
 
 ### 2.2 `Config/DefaultEngine.ini`

@@ -7,10 +7,10 @@
 #include "SummonArena/Combat/SADamagePipeline.h"
 #include "SummonArena/Combat/SAHealthComponent.h"
 #include "SummonArena/Combat/SAStatsComponent.h"
-#include "SummonArena/FX/SACameraFacing.h"
+#include "SummonArena/FX/SAWorldTextComponent.h"
+#include "SummonArena/Core/SAText.h"
 #include "AIController.h"
 #include "Components/CapsuleComponent.h"
-#include "Components/TextRenderComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 ASAUnit::ASAUnit()
@@ -39,13 +39,9 @@ ASAUnit::ASAUnit()
 	HealthBar->SetupAttachment(GetCapsuleComponent());
 	HealthBar->SetRelativeLocation(FVector(0.f, 0.f, 110.f));
 
-	NameTag = CreateDefaultSubobject<UTextRenderComponent>(TEXT("NameTag"));
+	NameTag = CreateDefaultSubobject<USAWorldTextComponent>(TEXT("NameTag"));
 	NameTag->SetupAttachment(GetCapsuleComponent());
 	NameTag->SetRelativeLocation(FVector(0.f, 0.f, 135.f));
-	NameTag->SetHorizontalAlignment(EHTA_Center);
-	NameTag->SetVerticalAlignment(EVRTA_TextCenter);
-	NameTag->SetWorldSize(22.f);
-	NameTag->SetCastShadow(false);
 }
 
 void ASAUnit::BeginPlay()
@@ -92,10 +88,11 @@ void ASAUnit::InitializeUnit(const FSAUnitSetup& Setup)
 	HitFlash->RegisterParts(Built.Parts, Built.BaseColors, VisualRoot, VisualScale);
 
 	// 표시
-	const FString Label = FString::Printf(TEXT("%s%s Lv.%d"), Setup.bIsBoss ? TEXT("[BOSS] ") : TEXT(""), *Definition.Name, Level);
-	NameTag->SetText(FText::FromString(Label));
+	const FString Label = Setup.bIsBoss
+		? SAText::Format(TEXT("unit.boss_tag"), TEXT("[BOSS] {0} Lv.{1}"), { Definition.Name, Level })
+		: SAText::Format(TEXT("unit.tag"), TEXT("{0} Lv.{1}"), { Definition.Name, Level });
 	const FLinearColor LabelColor = Team == ESATeam::Enemy ? FLinearColor(1.f, 0.45f, 0.4f) : SAStyle::RarityColor(Definition.Rarity);
-	NameTag->SetTextRenderColor(LabelColor.ToFColor(true));
+	NameTag->SetWorldText(Label, LabelColor, 13);
 	HealthBar->SetFillColor(Team == ESATeam::Ally ? FLinearColor(0.2f, 0.9f, 0.35f) : FLinearColor(0.95f, 0.2f, 0.2f));
 	HealthBar->SetPercent(1.f);
 
@@ -198,11 +195,6 @@ void ASAUnit::HandleDeath(AActor* DeadActor)
 void ASAUnit::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-
-	if (NameTag->IsVisible())
-	{
-		SACameraFacing::FaceCamera(NameTag);
-	}
 
 	// 사망 연출: 0.5초간 축소 후 숨김 (전투 종료 시 BattleSession 이 일괄 파괴)
 	if (DeathTime >= 0.f)

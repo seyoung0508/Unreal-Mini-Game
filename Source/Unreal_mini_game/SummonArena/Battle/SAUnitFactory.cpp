@@ -8,6 +8,8 @@
 #include "SummonArena/Core/SALog.h"
 #include "SummonArena/Core/SASettings.h"
 #include "Engine/World.h"
+#include "Engine/SkeletalMesh.h"
+#include "Animation/AnimInstance.h"
 
 void USAUnitFactory::Initialize(const FSABattleDependencies& InDependencies, USADamageFormula* InFormula, TScriptInterface<ISACombatantQuery> InCombatants)
 {
@@ -81,6 +83,8 @@ ASACommander* USAUnitFactory::SpawnCommander(UWorld* World, const FTransform& Tr
 	Setup.Stats = Settings->CommanderStats;
 	Setup.Element = Settings->CommanderElement;
 	Setup.Appearance = Dependencies.Appearances->FindAppearance(Settings->CommanderAppearanceId);
+	Setup.SkeletalMesh = Cast<USkeletalMesh>(Settings->CommanderSkeletalMesh.TryLoad());
+	Setup.AnimClass = Settings->CommanderAnimClass.TryLoadClass<UAnimInstance>();
 	Setup.Formula = Formula;
 	Setup.Combatants = Combatants;
 	Setup.Commands = Commands;

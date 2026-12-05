@@ -1,8 +1,8 @@
-{
+﻿{
   "Skills": [
     {
       "Id": "skill_prism_rain",
-      "Name": "Prism Rain",
+      "Name": "프리즘 레인",
       "Cost": 5,
       "Targeting": {
         "Type": "RandomEnemies",
@@ -23,7 +23,7 @@
     },
     {
       "Id": "skill_magma_slam",
-      "Name": "Magma Slam",
+      "Name": "마그마 강타",
       "Cost": 5,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -43,7 +43,7 @@
     },
     {
       "Id": "skill_night_bloom",
-      "Name": "Night Bloom",
+      "Name": "밤의 개화",
       "Cost": 4,
       "Targeting": {
         "Type": "AllAllies",
@@ -61,7 +61,7 @@
     },
     {
       "Id": "skill_riptide",
-      "Name": "Riptide",
+      "Name": "이안류",
       "Cost": 4,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -88,7 +88,7 @@
     },
     {
       "Id": "skill_bramble_volley",
-      "Name": "Bramble Volley",
+      "Name": "가시덤불 일제사격",
       "Cost": 4,
       "Targeting": {
         "Type": "RandomEnemies",
@@ -109,7 +109,7 @@
     },
     {
       "Id": "skill_war_cry",
-      "Name": "War Cry",
+      "Name": "함성",
       "Cost": 3,
       "Targeting": {
         "Type": "AllAllies",
@@ -128,7 +128,7 @@
     },
     {
       "Id": "skill_moonlight",
-      "Name": "Moonlight",
+      "Name": "달빛",
       "Cost": 4,
       "Targeting": {
         "Type": "AllAllies",
@@ -146,7 +146,7 @@
     },
     {
       "Id": "skill_rock_toss",
-      "Name": "Rock Toss",
+      "Name": "바위 던지기",
       "Cost": 3,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -166,7 +166,7 @@
     },
     {
       "Id": "skill_splash_heal",
-      "Name": "Splash Heal",
+      "Name": "물방울 치유",
       "Cost": 3,
       "Targeting": {
         "Type": "AllAllies",
@@ -184,7 +184,7 @@
     },
     {
       "Id": "skill_spark_shot",
-      "Name": "Spark Shot",
+      "Name": "불꽃 사격",
       "Cost": 3,
       "Targeting": {
         "Type": "RandomEnemies",
@@ -205,7 +205,7 @@
     },
     {
       "Id": "skill_frenzy",
-      "Name": "Frenzy",
+      "Name": "광란",
       "Cost": 3,
       "Targeting": {
         "Type": "AllAllies",
@@ -224,7 +224,7 @@
     },
     {
       "Id": "skill_sunburst",
-      "Name": "Sunburst",
+      "Name": "햇살 폭발",
       "Cost": 3,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -244,7 +244,7 @@
     },
     {
       "Id": "skill_enemy_splash",
-      "Name": "Goo Splash",
+      "Name": "끈적 튀기기",
       "Cost": 6,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -264,7 +264,7 @@
     },
     {
       "Id": "skill_enemy_stomp",
-      "Name": "Stomp",
+      "Name": "짓밟기",
       "Cost": 6,
       "Targeting": {
         "Type": "NearestEnemyArea",
@@ -284,7 +284,7 @@
     },
     {
       "Id": "skill_enemy_hex",
-      "Name": "Hex",
+      "Name": "저주",
       "Cost": 6,
       "Targeting": {
         "Type": "RandomEnemies",
@@ -305,7 +305,7 @@
     },
     {
       "Id": "skill_enemy_rage",
-      "Name": "Rage",
+      "Name": "분노",
       "Cost": 6,
       "Targeting": {
         "Type": "Self",
@@ -324,7 +324,7 @@
     },
     {
       "Id": "skill_enemy_flash",
-      "Name": "Flash",
+      "Name": "섬광",
       "Cost": 6,
       "Targeting": {
         "Type": "RandomEnemies",

@@ -1,7 +1,7 @@
 # Summon Arena (서먼 아레나)
 
 > 기말고사 과제: 게임 시스템 설계 (게플3A)
-> Unreal Engine 5.8 · C++ · **외부 에셋 0개** · 가챠 소환 + 3D 아레나 웨이브 전투
+> Unreal Engine 5.8 · C++ · **기본 도형 + 템플릿 마네킹 + 한글 폰트(Pretendard, OFL)** · 가챠 소환 + 3D 아레나 웨이브 전투
 
 블루 아카이브 / 승리의 여신: 니케처럼 **가챠로 몬스터를 소환**하고, 3마리를 편성해 **3D 아레나에서 웨이브 전투**를 하는 게임입니다.
 플레이어는 "지휘관"을 직접 움직여 사격하고, 코스트를 모아 아군 몬스터의 **EX 스킬(1·2·3 키)** 을 발동합니다.
@@ -45,7 +45,8 @@ Tools\MakeSubmission.bat
 ```
 Unreal_mini_game.uproject        프로젝트 (모듈 Unreal_mini_game)
 Config/                          엔진/게임/입력 설정 (패키징 용량 설정 포함)
-Content/Data/*.json              게임 데이터 5종 (유일한 콘텐츠)
+Content/Data/*.json              게임 데이터 5종 + Strings.json(한글 문자열)
+Content/Fonts/                   Pretendard 한글 폰트 (SIL OFL 1.1)
 Content/(템플릿 폴더들)           UE 템플릿 기본 에셋 - 게임에서 사용 안 함, 쿡 제외
 Source/Unreal_mini_game/
   SummonArena/                   ← 이 과제의 모든 코드 (152 파일, 약 1.1만 줄)

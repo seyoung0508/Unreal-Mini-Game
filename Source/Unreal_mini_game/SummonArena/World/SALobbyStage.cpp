@@ -1,4 +1,5 @@
 #include "SummonArena/World/SALobbyStage.h"
+#include "SummonArena/Core/SAText.h"
 #include "SummonArena/World/SADisplayMonster.h"
 #include "SummonArena/Core/SAAssets.h"
 #include "SummonArena/Data/SAAppearanceCatalog.h"
@@ -236,7 +237,7 @@ void ASALobbyStage::PlaySummonPresentation(const TArray<FSAGachaResult>& Results
 			const USAMonsterCatalog* MonsterCatalog = Monsters.Get();
 			const FSAMonsterDefinition* Definition = MonsterCatalog ? MonsterCatalog->FindMonster(RevealId) : nullptr;
 			FSAFloatingTextRequest Request;
-			Request.Text = FString::Printf(TEXT("%s  %s"), *SAStyle::RarityLabel(RevealRarity), Definition ? *Definition->Name : TEXT(""));
+			Request.Text = FString::Printf(TEXT("%s  %s"), *SAText::Rarity(RevealRarity), Definition ? *Definition->Name : TEXT(""));
 			Request.Location = GetActorLocation() + FVector(0.f, 0.f, 340.f);
 			Request.Color = BestColor;
 			Request.Scale = 2.2f;

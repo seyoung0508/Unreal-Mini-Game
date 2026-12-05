@@ -10,7 +10,7 @@ class USphereComponent;
 class UStaticMeshComponent;
 class UPrimitiveComponent;
 class UPointLightComponent;
-class UTextRenderComponent;
+class USAWorldTextComponent;
 
 DECLARE_DELEGATE_TwoParams(FSAOnItemCollected, const FSAItemDefinition& /*Item*/, AActor* /*Collector*/);
 
@@ -38,7 +38,7 @@ private:
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USphereComponent> Trigger;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UStaticMeshComponent> Mesh;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<UPointLightComponent> Glow;
-	UPROPERTY(VisibleAnywhere) TObjectPtr<UTextRenderComponent> Label;
+	UPROPERTY(VisibleAnywhere) TObjectPtr<USAWorldTextComponent> Label;
 
 	UPROPERTY() FSAItemDefinition Item;
 	FSAOnItemCollected OnCollected;
