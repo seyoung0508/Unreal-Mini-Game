@@ -7,7 +7,6 @@
 class UUniformGridPanel;
 class UTextBlock;
 
-/** 소환 결과: 등급색 카드 그리드 (NEW! / Lv.UP / GUARANTEED) */
 UCLASS()
 class UNREAL_MINI_GAME_API USAGachaResultScreen : public USAWidgetBase
 {

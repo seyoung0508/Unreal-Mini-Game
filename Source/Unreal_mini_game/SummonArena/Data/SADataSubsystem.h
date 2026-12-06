@@ -11,10 +11,6 @@ class USASkillCatalog;
 class USAAppearanceCatalog;
 class USAItemCatalog;
 
-/**
- * 데이터 계층의 조립 루트(Composition Root).
- * 카탈로그 구현을 생성/로드하고 검증한 뒤, 외부에는 "추상 카탈로그"만 공개한다 (DIP).
- */
 UCLASS()
 class UNREAL_MINI_GAME_API USADataSubsystem : public UGameInstanceSubsystem
 {
@@ -29,7 +25,6 @@ public:
 	const USAAppearanceCatalog* GetAppearanceCatalog() const { return AppearanceCatalog; }
 	const USAItemCatalog* GetItemCatalog() const { return ItemCatalog; }
 
-	/** 전략 레지스트리가 준비된 뒤 타입 키까지 포함해 다시 검증 */
 	const FSADataValidationReport& Validate(const TSet<FName>& KnownTargetingTypes, const TSet<FName>& KnownEffectTypes, const TSet<FName>& KnownAttackTypes);
 
 	const FSADataValidationReport& GetValidationReport() const { return ValidationReport; }

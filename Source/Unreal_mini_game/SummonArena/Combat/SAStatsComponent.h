@@ -7,7 +7,6 @@
 
 DECLARE_MULTICAST_DELEGATE(FSAOnModifiersChanged);
 
-/** 기본 능력치 + 시간제한 배율(버프/디버프)을 합성해 "현재 능력치"를 제공 */
 UCLASS(ClassGroup = (SummonArena), meta = (BlueprintSpawnableComponent))
 class UNREAL_MINI_GAME_API USAStatsComponent : public UActorComponent
 {

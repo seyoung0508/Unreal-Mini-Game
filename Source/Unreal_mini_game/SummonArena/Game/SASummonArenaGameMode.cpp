@@ -59,10 +59,11 @@ APlayerController* ASASummonArenaGameMode::GetPlayer() const
 void ASASummonArenaGameMode::BeginPlay()
 {
 	Super::BeginPlay();
-	// 월드 BeginPlay 디스패치가 끝난 다음 틱에 생성 -> 스폰한 액터의 BeginPlay 가 즉시 호출됨
+	// 월드 BeginPlay가 끝난 다음 틱에 아레나와 로비를 생성했습니다.
 	GetWorldTimerManager().SetTimerForNextTick(this, &ASASummonArenaGameMode::BootstrapWorld);
 }
 
+// 구체 클래스들을 여기서만 연결했습니다.
 void ASASummonArenaGameMode::BootstrapWorld()
 {
 	UWorld* World = GetWorld();
@@ -77,7 +78,6 @@ void ASASummonArenaGameMode::BootstrapWorld()
 		return;
 	}
 
-	// ---- 월드 액터 ----
 	FActorSpawnParameters Params;
 	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	Arena = World->SpawnActor<ASAArenaBuilder>(ASAArenaBuilder::StaticClass(), FTransform::Identity, Params);
@@ -92,7 +92,6 @@ void ASASummonArenaGameMode::BootstrapWorld()
 	const TScriptInterface<ISAFxService> Fx(FxSubsystem);
 	const TScriptInterface<ISAFloatingTextService> Text(FxSubsystem);
 
-	// ---- 전투 의존성 ----
 	FSABattleDependencies Battle;
 	Battle.Monsters = Data->GetMonsterCatalog();
 	Battle.Enemies = Data->GetEnemyCatalog();
@@ -111,10 +110,8 @@ void ASASummonArenaGameMode::BootstrapWorld()
 	Session->SetDependencies(Battle);
 	Session->OnBattleFinished.AddUObject(this, &ASASummonArenaGameMode::HandleBattleFinished);
 
-	// ---- 로비 연출 ----
 	LobbyStage->Configure(Data->GetMonsterCatalog(), Data->GetAppearanceCatalog(), Fx, Text);
 
-	// ---- 화면 ----
 	FSAScreenContext Screens;
 	Screens.Flow = TScriptInterface<ISAGameFlow>(this);
 	Screens.Profile = TScriptInterface<ISAProfileReader>(Profile);
@@ -161,7 +158,6 @@ bool ASASummonArenaGameMode::RequestPull(int32 Count, FText& OutError)
 		return false;
 	}
 
-	// UI 를 숨기고 빛기둥 연출 -> 끝나면 결과 카드 화면
 	State = ESAFlowState::Summoning;
 	ScreenRouter->ClearScreen(ESAInputMode::None);
 	LobbyStage->PlaySummonPresentation(Results, FSimpleDelegate::CreateWeakLambda(this, [this, Results]()
@@ -220,7 +216,6 @@ void ASASummonArenaGameMode::RequestStartBattle()
 		return;
 	}
 
-	// 편성이 비어 있으면 등급/레벨 순 자동 편성
 	USATeamFormation* Formation = Profile->GetFormation();
 	if (Formation->IsEmpty())
 	{
@@ -256,7 +251,6 @@ void ASASummonArenaGameMode::HandleBattleFinished(bool bVictory, int32 Reward)
 	}
 	State = ESAFlowState::BattleResult;
 
-	// 승리/패배 연출을 잠시 보여준 뒤 결과 화면
 	const int32 Stage = LastBattleStage;
 	GetWorldTimerManager().SetTimer(ResultTimer, FTimerDelegate::CreateWeakLambda(this, [this, bVictory, Reward, Stage]()
 	{

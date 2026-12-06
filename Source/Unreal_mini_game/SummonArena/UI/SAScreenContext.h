@@ -7,10 +7,6 @@
 class USAMonsterCatalog;
 class USASkillCatalog;
 
-/**
- * 화면들이 사용하는 의존성 묶음. 조립 루트(GameMode)가 채워 ScreenRouter 를 통해 주입한다.
- * 위젯은 이 인터페이스들만 알고 구체 클래스는 모른다 (DIP).
- */
 struct FSAScreenContext
 {
 	TScriptInterface<ISAGameFlow> Flow;

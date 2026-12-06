@@ -1,4 +1,4 @@
-#include "SummonArena/UI/SAWidgetBase.h"
+﻿#include "SummonArena/UI/SAWidgetBase.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "SummonArena/Core/SAFonts.h"
 #include "Components/Border.h"
@@ -19,6 +19,7 @@ void USAWidgetBase::SetScreenContext(const FSAScreenContext& InContext)
 	Refresh();
 }
 
+// 위젯 블루프린트 없이 코드로 위젯 트리를 조립했습니다.
 TSharedRef<SWidget> USAWidgetBase::RebuildWidget()
 {
 	EnsureBuilt();
@@ -53,7 +54,7 @@ UTextBlock* USAWidgetBase::MakeText(const FString& Text, int32 FontSize, const F
 {
 	UTextBlock* Block = Make<UTextBlock>();
 	Block->SetText(FText::FromString(Text));
-	Block->SetFont(SAFonts::Make(FontSize)); // 한글 폰트 (없으면 엔진 기본)
+	Block->SetFont(SAFonts::Make(FontSize));
 	Block->SetColorAndOpacity(FSlateColor(Color));
 	Block->SetShadowOffset(FVector2D(1.5f, 1.5f));
 	Block->SetShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f));

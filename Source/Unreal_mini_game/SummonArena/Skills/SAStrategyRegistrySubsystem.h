@@ -8,10 +8,6 @@
 #include "SummonArena/Skills/SATargetingRules.h"
 #include "SAStrategyRegistrySubsystem.generated.h"
 
-/**
- * 모든 전략 레지스트리 보관 + 데이터 타입 키 검증.
- * 시작 시 파생 클래스를 자동 수집하고, JSON 에 적힌 타입 키가 실제 클래스와 연결되는지 검증한다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API USAStrategyRegistrySubsystem : public UGameInstanceSubsystem
 {

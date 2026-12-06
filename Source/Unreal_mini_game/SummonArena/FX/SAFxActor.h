@@ -8,7 +8,6 @@
 class UStaticMeshComponent;
 class UPointLightComponent;
 
-/** 도형 이펙트 사양 */
 struct FSAShapeFxSpec
 {
 	ESAShape Shape = ESAShape::Sphere;
@@ -17,14 +16,10 @@ struct FSAShapeFxSpec
 	FVector StartScale = FVector(0.2f);
 	FVector EndScale = FVector(1.5f);
 	FVector Velocity = FVector::ZeroVector;
-	float LightIntensity = 30.f;   // cd
+	float LightIntensity = 30.f;
 	float LightRadius = 600.f;
 };
 
-/**
- * 기본 도형이 ease-out 으로 커지거나 줄어들며, 머티리얼 색이 어두워지고(페이드) 포인트 라이트가 꺼지는 이펙트.
- * 빛기둥, 충격파, 폭발 구체 등에 사용.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASAFxActor : public AActor
 {

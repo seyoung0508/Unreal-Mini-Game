@@ -118,7 +118,6 @@ void USAFormationScreen::Refresh()
 	TArray<FName> Team;
 	Profile->GetFormationIds(Team);
 
-	// ---- 스쿼드 슬롯 ----
 	SquadRow->ClearChildren();
 	for (int32 SlotIndex = 0; SlotIndex < Editor->GetMaxFormationSize(); ++SlotIndex)
 	{
@@ -128,7 +127,6 @@ void USAFormationScreen::Refresh()
 		AddToHBox(SquadRow, MakeSquadSlot(SlotIndex, Entry), FMargin(5.f, 0.f));
 	}
 
-	// ---- 보유 목록: 등급 > 레벨 순 ----
 	Owned.Sort([Monsters](const FSAOwnedMonster& A, const FSAOwnedMonster& B)
 	{
 		const FSAMonsterDefinition* DA = Monsters->FindMonster(A.Id);

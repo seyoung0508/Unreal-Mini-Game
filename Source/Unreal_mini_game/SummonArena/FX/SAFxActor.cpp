@@ -19,7 +19,7 @@ ASAFxActor::ASAFxActor()
 	Light->SetIntensity(0.f);
 	Light->SetCastShadows(false);
 
-	InitialLifeSpan = 6.f; // 안전장치
+	InitialLifeSpan = 6.f;
 }
 
 void ASAFxActor::InitFx(const FSAShapeFxSpec& InSpec)
@@ -49,7 +49,6 @@ void ASAFxActor::Tick(float DeltaSeconds)
 	const float Eased = 1.f - FMath::Square(1.f - Alpha);
 
 	Mesh->SetRelativeScale3D(FMath::Lerp(Spec.StartScale, Spec.EndScale, Eased));
-	// 머티리얼 페이드: 마지막 40% 구간에서 색이 어두워짐
 	const float Fade = Alpha > 0.6f ? 1.f - (Alpha - 0.6f) / 0.4f : 1.f;
 	SAAssets::ApplyColor(Mesh, Spec.Color * Fade);
 	Light->SetIntensity(Spec.LightIntensity * (1.f - Alpha));

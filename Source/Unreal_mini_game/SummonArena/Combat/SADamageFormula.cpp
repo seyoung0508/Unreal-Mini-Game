@@ -1,4 +1,4 @@
-#include "SummonArena/Combat/SADamageFormula.h"
+﻿#include "SummonArena/Combat/SADamageFormula.h"
 #include "HAL/PlatformTime.h"
 
 float SAElementChart::GetMultiplier(ESAElement Attacker, ESAElement Defender)
@@ -27,6 +27,7 @@ USAElementalDamageFormula::USAElementalDamageFormula()
 	Stream.Initialize(static_cast<int32>(FPlatformTime::Cycles()));
 }
 
+// 상성, 방어력, 난수, 치명타를 곱해서 최종 피해를 계산했습니다.
 FSADamageResult USAElementalDamageFormula::Calculate(const FSADamageRequest& Request, const FSADefenseInfo& Defense) const
 {
 	FSADamageResult Result;

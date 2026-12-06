@@ -5,7 +5,6 @@
 #include "SummonArena/Core/SAInterfaces.h"
 #include "SACombatantRegistry.generated.h"
 
-/** 전투 참가자 목록 보관 + 생존자 조회 (ISACombatantQuery 구현) */
 UCLASS()
 class UNREAL_MINI_GAME_API USACombatantRegistry : public UObject, public ISACombatantQuery
 {

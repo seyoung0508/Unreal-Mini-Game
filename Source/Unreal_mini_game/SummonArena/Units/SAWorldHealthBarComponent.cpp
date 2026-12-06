@@ -49,7 +49,6 @@ void USAWorldHealthBarComponent::Refresh()
 		return;
 	}
 	const float Width = FMath::Max(0.001f, BarWidth * Percent);
-	// 왼쪽 정렬: 줄어든 만큼 중심을 왼쪽(-Y)으로 이동, 배경보다 카메라 쪽(+X)으로 살짝 띄움
 	Fill->SetRelativeLocation(FVector(1.5f, -(BarWidth - Width) * 0.5f, 0.f));
 	Fill->SetRelativeScale3D(FVector(0.02f, Width / 100.f, BarHeight / 100.f));
 	Fill->SetVisibility(Percent > 0.f);

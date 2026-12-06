@@ -19,7 +19,6 @@ FSADataValidationReport FSADataValidator::Validate(const FSADataValidationInput&
 	ValidateSkills(Input, Report);
 	ValidateItems(Input, Report);
 
-	// 가챠 풀: 등급마다 최소 1종
 	for (const ESARarity Rarity : { ESARarity::R, ESARarity::SR, ESARarity::SSR })
 	{
 		TArray<const FSAMonsterDefinition*> Pool;

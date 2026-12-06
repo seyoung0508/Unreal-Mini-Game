@@ -6,10 +6,6 @@
 #include "SummonArena/Core/SATypes.h"
 #include "SAProfileStorage.generated.h"
 
-/**
- * 프로필 저장 매체 추상화 (DIP).
- * 프로필 서브시스템은 "어디에 저장되는지"(SaveGame 슬롯, 클라우드, 테스트용 메모리)를 모른다.
- */
 UINTERFACE(MinimalAPI, meta = (CannotImplementInterfaceInBlueprint))
 class USAProfileStorage : public UInterface
 {
@@ -27,7 +23,6 @@ public:
 	virtual bool DeleteProfile() = 0;
 };
 
-/** UGameplayStatics SaveGame 슬롯 구현 */
 UCLASS()
 class UNREAL_MINI_GAME_API USASaveGameStorage : public UObject, public ISAProfileStorage
 {
@@ -46,7 +41,6 @@ private:
 	UPROPERTY() int32 UserIndex = 0;
 };
 
-/** 메모리 구현 (자동화 테스트용, 디스크를 건드리지 않음) */
 UCLASS()
 class UNREAL_MINI_GAME_API USAMemoryProfileStorage : public UObject, public ISAProfileStorage
 {

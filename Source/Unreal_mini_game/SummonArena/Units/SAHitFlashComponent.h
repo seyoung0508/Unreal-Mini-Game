@@ -6,10 +6,6 @@
 
 class UStaticMeshComponent;
 
-/**
- * 머티리얼 이펙트: 피격/회복/버프 시 동적 머티리얼 색을 순간적으로 바꿨다가 원래 색으로 되돌린다.
- * + 피격 시 몸이 살짝 부풀었다 돌아오는 펄스.
- */
 UCLASS(ClassGroup = (SummonArena))
 class UNREAL_MINI_GAME_API USAHitFlashComponent : public UActorComponent
 {

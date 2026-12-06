@@ -53,7 +53,6 @@ void ASAItemPickup::Tick(float DeltaSeconds)
 	Mesh->SetRelativeRotation(FRotator(45.f, Age * 120.f, 45.f));
 	Mesh->SetRelativeLocation(FVector(0.f, 0.f, 10.f * FMath::Sin(Age * 3.f)));
 
-	// 사라지기 3초 전부터 깜빡임
 	const float LifeLeft = GetLifeSpan();
 	if (LifeLeft > 0.f && LifeLeft < 3.f)
 	{

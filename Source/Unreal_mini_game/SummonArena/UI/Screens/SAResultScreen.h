@@ -6,7 +6,6 @@
 
 class UTextBlock;
 
-/** 전투 결과: 클리어/실패, 보상 젬, 보유 젬, 다음 스테이지, 로비 복귀 */
 UCLASS()
 class UNREAL_MINI_GAME_API USAResultScreen : public USAWidgetBase
 {

@@ -4,10 +4,9 @@
 #include "Components/ActorComponent.h"
 #include "SAHealthComponent.generated.h"
 
-DECLARE_MULTICAST_DELEGATE_TwoParams(FSAOnHealthChanged, float /*Current*/, float /*Max*/);
-DECLARE_MULTICAST_DELEGATE_OneParam(FSAOnDeath, AActor* /*DeadActor*/);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FSAOnHealthChanged, float, float);
+DECLARE_MULTICAST_DELEGATE_OneParam(FSAOnDeath, AActor*);
 
-/** 체력 증감과 사망 이벤트만 담당 (피해량 계산은 USADamageFormula) */
 UCLASS(ClassGroup = (SummonArena), meta = (BlueprintSpawnableComponent))
 class UNREAL_MINI_GAME_API USAHealthComponent : public UActorComponent
 {
@@ -17,7 +16,6 @@ public:
 	USAHealthComponent();
 
 	void InitHealth(float InMaxHealth);
-	/** 실제 감소량 반환. 0 이 되는 순간 OnDeath 1회 */
 	float ApplyDamage(float Amount);
 	float ApplyHeal(float Amount);
 

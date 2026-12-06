@@ -30,7 +30,6 @@ namespace
 
 UStaticMesh* SAAssets::GetMesh(ESAShape Shape)
 {
-	// 약참조 캐시: GC 로 해제되면 다시 로드 (댕글링 포인터 방지)
 	static TWeakObjectPtr<UStaticMesh> Cache[GShapeCount];
 	const int32 Index = FMath::Clamp(static_cast<int32>(Shape), 0, GShapeCount - 1);
 	if (!Cache[Index].IsValid())

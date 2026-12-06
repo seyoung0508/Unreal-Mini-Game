@@ -35,7 +35,6 @@ ASABattleSession::ASABattleSession()
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComponent = Root;
 
-	// 기본 구현. 파생 세션에서 ObjectInitializer.SetDefaultSubobjectClass<...>(TEXT("DamageFormula")) 로 교체 가능
 	DamageFormula = CreateDefaultSubobject<USAElementalDamageFormula>(TEXT("DamageFormula"));
 	WaveComposer = CreateDefaultSubobject<USAScalingWaveComposer>(TEXT("WaveComposer"));
 	RuleEvaluator = CreateDefaultSubobject<USABattleRuleEvaluator>(TEXT("RuleEvaluator"));
@@ -83,7 +82,6 @@ bool ASABattleSession::StartBattle(const FSABattleSetup& Setup)
 	Rewards->Reset();
 	bRunning = true;
 
-	// 지휘관
 	Commander = UnitFactory->SpawnCommander(World, SpawnPoints->GetCommanderSpawn(), TScriptInterface<ISABattleCommands>(this));
 	if (Commander)
 	{
@@ -92,7 +90,6 @@ bool ASABattleSession::StartBattle(const FSABattleSetup& Setup)
 		Setup.PlayerController->Possess(Commander);
 	}
 
-	// 아군 편성 (최대 3)
 	for (int32 Index = 0; Index < Setup.Team.Num() && Index < 3; ++Index)
 	{
 		const FSAMonsterDefinition* Definition = Dependencies.Monsters->FindMonster(Setup.Team[Index].Id);
@@ -227,7 +224,6 @@ void ASABattleSession::HandleItemCollected(const FSAItemDefinition& Item, AActor
 	{
 		return;
 	}
-	// 아이템도 스킬과 같은 실행기 사용 (시전자 = 주운 지휘관)
 	const USAStatsComponent* Stats = Collector->FindComponentByClass<USAStatsComponent>();
 	const FSASkillContext Context = MakeContext(Collector, ESATeam::Ally, Stats ? Stats->GetAttack() : 0.f, 0.f, Stats ? Stats->GetElement() : ESAElement::Light);
 	Executor.Execute(Item.Targeting, Item.Effects, Item.FxPreset, Item.Color, Context);
@@ -255,7 +251,7 @@ bool ASABattleSession::TryActivateTeamSkill(int32 SlotIndex)
 	const FSAMonsterDefinition& Def = Unit->GetDefinition();
 	const FSASkillContext Context = MakeContext(Unit, ESATeam::Ally, Stats->GetAttack(), FMath::Max(0.2f, Stats->GetCritChance()), Def.Element);
 
-	// 대상이 없으면 실행 실패 -> 코스트 미소모
+	// 스킬이 실패하면 코스트를 쓰지 않도록 했습니다.
 	if (!Executor.Execute(Skill.Targeting, Skill.Effects, Skill.FxPreset, SAStyle::ElementColor(Def.Element), Context))
 	{
 		return false;
@@ -390,8 +386,6 @@ void ASABattleSession::ShowBanner(const FString& Message, const FLinearColor& Co
 	Request.Lifetime = 1.8f;
 	Text->ShowText(Request);
 }
-
-// ---------------------------------------------------------------- ISABattleStatus
 
 int32 ASABattleSession::GetCurrentWave() const
 {

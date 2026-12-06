@@ -14,15 +14,11 @@ class USALobbyScreen;
 UENUM(BlueprintType)
 enum class ESAInputMode : uint8
 {
-	UIOnly,      // 로비/가챠/편성/결과: 마우스로 UI 조작
-	GameAndUI,   // 전투: 키보드 조작 + HUD 카드 클릭
-	None         // 연출 중: 화면 없음, 입력 없음
+	UIOnly,
+	GameAndUI,
+	None
 };
 
-/**
- * 화면 전환 담당 (SRP): 현재 화면 1개를 생성/교체하고 입력 모드를 맞춘다.
- * 어떤 화면을 언제 띄울지는 GameMode(흐름)가 결정하고, 화면의 데이터는 FSAScreenContext 로 주입한다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API USAScreenRouter : public UObject
 {

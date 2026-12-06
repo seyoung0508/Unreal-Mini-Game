@@ -7,10 +7,6 @@
 
 class USAWorldTextComponent;
 
-/**
- * 로비/소환 연출용 "진열" 몬스터. 전투 로직(체력, AI, 충돌)이 전혀 없는 표시 전용 액터 (SRP).
- * 외형은 전투 유닛과 같은 FSAAppearanceBuilder 를 재사용한다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASADisplayMonster : public AActor
 {

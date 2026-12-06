@@ -1,4 +1,4 @@
-#include "SummonArena/Data/SADataSubsystem.h"
+﻿#include "SummonArena/Data/SADataSubsystem.h"
 #include "SummonArena/Data/SAAppearanceCatalog.h"
 #include "SummonArena/Data/SABuiltInData.h"
 #include "SummonArena/Data/SAEnemyCatalog.h"
@@ -15,7 +15,7 @@ void USADataSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Super::Initialize(Collection);
 	LoadStrings();
 	LoadCatalogs();
-	Validate({}, {}, {}); // 타입 검사 없는 1차 검증 (참조/범위)
+	Validate({}, {}, {});
 }
 
 void USADataSubsystem::LoadCatalogs()
@@ -23,7 +23,6 @@ void USADataSubsystem::LoadCatalogs()
 	const USASettings* Settings = GetDefault<USASettings>();
 	bUsingFallback = false;
 
-	// 파일들은 서로 ID 로 참조하므로, 하나라도 실패하면 세트 전체를 내장 데이터로 교체한다 (참조 불일치 방지)
 	USAJsonMonsterCatalog* Monsters = NewObject<USAJsonMonsterCatalog>(this);
 	USAJsonEnemyCatalog* Enemies = NewObject<USAJsonEnemyCatalog>(this);
 	USAJsonSkillCatalog* Skills = NewObject<USAJsonSkillCatalog>(this);
@@ -92,6 +91,7 @@ const FSADataValidationReport& USADataSubsystem::Validate(const TSet<FName>& Kno
 	return ValidationReport;
 }
 
+// Strings.json에서 한글 문장을 읽어 왔습니다.
 void USADataSubsystem::LoadStrings()
 {
 	FSAStringTableFile Table;

@@ -29,11 +29,9 @@ void USABattleHUDScreen::BindBattle(TScriptInterface<ISABattleStatus> InStatus, 
 
 void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 {
-	// ---- 상단 중앙 ----
 	InfoText = MakeText(TEXT(""), 24);
 	Place(Canvas, MakePanel(InfoText, PanelColor(), FMargin(22.f, 8.f)), FAnchors(0.5f, 0.f), FVector2D(0.5f, 0.f), FVector2D(0.f, 16.f));
 
-	// ---- 좌상단: 지휘관 ----
 	UVerticalBox* CommanderBox = MakeVBox();
 	AddToVBox(CommanderBox, MakeText(SAText::Get(TEXT("hud.commander"), TEXT("지휘관")), 18, GemColor()));
 	CommanderBar = MakeBar(FLinearColor(0.3f, 0.85f, 1.f));
@@ -42,14 +40,12 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 	AddToVBox(CommanderBox, BonusText);
 	Place(Canvas, MakePanel(CommanderBox, PanelColor(), FMargin(14.f)), FAnchors(0.f, 0.f), FVector2D(0.f, 0.f), FVector2D(24.f, 16.f));
 
-	// ---- 하단: 스킬 카드 3장 + 코스트 게이지 ----
 	UVerticalBox* Bottom = MakeVBox();
 	UHorizontalBox* Cards = MakeHBox();
 	for (int32 Index = 0; Index < GHudSlotCount; ++Index)
 	{
 		FSlotWidgets Widgets;
 
-		// 아이콘: 속성색 사각형 + 키 번호
 		Widgets.IconText = MakeText(FString::FromInt(Index + 1), 26);
 		Widgets.IconText->SetJustification(ETextJustify::Center);
 		Widgets.Icon = MakePanel(Widgets.IconText, FLinearColor(0.2f, 0.2f, 0.25f), FMargin(4.f));
@@ -86,7 +82,6 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 	AddToVBox(Bottom, CostLine, FMargin(6.f, 10.f, 6.f, 0.f));
 	Place(Canvas, MakePanel(Bottom, PanelColor(), FMargin(12.f)), FAnchors(0.5f, 1.f), FVector2D(0.5f, 1.f), FVector2D(0.f, -16.f));
 
-	// ---- 우상단: 조작법 ----
 	UTextBlock* Help = MakeText(SAText::Get(TEXT("hud.help"), TEXT("WASD  이동\nSPACE / 좌클릭  사격 (자동 조준)\n1 / 2 / 3  EX 스킬 (코스트 소모)\n아이템 위로 이동하면 획득")), 14, SoftGray());
 	Place(Canvas, MakePanel(Help, PanelColor(), FMargin(12.f)), FAnchors(1.f, 0.f), FVector2D(1.f, 0.f), FVector2D(-20.f, 16.f));
 }
@@ -130,7 +125,6 @@ void USABattleHUDScreen::Refresh()
 	CommanderBar->SetPercent(BattleStatus->GetCommanderHealthPercent());
 	SetLabel(BonusText, SAText::Format(TEXT("hud.bonus"), TEXT("보너스 보석  +{0}"), { BattleStatus->GetBonusGems() }));
 
-	// 코스트: 칸 단위로 채우고, 차는 중인 칸은 어둡게
 	const float Cost = BattleStatus->GetCurrentCost();
 	const float MaxCost = FMath::Max(1.f, BattleStatus->GetMaxCost());
 	SetLabel(CostText, SAText::Format(TEXT("hud.cost"), TEXT("코스트  {0} / {1}"), { FString::Printf(TEXT("%.1f"), Cost), FString::Printf(TEXT("%.0f"), MaxCost) }));
@@ -144,7 +138,6 @@ void USABattleHUDScreen::Refresh()
 		CostSegments[Index]->SetBrushColor(Color);
 	}
 
-	// 스킬 카드
 	TArray<FSATeamSlotView> Views;
 	BattleStatus->GetTeamSlots(Views);
 	for (int32 Index = 0; Index < Slots.Num(); ++Index)
@@ -177,6 +170,5 @@ void USABattleHUDScreen::OnSlotClicked(int32 SlotIndex)
 	{
 		BattleCommands->TryActivateTeamSkill(SlotIndex);
 	}
-	// 버튼이 키보드 포커스를 가져가 WASD 가 막히지 않도록 게임 뷰포트로 포커스 복귀
 	FSlateApplication::Get().SetAllUserFocusToGameViewport();
 }

@@ -21,7 +21,6 @@ FString USAMonsterCardWidget::RoleInitial(ESARole Role)
 
 void USAMonsterCardWidget::SetCard(const FSAMonsterCardView& InView, TFunction<void()> InOnClick)
 {
-	// 카드는 생성 직후 한 번만 구성되므로, 트리가 만들어지기 전에 값을 저장해 둔다
 	View = InView;
 	OnClick = MoveTemp(InOnClick);
 	EnsureBuilt();
@@ -38,7 +37,6 @@ UWidget* USAMonsterCardWidget::BuildRoot()
 	RarityText->SetJustification(ETextJustify::Center);
 	AddToVBox(Content, RarityText, FMargin(0.f, 0.f, 0.f, 2.f));
 
-	// 아이콘: 속성색 사각형 + 역할 머리글자
 	UTextBlock* IconText = MakeText(RoleInitial(View.Role), 26, FLinearColor::White);
 	IconText->SetJustification(ETextJustify::Center);
 	UBorder* Icon = MakePanel(IconText, ElementColor * 0.85f, FMargin(4.f));

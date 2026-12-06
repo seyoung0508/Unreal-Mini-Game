@@ -5,10 +5,6 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
-/**
- * JSON 파일 I/O + USTRUCT 변환만 담당 (SRP).
- * 카탈로그는 "무엇을 담는지"만 알고 "어떻게 읽는지"는 이 클래스에 위임한다.
- */
 class FSAJsonLoader
 {
 public:

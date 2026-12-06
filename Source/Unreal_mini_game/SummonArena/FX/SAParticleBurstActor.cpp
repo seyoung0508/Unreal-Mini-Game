@@ -1,4 +1,4 @@
-#include "SummonArena/FX/SAParticleBurstActor.h"
+﻿#include "SummonArena/FX/SAParticleBurstActor.h"
 #include "SummonArena/Core/SAAssets.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
@@ -60,11 +60,12 @@ void ASAParticleBurstActor::Tick(float DeltaSeconds)
 	{
 		FParticle& Particle = State[Index];
 		Particle.Velocity.Z += Spec.Gravity * DeltaSeconds;
-		Particle.Velocity *= FMath::Max(0.f, 1.f - 1.5f * DeltaSeconds); // 공기 저항
+		Particle.Velocity *= FMath::Max(0.f, 1.f - 1.5f * DeltaSeconds);
 		Particle.Position += Particle.Velocity * DeltaSeconds;
 		Particle.Rotation += Particle.Spin * DeltaSeconds;
 
 		const bool bLast = Index == State.Num() - 1;
+		// 조각마다 속도와 중력을 직접 계산해서 위치를 갱신했습니다.
 		Particles->UpdateInstanceTransform(Index, FTransform(Particle.Rotation, Particle.Position, FVector(Size)), false, bLast, true);
 	}
 

@@ -1,4 +1,4 @@
-#include "SummonArena/Core/SAFonts.h"
+﻿#include "SummonArena/Core/SAFonts.h"
 #include "SummonArena/Core/SALog.h"
 #include "Fonts/CompositeFont.h"
 #include "Misc/Paths.h"
@@ -16,7 +16,6 @@ namespace
 			const FString Path = SAFonts::GetFontFilePath();
 			if (FPaths::FileExists(Path))
 			{
-				// 파일 경로 기반 폰트 (UFontFace 에셋 불필요). LazyLoad: 처음 쓸 때 파일 전체를 메모리에 올림
 				Cached = MakeShared<FCompositeFont>(NAME_None, Path, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
 				UE_LOG(LogSummonArena, Log, TEXT("Korean font loaded: %s"), *Path);
 			}
@@ -39,6 +38,7 @@ bool SAFonts::HasKoreanFont()
 	return GetKoreanCompositeFont().IsValid();
 }
 
+// 한글 폰트 파일을 읽어서 모든 글자에 적용했습니다.
 FSlateFontInfo SAFonts::Make(int32 Size)
 {
 	if (TSharedPtr<const FCompositeFont> Font = GetKoreanCompositeFont())

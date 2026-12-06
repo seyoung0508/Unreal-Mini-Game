@@ -17,7 +17,7 @@ void USAUnitBrainComponent::Setup(const FSetup& InSetup)
 	AttackBehavior = InSetup.AttackBehavior;
 	Team = InSetup.Team;
 	Stats = GetOwner() ? GetOwner()->FindComponentByClass<USAStatsComponent>() : nullptr;
-	AttackCooldown = FMath::FRandRange(0.2f, 0.8f); // 동시에 때리지 않도록 흩뿌림
+	AttackCooldown = FMath::FRandRange(0.2f, 0.8f);
 	RetargetTimer = 0.f;
 	State = ESABrainState::Idle;
 }
@@ -80,7 +80,7 @@ void USAUnitBrainComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	FVector ToTarget = Target->GetActorLocation() - Pawn->GetActorLocation();
 	ToTarget.Z = 0.f;
 	const float Distance = ToTarget.Size();
-	const float Range = Stats->GetBaseStats().AttackRange + 40.f; // 캡슐 반경 보정
+	const float Range = Stats->GetBaseStats().AttackRange + 40.f;
 
 	if (Distance > Range)
 	{

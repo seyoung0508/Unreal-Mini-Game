@@ -28,7 +28,7 @@
 ASACommander::ASACommander()
 {
 	PrimaryActorTick.bCanEverTick = true;
-	AutoPossessPlayer = EAutoReceiveInput::Disabled; // BattleSession 이 직접 Possess
+	AutoPossessPlayer = EAutoReceiveInput::Disabled;
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationRoll = false;
@@ -39,7 +39,6 @@ ASACommander::ASACommander()
 	Move->RotationRate = FRotator(0.f, 720.f, 0.f);
 	Move->MaxWalkSpeed = 600.f;
 
-	// 블루 아카이브 느낌의 비스듬한 탑다운 카메라 (회전 고정, +X 방향 = 적 진영)
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
 	SpringArm->SetupAttachment(GetCapsuleComponent());
 	SpringArm->SetUsingAbsoluteRotation(true);
@@ -83,7 +82,6 @@ void ASACommander::InitializeCommander(const FSACommanderSetup& Setup)
 
 	if (!ApplySkeletalAppearance(Setup.SkeletalMesh, Setup.AnimClass))
 	{
-		// 마네킹이 없으면 데이터 기반 도형 외형
 		FSAAppearanceContext Context;
 		Context.Element = Setup.Element;
 		Context.Team = ESATeam::Ally;
@@ -99,6 +97,7 @@ void ASACommander::InitializeCommander(const FSACommanderSetup& Setup)
 	SetCombatEnabled(true);
 }
 
+// 템플릿 마네킹과 애니메이션을 지휘관에 적용했습니다.
 bool ASACommander::ApplySkeletalAppearance(USkeletalMesh* SkeletalMesh, UClass* AnimClass)
 {
 	USkeletalMeshComponent* MeshComponent = GetMesh();
@@ -106,7 +105,6 @@ bool ASACommander::ApplySkeletalAppearance(USkeletalMesh* SkeletalMesh, UClass* 
 	{
 		return false;
 	}
-	// 템플릿 마네킹 기준: 캡슐 42 x 96, 메시는 발바닥이 캡슐 바닥, +Y 를 바라보므로 -90도 회전
 	CapsuleHalfHeight = 96.f;
 	GetCapsuleComponent()->SetCapsuleSize(42.f, CapsuleHalfHeight);
 	MeshComponent->SetSkeletalMeshAsset(SkeletalMesh);
@@ -160,6 +158,7 @@ void ASACommander::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 	{
 		return;
 	}
+	// 이동, 사격, 스킬 입력을 바인딩했습니다.
 	Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ASACommander::HandleMove);
 	Input->BindAction(FireAction, ETriggerEvent::Triggered, this, &ASACommander::HandleFire);
 	Input->BindAction(SkillActions[0], ETriggerEvent::Started, this, &ASACommander::HandleSkill1);
@@ -185,7 +184,6 @@ void ASACommander::HandleMove(const FInputActionValue& Value)
 	{
 		return;
 	}
-	// 카메라가 +X 를 보도록 고정되어 있으므로 월드 축 기준 이동
 	const FVector2D Axis = Value.Get<FVector2D>();
 	AddMovementInput(FVector::ForwardVector, Axis.Y);
 	AddMovementInput(FVector::RightVector, Axis.X);

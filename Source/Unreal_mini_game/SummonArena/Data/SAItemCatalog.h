@@ -5,7 +5,6 @@
 #include "SummonArena/Core/SATypes.h"
 #include "SAItemCatalog.generated.h"
 
-/** 드롭 아이템 조회 (추상) */
 UCLASS(Abstract)
 class UNREAL_MINI_GAME_API USAItemCatalog : public UObject
 {
@@ -19,7 +18,6 @@ public:
 		PURE_VIRTUAL(USAItemCatalog::GetAllItems, static const TArray<FSAItemDefinition> Empty; return Empty;);
 };
 
-/** Content/Data/Items.json 구현 */
 UCLASS()
 class UNREAL_MINI_GAME_API USAJsonItemCatalog : public USAItemCatalog
 {

@@ -1,4 +1,4 @@
-#include "SummonArena/Gacha/SAGachaRoller.h"
+﻿#include "SummonArena/Gacha/SAGachaRoller.h"
 #include "SummonArena/Gacha/SAGachaRateTable.h"
 
 void USAGachaRoller::Initialize(USAGachaRateTable* InRates)
@@ -42,7 +42,6 @@ TArray<FSARarityRoll> USAGachaRoller::RollBatch(int32 Count, FSAPityState& InOut
 
 	for (int32 Index = 0; Index < Count; ++Index)
 	{
-		// N연 묶음 경계 계산 (Count 가 N 의 배수가 아니면 남은 부분은 보장 없음)
 		const bool bBatchEnabled = BatchSize > 0;
 		const int32 PositionInBatch = bBatchEnabled ? Index % BatchSize : 0;
 		const bool bFullBatch = bBatchEnabled && (Index - PositionInBatch) + BatchSize <= Count;
@@ -55,8 +54,10 @@ TArray<FSARarityRoll> USAGachaRoller::RollBatch(int32 Count, FSAPityState& InOut
 		InOutPity.TotalPulls++;
 
 		FSARarityRoll Roll;
+		// 천장 스택이 50이 되면 SSR로 확정했습니다.
 		Roll.bHardPity = InOutPity.PullsSinceSSR >= HardPity;
 		const bool bLastOfBatch = bFullBatch && PositionInBatch == BatchSize - 1;
+		// 10회 묶음 마지막까지 SR 이상이 없으면 SR로 올렸습니다.
 		const bool bNeedGuarantee = bLastOfBatch && !bBatchHasGuaranteedRarity;
 
 		if (Roll.bHardPity)

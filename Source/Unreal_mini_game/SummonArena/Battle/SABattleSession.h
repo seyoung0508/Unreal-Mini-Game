@@ -20,16 +20,8 @@ class USABattleRewards;
 class USADropTable;
 class USAUnitFactory;
 
-DECLARE_MULTICAST_DELEGATE_TwoParams(FSAOnBattleFinished, bool /*bVictory*/, int32 /*RewardGems*/);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FSAOnBattleFinished, bool, int32);
 
-/**
- * 전투 1판의 생명주기를 "조율"한다 (Mediator).
- *   스폰 -> UnitFactory / 웨이브 타이밍 -> WaveDirector / 웨이브 구성 -> WaveComposer
- *   코스트 -> SkillCostPool / 보상 -> BattleRewards / 승패 -> RuleEvaluator / 드롭 -> DropTable
- *   스킬·아이템 실행 -> SkillExecutor
- * 외부에는 ISABattleCommands(지휘관 입력) 와 ISABattleStatus(HUD) 로만 노출된다 (ISP).
- * 공식/웨이브/규칙은 기본 서브오브젝트로 생성되어 파생 클래스에서 교체할 수 있다 (OCP, DIP).
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASABattleSession : public AActor, public ISABattleCommands, public ISABattleStatus
 {
@@ -46,10 +38,8 @@ public:
 
 	FSAOnBattleFinished OnBattleFinished;
 
-	// ISABattleCommands
 	virtual bool TryActivateTeamSkill(int32 SlotIndex) override;
 
-	// ISABattleStatus
 	virtual bool IsBattleRunning() const override { return bRunning; }
 	virtual int32 GetStage() const override { return Stage; }
 	virtual int32 GetCurrentWave() const override;
@@ -74,12 +64,10 @@ private:
 
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USceneComponent> Root;
 
-	// 교체 가능한 규칙 (기본 서브오브젝트)
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USADamageFormula> DamageFormula;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USAWaveComposer> WaveComposer;
 	UPROPERTY(VisibleAnywhere) TObjectPtr<USABattleRuleEvaluator> RuleEvaluator;
 
-	// 전투 상태 담당 객체
 	UPROPERTY() TObjectPtr<USAWaveDirector> WaveDirector;
 	UPROPERTY() TObjectPtr<USACombatantRegistry> Combatants;
 	UPROPERTY() TObjectPtr<USABattleCostPool> CostPool;

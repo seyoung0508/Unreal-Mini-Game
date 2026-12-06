@@ -6,7 +6,6 @@
 
 class UTextBlock;
 
-/** 로비: 보유 젬/스테이지/천장 표시 + 소환 x1 / x10, 편성, 출격, 세이브 초기화, 종료 */
 UCLASS()
 class UNREAL_MINI_GAME_API USALobbyScreen : public USAWidgetBase
 {

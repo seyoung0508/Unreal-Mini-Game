@@ -5,7 +5,6 @@
 #include "SummonArena/Core/SAInterfaces.h"
 #include "SABattleCostPool.generated.h"
 
-/** EX 코스트 (블루 아카이브 방식): 시간에 따라 회복, 스킬 사용 시 소모 */
 UCLASS()
 class UNREAL_MINI_GAME_API USABattleCostPool : public UObject, public ISASkillCostPool
 {

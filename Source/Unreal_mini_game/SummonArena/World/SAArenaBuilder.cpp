@@ -41,7 +41,7 @@ ASAArenaBuilder::ASAArenaBuilder()
 	}
 	AllyZone = SAAssets::CreateVisualPart(this, Root, TEXT("AllyZone"));
 	EnemyZone = SAAssets::CreateVisualPart(this, Root, TEXT("EnemyZone"));
-	for (int32 Index = 0; Index < 5; ++Index) // 지휘관 1 + 아군 3 + 보스 1
+	for (int32 Index = 0; Index < 5; ++Index)
 	{
 		SpawnMarkers.Add(SAAssets::CreateVisualPart(this, Root, *FString::Printf(TEXT("SpawnMarker%d"), Index)));
 	}
@@ -84,7 +84,6 @@ void ASAArenaBuilder::BeginPlay()
 
 void ASAArenaBuilder::BuildFloorAndWalls()
 {
-	// 바닥: 큐브(100cm) 를 늘려 윗면이 Z=0 이 되도록
 	SAAssets::ApplyShape(Floor, ESAShape::Cube, FLinearColor(0.07f, 0.09f, 0.15f));
 	Floor->SetRelativeScale3D(FVector(HalfSizeX / 50.f + 6.f, HalfSizeY / 50.f + 6.f, 1.f));
 	Floor->SetRelativeLocation(FVector(0.f, 0.f, -50.f));

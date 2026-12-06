@@ -4,9 +4,8 @@
 #include "UObject/Object.h"
 #include "SACurrencyWallet.generated.h"
 
-DECLARE_MULTICAST_DELEGATE_OneParam(FSAOnGemsChanged, int32 /*NewGems*/);
+DECLARE_MULTICAST_DELEGATE_OneParam(FSAOnGemsChanged, int32);
 
-/** 재화(젬) 증감만 담당 (SRP). 음수 잔액 불가. */
 UCLASS()
 class UNREAL_MINI_GAME_API USACurrencyWallet : public UObject
 {

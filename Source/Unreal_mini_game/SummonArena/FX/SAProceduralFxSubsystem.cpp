@@ -70,7 +70,7 @@ void USAProceduralFxSubsystem::PlayFx(const FSAFxRequest& Request)
 		Shape.Shape = ESAShape::Cylinder;
 		Shape.Duration = 0.45f;
 		Shape.StartScale = FVector(0.2f, 0.2f, 0.04f);
-		Shape.EndScale = FVector(Radius / 50.f, Radius / 50.f, 0.04f); // 실린더 지름 100 -> scale = 2R/100
+		Shape.EndScale = FVector(Radius / 50.f, Radius / 50.f, 0.04f);
 		Shape.LightIntensity = 60.f;
 		Shape.LightRadius = Radius * 2.f;
 		SpawnShape(FVector(At.X, At.Y, 5.f), Shape);

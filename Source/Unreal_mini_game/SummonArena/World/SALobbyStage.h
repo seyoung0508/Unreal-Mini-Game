@@ -15,13 +15,6 @@ class UPointLightComponent;
 class USAMonsterCatalog;
 class USAAppearanceCatalog;
 
-/**
- * 로비 연출 담당 (게임 규칙은 모름, SRP)
- *  - 소환 제단(원판, 링, 기둥, 떠다니는 오브, 숨쉬는 조명)과 로비 카메라
- *  - 현재 편성 몬스터 진열
- *  - 가챠 연출: 결과 중 "최고 등급 색"의 빛기둥 -> 둘레 폭발 -> 최고 등급 몬스터 등장 -> 완료 콜백
- * 전투 아레나와 겹치지 않도록 떨어진 위치(StageOrigin)에 배치된다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASALobbyStage : public AActor
 {

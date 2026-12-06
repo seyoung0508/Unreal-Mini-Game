@@ -114,7 +114,6 @@ void ASALobbyStage::Tick(float DeltaSeconds)
 		PillarOrbs[Index]->SetRelativeLocation(Location);
 	}
 
-	// 기본은 숨쉬는 하늘색 조명, 소환 중에는 등급색으로 강하게 빛나다 서서히 원래대로
 	LightBoost = FMath::Max(0.f, LightBoost - DeltaSeconds * 0.6f);
 	const FLinearColor BaseColor(0.55f, 0.75f, 1.f);
 	AltarLight->SetLightColor(FMath::Lerp(BaseColor, LightBoostColor, FMath::Clamp(LightBoost, 0.f, 1.f)));
@@ -198,7 +197,6 @@ void ASALobbyStage::PlaySummonPresentation(const TArray<FSAGachaResult>& Results
 		return;
 	}
 
-	// 1) 결과 중 최고 등급 -> 빛기둥/조명 색 (블루 아카이브·니케식 "색으로 미리 알려주기")
 	const FSAGachaResult* Best = &Results[0];
 	for (const FSAGachaResult& Result : Results)
 	{
@@ -214,7 +212,6 @@ void ASALobbyStage::PlaySummonPresentation(const TArray<FSAGachaResult>& Results
 	LightBoost = 1.f;
 	LightBoostColor = BestColor;
 
-	// 2) 다연차: 제단 둘레에 결과별 등급색 폭발
 	if (Results.Num() > 1)
 	{
 		for (int32 Index = 0; Index < Results.Num(); ++Index)
@@ -224,7 +221,6 @@ void ASALobbyStage::PlaySummonPresentation(const TArray<FSAGachaResult>& Results
 		}
 	}
 
-	// 3) 최고 등급 몬스터 등장 -> 4) 완료 콜백 (결과 화면 표시)
 	const FName RevealId = Best->Id;
 	const int32 RevealLevel = Best->LevelAfter;
 	const ESARarity RevealRarity = Best->Rarity;

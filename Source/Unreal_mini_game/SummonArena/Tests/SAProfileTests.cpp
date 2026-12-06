@@ -45,7 +45,6 @@ bool FSARosterTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Capped at max level"), Roster->AddMonster(TEXT("a")).LevelAfter, 3);
 	TestEqual(TEXT("Copies counted"), Roster->Find(TEXT("a"))->Copies, 4);
 
-	// 저장 데이터 정리: 빈 ID, 중복, 레벨 범위
 	TArray<FSAOwnedMonster> Dirty;
 	FSAOwnedMonster Entry;
 	Entry.Id = TEXT("b"); Entry.Level = 99; Dirty.Add(Entry);
@@ -97,14 +96,12 @@ bool FSAProfileRoundTripTest::RunTest(const FString& Parameters)
 	Parts.Formation = Formation.Get();
 	Parts.Pity = Pity.Get();
 
-	// 신규 프로필
 	const FSAProfileData NewData = FSAProfileMapper::MakeNewProfile(3600, { TEXT("pebble_golem"), TEXT("bubble_slime") });
 	TestEqual(TEXT("New profile stage"), FSAProfileMapper::Apply(NewData, Parts), 1);
 	TestEqual(TEXT("Starting gems"), Wallet->GetGems(), 3600);
 	TestEqual(TEXT("Starter monsters owned"), Roster->Num(), 2);
 	TestEqual(TEXT("Starters in formation"), Formation->GetMembers().Num(), 2);
 
-	// 진행 후 저장
 	Wallet->TrySpend(1200);
 	Roster->AddMonster(TEXT("pebble_golem"));
 	FSAPityState PityState;
@@ -113,7 +110,6 @@ bool FSAProfileRoundTripTest::RunTest(const FString& Parameters)
 	Pity->SetState(PityState);
 	TestTrue(TEXT("Saved"), Storage->SaveProfile(FSAProfileMapper::Capture(Parts, 4)));
 
-	// 초기화 후 로드
 	FSAProfileMapper::Apply(FSAProfileData(), Parts);
 	TestEqual(TEXT("Cleared"), Roster->Num(), 0);
 
@@ -130,4 +126,4 @@ bool FSAProfileRoundTripTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-#endif // WITH_DEV_AUTOMATION_TESTS
+#endif

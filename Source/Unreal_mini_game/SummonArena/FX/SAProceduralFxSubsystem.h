@@ -8,11 +8,6 @@
 struct FSAShapeFxSpec;
 struct FSAParticleBurstSpec;
 
-/**
- * ISAFxService / ISAFloatingTextService 구현 (월드 수명).
- * "어떤 연출인지(프리셋)" -> "어떤 도형/파티클 조합인지" 변환만 여기서 한다.
- * 게임 로직은 인터페이스만 알기 때문에, 나중에 Niagara 구현으로 바꿔도 호출부는 수정이 없다 (DIP).
- */
 UCLASS()
 class UNREAL_MINI_GAME_API USAProceduralFxSubsystem : public UWorldSubsystem, public ISAFxService, public ISAFloatingTextService
 {
@@ -21,9 +16,7 @@ class UNREAL_MINI_GAME_API USAProceduralFxSubsystem : public UWorldSubsystem, pu
 public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 
-	// ISAFxService
 	virtual void PlayFx(const FSAFxRequest& Request) override;
-	// ISAFloatingTextService
 	virtual void ShowText(const FSAFloatingTextRequest& Request) override;
 
 private:

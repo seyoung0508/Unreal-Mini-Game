@@ -17,7 +17,6 @@
 #include "UObject/Package.h"
 #include "UObject/StrongObjectPtr.h"
 
-/** 테스트용 가챠 조립 (월드/서브시스템 없이) */
 struct FSAGachaTestRig
 {
 	TStrongObjectPtr<USAJsonMonsterCatalog> Catalog;
@@ -63,7 +62,6 @@ struct FSAGachaTestRig
 		Transaction->Initialize(Deps);
 	}
 
-	/** SSR/SR 확률 0% -> 천장과 N연 보장만으로 높은 등급이 나오는지 결정적으로 검증 */
 	static FSAGachaRateConfig ZeroRates(int32 HardPity = 50, int32 Batch = 10)
 	{
 		FSAGachaRateConfig Config;
@@ -77,4 +75,4 @@ struct FSAGachaTestRig
 	}
 };
 
-#endif // WITH_DEV_AUTOMATION_TESTS
+#endif

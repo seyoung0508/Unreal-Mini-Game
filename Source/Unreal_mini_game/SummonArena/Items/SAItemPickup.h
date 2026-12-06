@@ -12,13 +12,8 @@ class UPrimitiveComponent;
 class UPointLightComponent;
 class USAWorldTextComponent;
 
-DECLARE_DELEGATE_TwoParams(FSAOnItemCollected, const FSAItemDefinition& /*Item*/, AActor* /*Collector*/);
+DECLARE_DELEGATE_TwoParams(FSAOnItemCollected, const FSAItemDefinition&, AActor*);
 
-/**
- * 드롭 아이템의 "표시 + 획득 감지"만 담당 (SRP).
- * 효과 실행은 획득 콜백을 받은 쪽(BattleSession -> SkillExecutor)이 한다.
- * ISAItemCollector 를 구현한 액터(지휘관)만 주울 수 있다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASAItemPickup : public AActor
 {

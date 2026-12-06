@@ -7,7 +7,6 @@
 
 class USAItemCatalog;
 
-/** 드롭 여부와 아이템 종류(가중치) 결정만 담당 */
 UCLASS()
 class UNREAL_MINI_GAME_API USADropTable : public UObject
 {
@@ -16,7 +15,6 @@ class UNREAL_MINI_GAME_API USADropTable : public UObject
 public:
 	void Initialize(const USAItemCatalog* InCatalog, float InDropChance);
 
-	/** 드롭 없으면 nullptr */
 	const FSAItemDefinition* Roll(FRandomStream& Rng) const;
 
 private:

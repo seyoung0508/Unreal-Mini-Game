@@ -23,7 +23,6 @@ void ASAFloatingTextActor::InitText(const FString& InText, const FLinearColor& C
 	BaseScale = FMath::Max(0.1f, Scale);
 	Lifetime = FMath::Max(0.1f, InLifetime);
 	Drift = InDrift;
-	// 화면 공간 텍스트이므로 크기는 폰트 크기로 표현
 	Text->SetWorldText(InText, Color, FMath::RoundToInt(GFloatingBaseFontSize * BaseScale));
 	Text->SetPresentation(0.6f, 1.f);
 }

@@ -51,7 +51,6 @@ bool FSAProjectDataTest::RunTest(const FString& Parameters)
 	Monsters->GetMonstersByRarity(ESARarity::R, Pool);
 	TestEqual(TEXT("5 R"), Pool.Num(), 5);
 
-	// 필드 매핑 확인 (enum 문자열, 중첩 구조체, TMap 파라미터)
 	const FSAMonsterDefinition* Drake = Monsters->FindMonster(TEXT("aurora_drake"));
 	TestNotNull(TEXT("aurora_drake exists"), Drake);
 	if (Drake)
@@ -108,7 +107,6 @@ bool FSAValidatorCatchesErrorsTest::RunTest(const FString& Parameters)
 	TStrongObjectPtr<USAJsonEnemyCatalog> Enemies(NewObject<USAJsonEnemyCatalog>(Outer));
 	TStrongObjectPtr<USAJsonSkillCatalog> Skills(NewObject<USAJsonSkillCatalog>(Outer));
 
-	// 잘못된 스킬 참조 + 중복 ID + SSR/SR 풀 없음
 	const FString BadMonsters = TEXT(R"({ "Monsters": [
 		{ "Id": "dup", "Name": "A", "Rarity": "R", "SkillId": "missing_skill" },
 		{ "Id": "dup", "Name": "B", "Rarity": "R", "SkillId": "missing_skill" } ] })");
@@ -136,4 +134,4 @@ bool FSAValidatorCatchesErrorsTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-#endif // WITH_DEV_AUTOMATION_TESTS
+#endif

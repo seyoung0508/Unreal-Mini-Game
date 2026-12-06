@@ -5,7 +5,6 @@
 #include "SummonArena/Core/SATypes.h"
 #include "SASkillCatalog.generated.h"
 
-/** 스킬 정의 조회 (추상) */
 UCLASS(Abstract)
 class UNREAL_MINI_GAME_API USASkillCatalog : public UObject
 {
@@ -19,7 +18,6 @@ public:
 		PURE_VIRTUAL(USASkillCatalog::GetAllSkills, static const TArray<FSASkillDefinition> Empty; return Empty;);
 };
 
-/** Content/Data/Skills.json 구현 */
 UCLASS()
 class UNREAL_MINI_GAME_API USAJsonSkillCatalog : public USASkillCatalog
 {

@@ -1,4 +1,3 @@
-// 실행: 에디터 Tools > Session Frontend > Automation > "SummonArena" 체크 > Start Tests
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -23,8 +22,8 @@ namespace
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSAGachaRateDistributionTest, "SummonArena.Gacha.RateDistribution", SAGachaTestFlags)
 bool FSAGachaRateDistributionTest::RunTest(const FString& Parameters)
 {
-	FSAGachaRateConfig Config;          // 기본값: 3% / 18.5% / 78.5%
-	Config.HardPity = 1000000;          // 천장/보장 비활성화 -> 순수 확률만 측정
+	FSAGachaRateConfig Config;
+	Config.HardPity = 1000000;
 	Config.GuaranteeBatchSize = 0;
 	FSAGachaTestRig Rig(Config);
 
@@ -71,7 +70,7 @@ bool FSAGachaPityCarriesAcrossBatchesTest::RunTest(const FString& Parameters)
 
 	for (int32 Batch = 0; Batch < 4; ++Batch)
 	{
-		Rig.Roller->RollBatch(10, Pity, Rng); // 40회 (SR 보장은 천장 스택을 리셋하지 않음)
+		Rig.Roller->RollBatch(10, Pity, Rng);
 	}
 	TestEqual(TEXT("Stack 40 after four 10-pulls"), Pity.PullsSinceSSR, 40);
 
@@ -112,7 +111,6 @@ bool FSAGachaTransactionTest::RunTest(const FString& Parameters)
 	FRandomStream Rng(4);
 	TArray<FSAGachaResult> Results;
 
-	// 1000 젬으로 10연(1200) 불가 -> 아무것도 바뀌면 안 됨
 	TestTrue(TEXT("Not enough gems"), Rig.Transaction->Execute(10, Rng, Results) == ESAGachaError::NotEnoughGems);
 	TestEqual(TEXT("Gems unchanged"), Rig.Wallet->GetGems(), 1000);
 	TestEqual(TEXT("Pity unchanged"), Rig.Pity->GetPullsSinceSSR(), 0);
@@ -121,7 +119,6 @@ bool FSAGachaTransactionTest::RunTest(const FString& Parameters)
 
 	TestTrue(TEXT("Invalid count rejected"), Rig.Transaction->Execute(0, Rng, Results) == ESAGachaError::InvalidCount);
 
-	// 단차 8회 성공
 	for (int32 Index = 0; Index < 8; ++Index)
 	{
 		TestTrue(TEXT("Single pull succeeds"), Rig.Transaction->Execute(1, Rng, Results) == ESAGachaError::None);
@@ -131,7 +128,6 @@ bool FSAGachaTransactionTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Pity committed"), Rig.Pity->GetPullsSinceSSR(), 8);
 	TestEqual(TEXT("Total pulls committed"), Rig.Pity->GetTotalPulls(), 8);
 
-	// 내장 데이터의 R 등급은 2종 -> 8회 중 중복이 생기며 레벨업
 	int32 Copies = 0;
 	int32 MaxLevel = 0;
 	for (const FSAOwnedMonster& Owned : Rig.Roster->GetAll())
@@ -144,4 +140,4 @@ bool FSAGachaTransactionTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-#endif // WITH_DEV_AUTOMATION_TESTS
+#endif

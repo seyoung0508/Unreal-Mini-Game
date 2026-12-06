@@ -1,4 +1,3 @@
-// 전투 규칙 자동화 테스트 (월드 없이 실행되는 순수 규칙들)
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -260,4 +259,4 @@ bool FSADropAndRewardTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-#endif // WITH_DEV_AUTOMATION_TESTS
+#endif

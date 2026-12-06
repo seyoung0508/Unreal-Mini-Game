@@ -20,7 +20,6 @@ void USACurrencyWallet::Add(int32 Amount)
 {
 	if (Amount > 0)
 	{
-		// 오버플로 방지
 		const int64 Sum = static_cast<int64>(Gems) + Amount;
 		SetGems(static_cast<int32>(FMath::Min<int64>(Sum, MAX_int32)));
 	}

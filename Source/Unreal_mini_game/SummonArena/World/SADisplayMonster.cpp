@@ -26,7 +26,7 @@ void ASADisplayMonster::InitDisplay(const FSAMonsterDefinition& Definition, int3
 	const FSABuiltAppearance Built = FSAAppearanceBuilder::Build(this, VisualRoot, Appearance, Context);
 
 	SpawnScale = FMath::Max(0.3f, Definition.BodyScale);
-	VisualRoot->SetRelativeScale3D(FVector(0.01f)); // 등장 시 커지는 연출
+	VisualRoot->SetRelativeScale3D(FVector(0.01f));
 	NameTag->SetRelativeLocation(FVector(0.f, 0.f, Built.CapsuleHalfHeight * 2.f + 45.f));
 	NameTag->SetWorldText(SAText::Format(TEXT("display.tag"), TEXT("{0}  {1}  Lv.{2}"), { SAText::Rarity(Definition.Rarity), Definition.Name, Level }),
 		SAStyle::RarityColor(Definition.Rarity), 16);
@@ -38,7 +38,6 @@ void ASADisplayMonster::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
 
-	// 등장 팝 (0.35초) + 숨쉬듯 위아래 + 천천히 회전
 	const float Pop = FMath::Clamp(Age / 0.35f, 0.f, 1.f);
 	const float Overshoot = 1.f + 0.15f * FMath::Sin(Pop * UE_PI);
 	const float Breath = 1.f + 0.03f * FMath::Sin(Age * 2.5f);

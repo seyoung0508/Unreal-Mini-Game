@@ -1,4 +1,4 @@
-#include "SummonArena/Gacha/SAGachaTransaction.h"
+﻿#include "SummonArena/Gacha/SAGachaTransaction.h"
 #include "SummonArena/Gacha/SAGachaPoolSelector.h"
 #include "SummonArena/Gacha/SAGachaRateTable.h"
 #include "SummonArena/Gacha/SAGachaRoller.h"
@@ -44,7 +44,7 @@ ESAGachaError USAGachaTransaction::Execute(int32 Count, FRandomStream& Rng, TArr
 		return ESAGachaError::NotEnoughGems;
 	}
 
-	// 1) 계산 단계: 상태를 바꾸지 않는다 (천장은 복사본에서 진행)
+	// 천장 복사본으로 먼저 계산해서 실패하면 아무것도 바뀌지 않게 했습니다.
 	FSAPityState WorkingPity = Pity->GetState();
 	const TArray<FSARarityRoll> Rolls = Roller->RollBatch(Count, WorkingPity, Rng);
 
@@ -61,7 +61,7 @@ ESAGachaError USAGachaTransaction::Execute(int32 Count, FRandomStream& Rng, TArr
 		Pending.Add(Result);
 	}
 
-	// 2) 커밋 단계
+	// 모두 성공했을 때만 보석, 천장, 보유 목록을 한 번에 반영했습니다.
 	if (!Wallet->TrySpend(Cost))
 	{
 		return ESAGachaError::NotEnoughGems;

@@ -17,7 +17,6 @@ class USATargetSelector;
 class USAAttackBehavior;
 class USAWorldTextComponent;
 
-/** 유닛 생성 시 주입되는 모든 것 (UnitFactory 가 채움) */
 struct FSAUnitSetup
 {
 	FSAMonsterDefinition Definition;
@@ -38,11 +37,6 @@ struct FSAUnitSetup
 	bool bEnableCombat = true;
 };
 
-/**
- * 몬스터 유닛 (아군/적 공용).
- * 자체 로직은 최소화하고 컴포넌트(Health/Stats/Brain/HitFlash/HealthBar)와 주입된 전략에 위임하는 "조립체".
- * 외부에는 작은 인터페이스(ISACombatant/Damageable/Healable/Modifiable)로만 노출된다.
- */
 UCLASS()
 class UNREAL_MINI_GAME_API ASAUnit : public ACharacter, public ISACombatant, public ISADamageable, public ISAHealable, public ISAModifiable
 {
@@ -61,16 +55,12 @@ public:
 	USAHealthComponent* GetHealth() const { return Health; }
 	USAStatsComponent* GetStats() const { return Stats; }
 
-	// ISACombatant
 	virtual ESATeam GetTeam() const override { return Team; }
 	virtual bool IsAlive() const override;
 	virtual float GetHealthPercent() const override;
-	// ISADamageable
 	virtual FSADamageResult ReceiveDamage(const FSADamageRequest& Request) override;
-	// ISAHealable
 	virtual float ReceiveHeal(float Amount) override;
 	virtual float GetMaxHealth() const override;
-	// ISAModifiable
 	virtual void AddStatModifier(const FSAStatModifier& Modifier) override;
 
 	virtual void Tick(float DeltaSeconds) override;

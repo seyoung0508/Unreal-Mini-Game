@@ -6,7 +6,6 @@
 
 class UStaticMeshComponent;
 
-/** 머리 위 체력바 (UMG 없이 얇은 큐브 2개로 그리고 카메라를 바라봄) */
 UCLASS(ClassGroup = (SummonArena))
 class UNREAL_MINI_GAME_API USAWorldHealthBarComponent : public USceneComponent
 {

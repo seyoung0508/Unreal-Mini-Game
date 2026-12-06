@@ -1,4 +1,4 @@
-#include "SummonArena/Units/SAAppearanceBuilder.h"
+﻿#include "SummonArena/Units/SAAppearanceBuilder.h"
 #include "SummonArena/Core/SAAssets.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -10,7 +10,7 @@ FLinearColor FSAAppearanceBuilder::ResolveColor(const FSAAppearancePart& Part, c
 	FLinearColor Element = SAStyle::ElementColor(Context.Element);
 	if (bEnemy)
 	{
-		Element = Element * 0.55f; // 적은 어둡게
+		Element = Element * 0.55f;
 	}
 
 	FLinearColor Color;
@@ -37,6 +37,7 @@ bool FSAAppearanceBuilder::ShouldShow(const FSAAppearancePart& Part, const FSAAp
 	return Context.Rarity >= Part.MinRarity;
 }
 
+// 외형 데이터대로 기본 도형을 조합했습니다.
 FSABuiltAppearance FSAAppearanceBuilder::Build(AActor* Owner, USceneComponent* VisualRoot, const FSAAppearanceDefinition* Definition, const FSAAppearanceContext& Context)
 {
 	FSABuiltAppearance Built;
@@ -86,7 +87,6 @@ FSABuiltAppearance FSAAppearanceBuilder::Build(AActor* Owner, USceneComponent* V
 		Mesh->SetRelativeLocation(Part.Offset);
 		Mesh->SetRelativeRotation(Part.Rotation);
 		Mesh->SetRelativeScale3D(Part.Scale);
-		// 원래 머티리얼을 유지하는 에셋은 색 플래시 대상에서 제외 (머티리얼을 덮어쓰지 않기 위해)
 		if (!bKeepMaterials)
 		{
 			Built.Parts.Add(Mesh);

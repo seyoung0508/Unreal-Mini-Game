@@ -9,8 +9,8 @@ USASettings::USASettings()
 	CommanderStats.Attack = 75.f;
 	CommanderStats.Defense = 35.f;
 	CommanderStats.MoveSpeed = 600.f;
-	CommanderStats.AttackRange = 1600.f;   // 자동 조준 거리
-	CommanderStats.AttackInterval = 0.3f;  // 사격 간격
+	CommanderStats.AttackRange = 1600.f;
+	CommanderStats.AttackInterval = 0.3f;
 	CommanderStats.CritChance = 0.15f;
 
 	CommanderSkeletalMesh = FSoftObjectPath(TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));

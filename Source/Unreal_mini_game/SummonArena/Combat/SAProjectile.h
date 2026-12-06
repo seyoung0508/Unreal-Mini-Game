@@ -14,7 +14,6 @@ class UPrimitiveComponent;
 class UProjectileMovementComponent;
 class UPointLightComponent;
 
-/** 원거리 기본 공격 / 투사체 스킬 / 지휘관 사격 공용 투사체 */
 UCLASS()
 class UNREAL_MINI_GAME_API ASAProjectile : public AActor
 {

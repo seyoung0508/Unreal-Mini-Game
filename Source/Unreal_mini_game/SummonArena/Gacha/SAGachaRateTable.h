@@ -5,11 +5,6 @@
 #include "SummonArena/Core/SATypes.h"
 #include "SAGachaRateTable.generated.h"
 
-/**
- * 확률/비용 규칙 추상화.
- * 계약(LSP): SSR+SR+R 확률 합 = 1, HardPity >= 1, Cost >= 0.
- * 이벤트 배너, 테스트용 확률표 등은 파생 클래스로 추가한다 (OCP).
- */
 UCLASS(Abstract)
 class UNREAL_MINI_GAME_API USAGachaRateTable : public UObject
 {
@@ -23,7 +18,6 @@ public:
 	virtual ESARarity GetGuaranteedMinRarity() const PURE_VIRTUAL(USAGachaRateTable::GetGuaranteedMinRarity, return ESARarity::R;);
 };
 
-/** FSAGachaRateConfig(설정 파일 값) 기반 구현. 잘못된 값은 계약에 맞게 보정한다. */
 UCLASS()
 class UNREAL_MINI_GAME_API USAConfigGachaRates : public USAGachaRateTable
 {

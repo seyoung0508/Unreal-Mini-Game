@@ -65,13 +65,11 @@ void ASAUnit::InitializeUnit(const FSAUnitSetup& Setup)
 		SkillDefinition = *Setup.Skill;
 	}
 
-	// 능력치
 	const FSAStatBlock Scaled = Definition.Stats.ScaledForLevel(Level, Setup.StatGrowthPerLevel);
 	Stats->SetBaseStats(Scaled, Definition.Element);
 	Health->InitHealth(Scaled.MaxHealth);
 	GetCharacterMovement()->MaxWalkSpeed = Scaled.MoveSpeed;
 
-	// 외형 (데이터 -> 도형 조립)
 	FSAAppearanceContext AppearanceContext;
 	AppearanceContext.Element = Definition.Element;
 	AppearanceContext.Rarity = Definition.Rarity;
@@ -87,7 +85,6 @@ void ASAUnit::InitializeUnit(const FSAUnitSetup& Setup)
 	NameTag->SetRelativeLocation(FVector(0.f, 0.f, Built.CapsuleHalfHeight + 55.f));
 	HitFlash->RegisterParts(Built.Parts, Built.BaseColors, VisualRoot, VisualScale);
 
-	// 표시
 	const FString Label = Setup.bIsBoss
 		? SAText::Format(TEXT("unit.boss_tag"), TEXT("[보스] {0} Lv.{1}"), { Definition.Name, Level })
 		: SAText::Format(TEXT("unit.tag"), TEXT("{0} Lv.{1}"), { Definition.Name, Level });
@@ -96,7 +93,6 @@ void ASAUnit::InitializeUnit(const FSAUnitSetup& Setup)
 	HealthBar->SetFillColor(Team == ESATeam::Ally ? FLinearColor(0.2f, 0.9f, 0.35f) : FLinearColor(0.95f, 0.2f, 0.2f));
 	HealthBar->SetPercent(1.f);
 
-	// AI
 	USAUnitBrainComponent::FSetup BrainSetup;
 	BrainSetup.Combatants = Setup.Combatants;
 	BrainSetup.Fx = Setup.Fx;
@@ -196,7 +192,6 @@ void ASAUnit::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
-	// 사망 연출: 0.5초간 축소 후 숨김 (전투 종료 시 BattleSession 이 일괄 파괴)
 	if (DeathTime >= 0.f)
 	{
 		DeathTime += DeltaSeconds;

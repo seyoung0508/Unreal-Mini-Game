@@ -17,7 +17,6 @@ void USAStrategyRegistrySubsystem::Initialize(FSubsystemCollectionBase& Collecti
 
 	if (Data)
 	{
-		// 공격 타입과 타겟 규칙은 같은 BasicAttack 구조체에 있으므로 따로 검사 (KnownAttackTypes = 공격 방식)
 		Data->Validate(TargetingRules.GetKeys(), SkillEffects.GetKeys(), AttackBehaviors.GetKeys());
 	}
 }

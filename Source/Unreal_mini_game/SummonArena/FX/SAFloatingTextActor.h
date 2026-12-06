@@ -6,7 +6,6 @@
 
 class USAWorldTextComponent;
 
-/** 데미지 숫자 / 스킬명 / 배너 등 떠오르는 월드 텍스트 (팝 -> 상승 -> 축소 소멸) */
 UCLASS()
 class UNREAL_MINI_GAME_API ASAFloatingTextActor : public AActor
 {

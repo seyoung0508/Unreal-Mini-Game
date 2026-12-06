@@ -23,7 +23,7 @@ FSACommanderInput FSARuntimeInputFactory::CreateCommanderInput(UObject* Outer)
 		FEnhancedActionKeyMapping& Mapping = Context->MapKey(Input.Move, Key);
 		if (bSwizzle)
 		{
-			Mapping.Modifiers.Add(NewObject<UInputModifierSwizzleAxis>(Context)); // 기본 순서 YXZ: X 입력 -> Y 축
+			Mapping.Modifiers.Add(NewObject<UInputModifierSwizzleAxis>(Context));
 		}
 		if (bNegate)
 		{

@@ -9,7 +9,6 @@
 
 void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 {
-	// ---- 좌상단: 타이틀 + 플레이어 정보 ----
 	UVerticalBox* Info = MakeVBox();
 	AddToVBox(Info, MakeText(SAText::Get(TEXT("lobby.title"), TEXT("서먼 아레나")), 46, Gold()));
 	AddToVBox(Info, MakeText(SAText::Get(TEXT("lobby.subtitle"), TEXT("가챠 소환  x  3D 아레나 전투")), 18, SoftGray()));
@@ -26,7 +25,6 @@ void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 	AddToVBox(Info, MakeSized(TeamText, 430.f, 0.f), FMargin(0.f, 10.f, 0.f, 0.f));
 	Place(Canvas, MakePanel(Info, PanelColor(), FMargin(26.f)), FAnchors(0.f, 0.f), FVector2D(0.f, 0.f), FVector2D(40.f, 40.f));
 
-	// ---- 우측: 메뉴 ----
 	UVerticalBox* Menu = MakeVBox();
 	auto AddMenuButton = [this, Menu](TFunction<void()> OnClick, const FLinearColor& Color) -> UTextBlock*
 	{
@@ -51,7 +49,6 @@ void USALobbyScreen::BuildCanvas(UCanvasPanel* Canvas)
 	}, FLinearColor(0.15f, 0.15f, 0.18f)), SAText::Get(TEXT("lobby.quit"), TEXT("게임 종료")));
 	Place(Canvas, MakePanel(Menu, PanelColor(), FMargin(20.f)), FAnchors(1.f, 0.5f), FVector2D(1.f, 0.5f), FVector2D(-40.f, 0.f));
 
-	// ---- 하단: 확률 공지 + 메시지 ----
 	UVerticalBox* Bottom = MakeVBox();
 	RatesText = MakeText(TEXT(""), 16, SoftGray());
 	RatesText->SetJustification(ETextJustify::Center);
@@ -123,7 +120,6 @@ void USALobbyScreen::OnPullClicked(int32 Count)
 
 void USALobbyScreen::OnResetClicked()
 {
-	// 실수 방지: 두 번 눌러야 초기화
 	if (!bResetArmed)
 	{
 		bResetArmed = true;
