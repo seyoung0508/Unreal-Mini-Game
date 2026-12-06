@@ -1,4 +1,4 @@
-#include "SummonArena/Units/SAUnit.h"
+﻿#include "SummonArena/Units/SAUnit.h"
 #include "SummonArena/Units/SAAppearanceBuilder.h"
 #include "SummonArena/Units/SAHitFlashComponent.h"
 #include "SummonArena/Units/SAUnitBrainComponent.h"
@@ -89,7 +89,7 @@ void ASAUnit::InitializeUnit(const FSAUnitSetup& Setup)
 
 	// 표시
 	const FString Label = Setup.bIsBoss
-		? SAText::Format(TEXT("unit.boss_tag"), TEXT("[BOSS] {0} Lv.{1}"), { Definition.Name, Level })
+		? SAText::Format(TEXT("unit.boss_tag"), TEXT("[보스] {0} Lv.{1}"), { Definition.Name, Level })
 		: SAText::Format(TEXT("unit.tag"), TEXT("{0} Lv.{1}"), { Definition.Name, Level });
 	const FLinearColor LabelColor = Team == ESATeam::Enemy ? FLinearColor(1.f, 0.45f, 0.4f) : SAStyle::RarityColor(Definition.Rarity);
 	NameTag->SetWorldText(Label, LabelColor, 13);

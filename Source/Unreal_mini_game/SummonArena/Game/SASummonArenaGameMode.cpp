@@ -1,4 +1,4 @@
-#include "SummonArena/Game/SASummonArenaGameMode.h"
+﻿#include "SummonArena/Game/SASummonArenaGameMode.h"
 #include "SummonArena/Core/SAText.h"
 #include "SummonArena/Battle/SABattleSession.h"
 #include "SummonArena/Battle/SABattleTypes.h"
@@ -151,7 +151,7 @@ bool ASASummonArenaGameMode::RequestPull(int32 Count, FText& OutError)
 	USAGachaSubsystem* Gacha = GetGacha();
 	if (State != ESAFlowState::Lobby || !Gacha || !LobbyStage || !ScreenRouter)
 	{
-		OutError = FText::FromString(SAText::Get(TEXT("error.cannot_summon"), TEXT("Cannot summon right now.")));
+		OutError = FText::FromString(SAText::Get(TEXT("error.cannot_summon"), TEXT("지금은 소환할 수 없습니다.")));
 		return false;
 	}
 

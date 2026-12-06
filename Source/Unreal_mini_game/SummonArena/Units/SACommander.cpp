@@ -1,4 +1,4 @@
-#include "SummonArena/Units/SACommander.h"
+﻿#include "SummonArena/Units/SACommander.h"
 #include "SummonArena/Core/SAText.h"
 #include "SummonArena/Units/SAAppearanceBuilder.h"
 #include "SummonArena/Units/SAHitFlashComponent.h"
@@ -252,7 +252,7 @@ void ASACommander::RequestSkill(int32 SlotIndex)
 	ISABattleCommands* BattleCommands = Commands.GetInterface();
 	if (BattleCommands && !BattleCommands->TryActivateTeamSkill(SlotIndex))
 	{
-		ShowText(SAText::Get(TEXT("commander.not_ready"), TEXT("Not ready")), FLinearColor(0.7f, 0.7f, 0.75f));
+		ShowText(SAText::Get(TEXT("commander.not_ready"), TEXT("아직 사용할 수 없음")), FLinearColor(0.7f, 0.7f, 0.75f));
 	}
 }
 

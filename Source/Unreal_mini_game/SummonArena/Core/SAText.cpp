@@ -1,4 +1,4 @@
-#include "SummonArena/Core/SAText.h"
+﻿#include "SummonArena/Core/SAText.h"
 
 namespace
 {
@@ -35,14 +35,22 @@ FString SAText::Format(const TCHAR* Key, const TCHAR* Fallback, const FStringFor
 
 FString SAText::Element(ESAElement InElement)
 {
+	static const TMap<FString, FString> Defaults = {
+		{ TEXT("Fire"), TEXT("불") }, { TEXT("Water"), TEXT("물") }, { TEXT("Nature"), TEXT("자연") },
+		{ TEXT("Light"), TEXT("빛") }, { TEXT("Dark"), TEXT("어둠") } };
 	const FString Name = SAStyle::ElementLabel(InElement);
-	return Get(*(TEXT("element.") + Name), *Name);
+	const FString* Default = Defaults.Find(Name);
+	return Get(*(TEXT("element.") + Name), Default ? **Default : *Name);
 }
 
 FString SAText::Role(ESARole InRole)
 {
+	static const TMap<FString, FString> Defaults = {
+		{ TEXT("Striker"), TEXT("공격형") }, { TEXT("Tank"), TEXT("탱커") },
+		{ TEXT("Shooter"), TEXT("사격형") }, { TEXT("Healer"), TEXT("치유형") } };
 	const FString Name = StaticEnum<ESARole>()->GetNameStringByValue(static_cast<int64>(InRole));
-	return Get(*(TEXT("role.") + Name), *Name);
+	const FString* Default = Defaults.Find(Name);
+	return Get(*(TEXT("role.") + Name), Default ? **Default : *Name);
 }
 
 FString SAText::Rarity(ESARarity InRarity)

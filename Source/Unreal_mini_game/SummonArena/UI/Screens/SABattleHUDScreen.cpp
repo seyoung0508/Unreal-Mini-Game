@@ -1,4 +1,4 @@
-#include "SummonArena/UI/Screens/SABattleHUDScreen.h"
+﻿#include "SummonArena/UI/Screens/SABattleHUDScreen.h"
 #include "SummonArena/Core/SAText.h"
 #include "SummonArena/UI/Widgets/SACallbackButton.h"
 #include "SummonArena/UI/Widgets/SAMonsterCardWidget.h"
@@ -35,7 +35,7 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 
 	// ---- 좌상단: 지휘관 ----
 	UVerticalBox* CommanderBox = MakeVBox();
-	AddToVBox(CommanderBox, MakeText(SAText::Get(TEXT("hud.commander"), TEXT("COMMANDER")), 18, GemColor()));
+	AddToVBox(CommanderBox, MakeText(SAText::Get(TEXT("hud.commander"), TEXT("지휘관")), 18, GemColor()));
 	CommanderBar = MakeBar(FLinearColor(0.3f, 0.85f, 1.f));
 	AddToVBox(CommanderBox, MakeSized(CommanderBar, 320.f, 18.f));
 	BonusText = MakeText(TEXT(""), 16, FLinearColor(0.9f, 0.5f, 1.f));
@@ -87,7 +87,7 @@ void USABattleHUDScreen::BuildCanvas(UCanvasPanel* Canvas)
 	Place(Canvas, MakePanel(Bottom, PanelColor(), FMargin(12.f)), FAnchors(0.5f, 1.f), FVector2D(0.5f, 1.f), FVector2D(0.f, -16.f));
 
 	// ---- 우상단: 조작법 ----
-	UTextBlock* Help = MakeText(SAText::Get(TEXT("hud.help"), TEXT("WASD  Move\nSPACE / LMB  Shoot (auto aim)\n1 / 2 / 3  EX Skill (uses COST)\nWalk over items to pick up")), 14, SoftGray());
+	UTextBlock* Help = MakeText(SAText::Get(TEXT("hud.help"), TEXT("WASD  이동\nSPACE / 좌클릭  사격 (자동 조준)\n1 / 2 / 3  EX 스킬 (코스트 소모)\n아이템 위로 이동하면 획득")), 14, SoftGray());
 	Place(Canvas, MakePanel(Help, PanelColor(), FMargin(12.f)), FAnchors(1.f, 0.f), FVector2D(1.f, 0.f), FVector2D(-20.f, 16.f));
 }
 
@@ -125,15 +125,15 @@ void USABattleHUDScreen::Refresh()
 		return;
 	}
 
-	SetLabel(InfoText, SAText::Format(TEXT("hud.info"), TEXT("STAGE {0}      WAVE {1} / {2}      ENEMIES {3}"),
+	SetLabel(InfoText, SAText::Format(TEXT("hud.info"), TEXT("스테이지 {0}      웨이브 {1} / {2}      남은 적 {3}"),
 		{ BattleStatus->GetStage(), BattleStatus->GetCurrentWave(), BattleStatus->GetTotalWaves(), BattleStatus->GetEnemiesRemaining() }));
 	CommanderBar->SetPercent(BattleStatus->GetCommanderHealthPercent());
-	SetLabel(BonusText, SAText::Format(TEXT("hud.bonus"), TEXT("Bonus gems  +{0}"), { BattleStatus->GetBonusGems() }));
+	SetLabel(BonusText, SAText::Format(TEXT("hud.bonus"), TEXT("보너스 보석  +{0}"), { BattleStatus->GetBonusGems() }));
 
 	// 코스트: 칸 단위로 채우고, 차는 중인 칸은 어둡게
 	const float Cost = BattleStatus->GetCurrentCost();
 	const float MaxCost = FMath::Max(1.f, BattleStatus->GetMaxCost());
-	SetLabel(CostText, SAText::Format(TEXT("hud.cost"), TEXT("COST  {0} / {1}"), { FString::Printf(TEXT("%.1f"), Cost), FString::Printf(TEXT("%.0f"), MaxCost) }));
+	SetLabel(CostText, SAText::Format(TEXT("hud.cost"), TEXT("코스트  {0} / {1}"), { FString::Printf(TEXT("%.1f"), Cost), FString::Printf(TEXT("%.0f"), MaxCost) }));
 	const float PerSegment = MaxCost / FMath::Max(1, CostSegments.Num());
 	for (int32 Index = 0; Index < CostSegments.Num(); ++Index)
 	{
@@ -158,11 +158,11 @@ void USABattleHUDScreen::Refresh()
 		const FSATeamSlotView& View = Views[Index];
 		Widgets.Button->SetVisibility(ESlateVisibility::Visible);
 
-		SetLabel(Widgets.Name, SAText::Format(TEXT("hud.slot_name"), TEXT("{0}  Lv.{1}"), { View.Name, View.Level }) + (View.bAlive ? FString() : SAText::Get(TEXT("hud.ko"), TEXT("  KO"))));
+		SetLabel(Widgets.Name, SAText::Format(TEXT("hud.slot_name"), TEXT("{0}  Lv.{1}"), { View.Name, View.Level }) + (View.bAlive ? FString() : SAText::Get(TEXT("hud.ko"), TEXT("  전투불능"))));
 		SetTextColor(Widgets.Name, View.bAlive ? SAStyle::RarityColor(View.Rarity) : FLinearColor(0.5f, 0.5f, 0.5f));
 		Widgets.Health->SetPercent(View.HealthPercent);
 		SetLabel(Widgets.Skill, SAText::Format(TEXT("hud.slot_skill"), TEXT("EX  {0}"), { View.SkillName }));
-		SetLabel(Widgets.Cost, SAText::Format(TEXT("hud.slot_cost"), TEXT("COST {0}   [{1}]"), { FString::Printf(TEXT("%.0f"), View.SkillCost), Index + 1 }));
+		SetLabel(Widgets.Cost, SAText::Format(TEXT("hud.slot_cost"), TEXT("코스트 {0}   [{1}]"), { FString::Printf(TEXT("%.0f"), View.SkillCost), Index + 1 }));
 		SetTextColor(Widgets.Cost, View.bSkillAffordable ? GemColor() : FLinearColor(0.5f, 0.5f, 0.55f));
 
 		const FLinearColor ElementColor = SAStyle::ElementColor(View.Element);

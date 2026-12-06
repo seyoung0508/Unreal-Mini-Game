@@ -1,4 +1,4 @@
-#include "SummonArena/Gacha/SAGachaSubsystem.h"
+﻿#include "SummonArena/Gacha/SAGachaSubsystem.h"
 #include "SummonArena/Core/SAText.h"
 #include "SummonArena/Gacha/SAGachaPoolSelector.h"
 #include "SummonArena/Gacha/SAGachaRateTable.h"
@@ -98,14 +98,14 @@ FText USAGachaSubsystem::DescribeError(ESAGachaError Error, int32 Cost, int32 Ow
 	case ESAGachaError::None:
 		return FText::GetEmpty();
 	case ESAGachaError::NotEnoughGems:
-		return FText::FromString(SAText::Format(TEXT("error.not_enough_gems"), TEXT("Not enough gems ({0} needed, {1} owned)."), { Cost, OwnedGems }));
+		return FText::FromString(SAText::Format(TEXT("error.not_enough_gems"), TEXT("보석이 부족합니다 (필요 {0}, 보유 {1})"), { Cost, OwnedGems }));
 	case ESAGachaError::InvalidCount:
-		return FText::FromString(SAText::Get(TEXT("error.invalid_count"), TEXT("Invalid summon count.")));
+		return FText::FromString(SAText::Get(TEXT("error.invalid_count"), TEXT("잘못된 소환 횟수입니다.")));
 	case ESAGachaError::PoolEmpty:
-		return FText::FromString(SAText::Get(TEXT("error.pool_empty"), TEXT("No monsters available to summon.")));
+		return FText::FromString(SAText::Get(TEXT("error.pool_empty"), TEXT("소환할 수 있는 몬스터가 없습니다.")));
 	case ESAGachaError::NotInitialized:
 	default:
-		return FText::FromString(SAText::Get(TEXT("error.not_ready"), TEXT("Summon system is not ready.")));
+		return FText::FromString(SAText::Get(TEXT("error.not_ready"), TEXT("소환 시스템이 준비되지 않았습니다.")));
 	}
 }
 
