@@ -45,7 +45,7 @@ function Get-FolderMB($Path) {
 Step "1. 스테이징 (빌드 산출물/캐시 제외)"
 $StageProject = Join-Path $Staging 'SummonArena'
 New-Item -ItemType Directory -Force -Path $StageProject | Out-Null
-$ExcludeDirs = @('Binaries', 'Intermediate', 'Saved', 'DerivedDataCache', '.vs', '.vscode', '.idea', '.git', 'Build')
+$ExcludeDirs = @('Binaries', 'Intermediate', 'Saved', 'DerivedDataCache', '.vs', '.vscode', '.idea', '.git', 'Build', 'Developers')
 if ($ExcludeTemplateContent) {
     $ExcludeDirs += @('Characters', 'LevelPrototyping', 'ThirdPerson', 'Variant_Combat', 'Variant_Platforming', 'Variant_SideScrolling', '__ExternalActors__', '__ExternalObjects__')
     Warn "템플릿 에셋 폴더를 zip 에서 제외합니다 (게임 동작에는 영향 없음)"
